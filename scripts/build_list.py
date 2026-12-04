@@ -20,6 +20,12 @@ for f in sorted(root.glob("*.htm*")):
     s2 = re.sub(r"<script data-mini-sw>.*?</script>", lambda m: SW, s, flags=re.S)
     if s2 != s:
         s = s2; f.write_text(s, encoding="utf-8")
+    # 検索に出さない目印（無ければ足す）
+    if not re.search(r'<meta\s+name=["\']robots["\']', s, re.I):
+        mm = re.search(r"<meta\s+charset=[^>]*>", s, re.I) or re.search(r"<head[^>]*>", s, re.I)
+        if mm:
+            s = s[:mm.end()] + '\n<meta name="robots" content="noindex,nofollow,noarchive">' + s[mm.end():]
+            f.write_text(s, encoding="utf-8")
     if "data-mini-sw" not in s and re.search(r"</body>", s, re.I):
         i = [m.start() for m in re.finditer(r"</body>", s, re.I)][-1]
         s = s[:i] + SW + "\n" + s[i:]
