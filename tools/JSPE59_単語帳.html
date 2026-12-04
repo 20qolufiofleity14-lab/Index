@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>JSPE59 学会単語帳</title>
 <meta name="mini-category" content="conf">
-<meta name="mini-desc" content="JSPE59で調べた遺伝・解析・治療の用語を4段階に整理。学会ごとに追記">
+<meta name="mini-desc" content="JSPE59・MPS VI講演などで調べた遺伝・解析・治療の用語を4段階に整理。学会ごとに追記">
 <style>
 /* Layout: one reading column; 4 learning layers as sequential bands, each term an entry with "一言" lead */
 :root{
@@ -67,7 +67,7 @@ footer{font-size:12.5px;color:var(--muted)}
 <body>
 <div class="wrap">
   <header>
-    <div class="eyebrow">第59回 日本小児内分泌学会 ・ 2026.11 北九州</div>
+    <div class="eyebrow">第59回 日本小児内分泌学会 ・ 2026.11 北九州 ／ 追記：MPS VI講演 2026.12</div>
     <div class="bases" aria-hidden="true"><span class="a">A</span><span class="c">C</span><span class="g">G</span><span class="t">T</span></div>
     <h1>学会でわからなかった単語帳</h1>
     <p class="lead">聞きながらメモした用語を、学ぶ順番に4段階で並べました。各項目は「一言でいうと」→ 意味 → 発表での文脈、の順です。</p>
@@ -105,6 +105,13 @@ footer{font-size:12.5px;color:var(--muted)}
       <h3>50kbの距離感<small>調節領域 / TAD</small></h3>
       <p class="one">ゲノムの距離としては「近い」</p>
       <p>エンハンサーは遺伝子から数十kb〜1Mb離れて働くことがある。50kbなら同じTAD（調節の単位）に入っていることが多い。ただし近いだけでは病因とはいえず、機能解析や家系内の分離が必要。</p>
+    </article>
+
+    <article class="term">
+      <h3>Mb（メガベース）の距離感<small>megabase</small></h3>
+      <p class="one">1 Mb ＝ 100万塩基。67.6 Mbは5番染色体の約3分の1</p>
+      <ul><li>ヒトゲノム全体：約3,100 Mb。5番染色体：約181 Mb。</li><li>kb（キロベース）＝1,000塩基。遺伝子1つは数kb〜数百kb。</li><li>G分染法で見えるのはおよそ5〜10 Mb以上の変化。</li></ul>
+      <p class="ctx"><b>文脈</b>村山先生のMPS VI講演（2026.12）。ARSB（5q14.1）を巻き込む67.6 Mbの巨大な逆位。大きいのに、量が変わらないので通常の検査では見逃された。</p>
     </article>
   </section>
 
@@ -144,6 +151,22 @@ footer{font-size:12.5px;color:var(--muted)}
       <p class="one">どちらのアレルから、片方か両方か</p>
       <p>普通の遺伝子は両親性に発現する。インプリンティング遺伝子は「父性アレルだけ」「母性アレルだけ」と片アレル発現が決まっている。</p>
       <p class="ctx"><b>文脈</b>「父性の片アレル発現が両親性になっている」＝インプリンティングのバランスが崩れているという意味。</p>
+      <p class="ctx"><b>文脈</b>村山先生のMPS VI講演（2026.12）：インプリンティングと関係なく、<b>モノアレル発現</b>は「片方のアレルからmRNAが出ていない」証拠にもなる。ゲノムではヘテロのSNPが、cDNAでは1種類しか見えなければ、もう片方のアレルが沈黙している。</p>
+    </article>
+
+    <article class="term">
+      <h3>逆位：腕内と腕間<small>paracentric / pericentric inversion</small></h3>
+      <p class="one">染色体の一部が切れて、向きを反対にしてつながる</p>
+      <ul><li><b>腕内逆位</b>：同じ腕（例：5qの中）でひっくり返る。セントロメアを含まない。</li><li><b>腕間逆位</b>：セントロメアをまたいで、p腕とq腕にかかる。</li></ul>
+      <p>DNAの量は増えも減りもしない<b>バランス型</b>なので、ふつうは本人に症状が出ない。問題になるのは、<b>切断点が遺伝子の中に入ったとき</b>。</p>
+      <p class="ctx"><b>文脈</b>村山先生のMPS VI講演（2026.12）。メモでは「しじょうき逆位」となっていて、腕内か腕間かはスライドで要確認。</p>
+    </article>
+
+    <article class="term">
+      <h3>イントロン内の切断点で遺伝子が分断される</h3>
+      <p class="one">遺伝子の前半と後半が、何十Mbも離れた場所に引き離される</p>
+      <p>逆位の切れ目がイントロンにあると、エクソンの配列そのものは正常なまま、遺伝子が2つに割れる。そのアレルからは正常なmRNAができず、実質的にヌルアレルになる。もう片方のアレルのミスセンスと合わせて複合ヘテロとなり、酵素活性が下がって発症する。</p>
+      <p class="ctx"><b>文脈</b>村山先生のMPS VI講演（2026.12）。ARSBの片アレルにミスセンス、もう片方にイントロン内の逆位 → ARSB酵素活性が低下 → MPS VI。</p>
     </article>
 
     <article class="term">
@@ -198,6 +221,21 @@ footer{font-size:12.5px;color:var(--muted)}
       <ul><li><b>丸の図（バイサルファイト法）</b>：1行が1分子、1つの丸が1つのCpG。黒丸＝メチル化、白丸＝非メチル化。</li><li><b>ロングリード（IGVなど）</b>：各リード上のCpGが赤＝メチル化、青＝非メチル化で表示されることが多い。アレル別に並べて見る。</li><li><b>ヒートマップ</b>：β値（0〜1）を色の濃淡で表す。一般に赤＝高、青＝低。</li></ul>
       <p>インプリンティング領域（DMR）は片方のアレルだけメチル化されているので、<b>正常は約50%</b>。ロングリードなら「片方のアレルが全部赤、もう片方が全部青」が正常。両方青＝メチル化の喪失、両方赤＝メチル化の獲得。まだらならモザイクを疑う。</p>
       <p class="ctx"><b>文脈</b>色の割り当ては図ごとに違うので、必ず凡例を先に見る。GNASのアレル別メチル化（P1-11-5）、X染色体メチル化（SP1-5）。</p>
+    </article>
+
+    <article class="term">
+      <h3>ピューロマイシン処理とNMD<small>nonsense-mediated mRNA decay</small></h3>
+      <p class="one">mRNAが「作られて壊された」のか「作られていない」のかを見分ける</p>
+      <p>NMDは、途中に終止コドンのある異常なmRNAを、翻訳のときに見つけて分解するしくみ。ピューロマイシン（やシクロヘキシミド）で翻訳を止めるとNMDも止まり、普段は消えている異常なmRNAが見えるようになる。</p>
+      <ul><li><b>処理で戻る</b>：mRNAは作られているがNMDで分解されている（スプライス異常、ナンセンス変異など）。</li><li><b>処理しても戻らない</b>：転写の段階で途切れている（逆位による遺伝子の分断、プロモーターの異常など）。</li></ul>
+      <p class="ctx"><b>文脈</b>村山先生のMPS VI講演（2026.12）。患者細胞で、モノアレル発現の原因を切り分けるために使った。</p>
+    </article>
+
+    <article class="term">
+      <h3>片アレルしか見つからない問題</h3>
+      <p class="one">潜性の病気なのに変異が1つ → 2つ目は「見えない場所」にある</p>
+      <ul><li>深いイントロンのバリアント、構造異常（逆位・転座）、プロモーターなどの調節領域。</li><li>マイクロアレイ：量の変化（CNV）しか見えないので、逆位は見えない。</li><li>エクソーム：エクソンとその周辺しか読まないので、イントロンの切断点は見えない。</li><li>→ RNA解析でどちらのアレルが黙っているかを確かめ、全ゲノム解析やロングリードで構造異常を探す。</li></ul>
+      <p class="ctx"><b>文脈</b>村山先生のMPS VI講演（2026.12）。酵素活性は低いのにミスセンスが片アレルにしかない症例。</p>
     </article>
 
     <article class="term">
@@ -300,6 +338,13 @@ footer{font-size:12.5px;color:var(--muted)}
       <h3>オフターゲット効果</h3>
       <p class="one">狙った標的以外に作用してしまうこと</p>
       <p>核酸医薬なら配列の似た別のmRNAを抑える、ゲノム編集なら狙っていない場所を切る。副作用の主な原因で、安全性評価の中心。</p>
+    </article>
+
+    <article class="term">
+      <h3>スクリーニングで「見えにくいバリアント」が増える</h3>
+      <p class="one">症状が出る前の症例を拾うと、遺伝子の確定が難しい例も一緒に増える</p>
+      <p>酵素活性を測る新生児スクリーニングの対象疾患を広げている国や地域では、軽症例や発症前の症例が見つかる。その中には、ミスセンス以外の構造異常や深いイントロンのバリアントを持つ例も含まれ、全ゲノム解析やRNA解析で原因を確定する例が増えている。</p>
+      <p class="ctx"><b>文脈</b>村山先生のMPS VI講演（2026.12）。「スクリーニングをやっている海外の方が見つかる例が多い」という話。</p>
     </article>
 
     <article class="term">
