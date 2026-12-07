@@ -65,6 +65,7 @@ tr.key td{background:light-dark(#fff8f2,#211a16)}
 .tmpl td,.tmpl th{text-align:left;white-space:nowrap}.tmpl td.e{min-width:64px}
 ol.src{padding-left:1.3em;font-size:14px}ol.src li{margin:.4em 0}
 a{color:var(--lo)}
+section[id]{scroll-margin-top:12px}@media(min-width:900px){section[id]{scroll-margin-top:64px}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.draw path.ln{animation:d .9s ease-out}@keyframes d{from{opacity:0}}}
 </style>
@@ -295,6 +296,8 @@ a{color:var(--lo)}
 
 <script>
 {
+/* 目次などのページ内リンク：ミニ置き場の中（srcdoc）で開いても置き場の最初の画面に飛ばないよう、スクロールだけで動かす */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
 const U='<span class="hi">↑</span>',UU='<span class="hi">↑↑</span>',D='<span class="lo">↓</span>',N='→';
 const rows=[
 ['ビタミンD欠乏性くる病','↓〜'+N,D,UU,UU,D+'（≤20）',N+'〜'+U,D,D,'25(OH)D低値。Caが正常でも否定できない',1],
