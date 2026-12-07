@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21水酸化酵素欠損症の診断と治療</title>
+<meta name="mini-category" content="adrenal">
+<meta name="mini-title" content="21水酸化酵素欠損症（経過図つき）">
+<meta name="mini-desc" content="マススクリーニング陽性からの精査、病型と鑑別表、ヒドロコルチゾン・フロリネフ・食塩の用量計算、シックデイ、モニタリング、新生児期から維持期までの治療経過図">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 臨床的・静か。研修医に口頭で説明できる順に並べる
+   IDEA: 検査伝票と経過表。どこが詰まり、何が溜まり、何が足りないかを読む紙
+   PICTURE: ステロイド合成経路の詰まり（上流が朱、下流が藍）と、治療薬×検査値の経過図
+   COLOUR and TYPE: くる病版と同じ。白地・墨色、高値=朱、低値=藍の2色。Zen Kaku Gothic New + Noto Sans JP
+   LAYOUT: 結論→診断基準→スクリーニング陽性からの流れ→病型→鑑別表→治療→シックデイ→モニタリング→経過図→雛形→出典 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12171b);--ink:light-dark(#14212b,#e6ebee);--mute:light-dark(#5b6872,#9aa7b0);--line:light-dark(#d9dfe3,#2c363d);--panel:light-dark(#f3f6f7,#1a2126);--hi:light-dark(#c4302b,#ff7a6e);--lo:light-dark(#1d58a6,#7fb0ff);--ok:light-dark(#3f5f4a,#9cc7a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;font-weight:700;line-height:1.25;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,4.6vw,46px)}h2{font-size:clamp(22px,2.6vw,28px);margin-top:.2em}h3{font-size:18px;margin-top:1.4em}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.band+.band{border-top:1px solid var(--line)}
+p{margin:.4em 0 .9em;max-width:72ch}.mute{color:var(--mute);font-size:14px}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{border-color:var(--ink)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:17px}
+.keys{display:grid;gap:10px;margin:16px 0 0;padding:0;list-style:none}
+.keys li{padding:12px 14px;background:var(--panel);border-radius:10px}
+.keys b{font-family:"Zen Kaku Gothic New",sans-serif}
+figure{margin:0}figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.hi{color:var(--hi);font-weight:600}.lo{color:var(--lo);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:center;vertical-align:top}
+th{font-weight:600;font-size:13.5px;color:var(--mute);background:var(--panel)}
+td:first-child,th:first-child{text-align:left}
+.stack.l td{text-align:left}td:first-child{min-width:7.5em}
+tr.key td{background:light-dark(#fff8f2,#211a16)}
+.scroll{overflow-x:auto}
+.crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin-top:0}
+.card ul{margin:.3em 0;padding-left:1.2em}
+.tree{display:grid;gap:12px;margin-top:16px}
+.node{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel)}
+.node .q{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:17px}
+.br{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:10px}
+.br>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.br .if{font-size:13.5px;color:var(--mute)}
+.br .then{font-weight:600;margin-top:4px}
+.stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(max-width:700px){.stage{grid-template-columns:minmax(0,1fr)}}
+.stage>div{border-top:4px solid var(--ink);padding:10px 2px}
+.stage .n{font-family:"Zen Kaku Gothic New";font-weight:700}
+.note{border-left:3px solid var(--hi);padding:6px 14px;margin:14px 0;background:var(--panel);border-radius:0 8px 8px 0}
+.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--lo);outline-offset:2px}
+.inp{font:inherit;font-size:16px;min-height:44px;width:8em;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.tmpl td,.tmpl th{text-align:left;white-space:nowrap}.tmpl td.e{min-width:64px}
+ol.src{padding-left:1.3em;font-size:14px}ol.src li{margin:.4em 0}
+a{color:var(--lo)}
+section[id]{scroll-margin-top:12px}@media(min-width:900px){section[id]{scroll-margin-top:64px}}
+/* 経路図 */
+#path{width:100%;height:auto;display:block}
+#path .bx{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+#path .bx.up{fill:light-dark(#fdeceb,#3a1f1d);stroke:var(--hi)}
+#path .bx.dn{fill:light-dark(#e9f0fa,#1a2738);stroke:var(--lo);stroke-dasharray:5 4}
+#path .t1{font:600 15px "Noto Sans JP",sans-serif;fill:var(--ink)}
+#path .t2{font:11.5px "Noto Sans JP",sans-serif;fill:var(--mute)}
+#path .up .t1,#path .t1.up{fill:var(--hi)}#path .t1.dn{fill:var(--lo)}
+#path .ar{stroke:var(--mute);stroke-width:1.4;fill:none;marker-end:url(#ah)}
+#path .ar.w{stroke-dasharray:3 4}
+#path .en{font:11px "Noto Sans JP",sans-serif;fill:var(--mute)}
+#path .blk{stroke:var(--hi);stroke-width:3}
+#path .blkt{font:700 12.5px "Noto Sans JP",sans-serif;fill:var(--hi)}
+#path .col{font:700 13px "Zen Kaku Gothic New",sans-serif;fill:var(--ink)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="scroll" aria-label="目次">
+<a href="#crit">病型と診断基準</a><a href="#nbs">スクリーニング陽性から</a><a href="#type">病型の見分け方</a><a href="#table">鑑別表</a><a href="#tx">治療と用量</a><a href="#calc-s">用量計算</a><a href="#stress">シックデイ</a><a href="#mon">モニタリング</a><a href="#case">治療経過図</a><a href="#tmpl">クリニカルコース雛形</a><a href="#src">出典</a>
+</nav>
+
+<header class="band"><div class="wrap hero">
+<div>
+<h1>21-OHDは「どこで詰まり、何が溜まるか」で読む</h1>
+<p class="lead">21水酸化酵素（CYP21A2）が働かないと、<b>コルチゾールとアルドステロン</b>が作れません。コルチゾール不足でACTHが上がり、詰まった手前の<b>17-OHP</b>が溜まって、行き場のない前駆体が<b>副腎アンドロゲン</b>へ流れます。所見も治療もこの3つで説明できます。</p>
+<ul class="keys">
+<li><b>コルチゾール不足</b>：ACTH高値、皮膚色素沈着、低血糖、ストレス時の副腎クリーゼ。治療はヒドロコルチゾン（補充と、ACTHを下げてアンドロゲンを抑える役割の両方）。</li>
+<li><b>アルドステロン不足</b>（塩喪失型）：生後1〜2週から低Na・高K・脱水、レニン高値。治療はフルドロコルチゾンと乳児期の食塩。</li>
+<li><b>アンドロゲン過剰</b>：46,XXの外性器男性化、のちに成長加速・骨年齢促進・早発恥毛。46,XYの新生児は外見で気づけないので、スクリーニングが命綱。</li>
+</ul>
+</div>
+<figure>
+<svg id="path" viewBox="0 0 540 430" role="img" aria-label="副腎ステロイド合成経路の模式図。21水酸化酵素の段階で鉱質コルチコイド系と糖質コルチコイド系が止まり、上流のプロゲステロンと17-OHPが溜まってアンドロステンジオンとテストステロンへ流れる。DOC、アルドステロン、11-デオキシコルチゾール、コルチゾールは低下する。">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" style="fill:var(--mute)"/></marker></defs>
+<text class="col" x="90" y="18" text-anchor="middle">鉱質コルチコイド</text>
+<text class="col" x="270" y="18" text-anchor="middle">糖質コルチコイド</text>
+<text class="col" x="450" y="18" text-anchor="middle">副腎アンドロゲン</text>
+<g><rect class="bx" x="20" y="34" width="140" height="44" rx="8"/><text class="t1" x="90" y="55" text-anchor="middle">コレステロール</text><text class="t2" x="90" y="71" text-anchor="middle">StAR・CYP11A1</text></g>
+<g><rect class="bx" x="20" y="104" width="140" height="44" rx="8"/><text class="t1" x="90" y="125" text-anchor="middle">プレグネノロン</text></g>
+<g><rect class="bx up" x="200" y="104" width="140" height="44" rx="8"/><text class="t1" x="270" y="125" text-anchor="middle">17OH-Preg</text><text class="t2" x="270" y="141" text-anchor="middle">17OH-プレグネノロン</text></g>
+<g><rect class="bx up" x="380" y="104" width="140" height="44" rx="8"/><text class="t1" x="450" y="125" text-anchor="middle">DHEA</text></g>
+<g><rect class="bx up" x="20" y="184" width="140" height="44" rx="8"/><text class="t1" x="90" y="205" text-anchor="middle">プロゲステロン</text></g>
+<g><rect class="bx up" x="200" y="184" width="140" height="44" rx="8" style="stroke-width:2.5"/><text class="t1" x="270" y="205" text-anchor="middle">17-OHP ↑↑</text><text class="t2" x="270" y="221" text-anchor="middle">スクリーニングの指標</text></g>
+<g><rect class="bx up" x="380" y="184" width="140" height="44" rx="8"/><text class="t1" x="450" y="205" text-anchor="middle">A4 ↑</text><text class="t2" x="450" y="221" text-anchor="middle">アンドロステンジオン</text></g>
+<g><rect class="bx dn" x="20" y="284" width="140" height="44" rx="8"/><text class="t1 dn" x="90" y="305" text-anchor="middle">DOC ↓</text><text class="t2" x="90" y="321" text-anchor="middle" style="font-size:9.5px">11-デオキシコルチコステロン</text></g>
+<g><rect class="bx dn" x="200" y="284" width="140" height="44" rx="8"/><text class="t1 dn" x="270" y="305" text-anchor="middle">11-デオキシF ↓</text><text class="t2" x="270" y="321" text-anchor="middle" style="font-size:10.5px">11-デオキシコルチゾール</text></g>
+<g><rect class="bx up" x="380" y="284" width="140" height="44" rx="8"/><text class="t1" x="450" y="305" text-anchor="middle">テストステロン ↑</text></g>
+<g><rect class="bx dn" x="20" y="364" width="140" height="44" rx="8"/><text class="t1 dn" x="90" y="385" text-anchor="middle">アルドステロン ↓</text><text class="t2" x="90" y="401" text-anchor="middle">→ 塩喪失・高K</text></g>
+<g><rect class="bx dn" x="200" y="364" width="140" height="44" rx="8"/><text class="t1 dn" x="270" y="385" text-anchor="middle">コルチゾール ↓</text><text class="t2" x="270" y="401" text-anchor="middle">→ ACTH↑・クリーゼ</text></g>
+<g><rect class="bx up" x="380" y="364" width="140" height="44" rx="8" style="stroke-dasharray:4 3"/><text class="t1" x="450" y="385" text-anchor="middle">21-DOF ↑</text><text class="t2" x="450" y="401" text-anchor="middle">17-OHPに11β水酸化</text></g>
+<path class="ar" d="M90 78V100"/><path class="ar" d="M160 126H196"/><path class="ar" d="M340 126H376"/>
+<path class="ar" d="M90 148V180"/><path class="ar" d="M270 148V180"/><path class="ar" d="M450 148V180"/>
+<path class="ar" d="M160 206H196"/><path class="ar w" d="M340 206H376"/>
+<path class="ar" d="M90 228V280"/><path class="ar" d="M270 228V280"/><path class="ar" d="M450 228V280"/>
+<path class="ar" d="M90 328V360"/><path class="ar" d="M270 328V360"/>
+<path class="ar w" d="M340 214Q370 300 400 362"/>
+<text class="en" x="96" y="168">3βHSD2</text><text class="en" x="178" y="118" text-anchor="middle">17α</text><text class="en" x="358" y="118" text-anchor="middle">17,20</text>
+<text class="en" x="96" y="348">CYP11B2</text><text class="en" x="276" y="348">CYP11B1</text><text class="en" x="456" y="268">17βHSD</text>
+<line class="blk" x1="40" x2="320" y1="256" y2="256"/>
+<text class="blkt" x="54" y="250">✕ 21水酸化酵素（CYP21A2）</text>
+</svg>
+<figcaption>朱＝溜まる（上流・アンドロゲン側）、藍の点線＝足りない（下流）。横の矢印は17α水酸化（CYP17A1）と17,20リアーゼ。17-OHP→A4の点線はヒトでは弱い経路だが、溜まると流れる。21-DOF（21-デオキシコルチゾール）は溜まった17-OHPから作られ、21-OHDに特異性が高い。</figcaption>
+</figure>
+</div></header>
+
+<section class="band" id="crit"><div class="wrap">
+<h2>1. 病型と診断基準</h2>
+<p>日本のガイドライン（2021年改訂版）は、21-OHDを<b>古典型（塩喪失型・単純男性化型）</b>と<b>非古典型</b>に分けます。塩喪失型が全体の約75%です。</p>
+<div class="crit">
+<div class="card"><h3>3つの病型（ガイドライン2021）</h3>
+<ul>
+<li><b>塩喪失型</b>：コルチゾールとアルドステロンの両方が欠乏し、副腎アンドロゲンが過剰。新生児期に発症。</li>
+<li><b>単純男性化型</b>：コルチゾールが欠乏しアンドロゲンが過剰。アルドステロン欠乏は臨床的に明らかでない。</li>
+<li><b>非古典型</b>：アンドロゲン過剰のみ。新生児期は無症状。46,XXで新生児期に外性器異常がなく、内分泌学的に21-OHDと診断できるもの。男児では単純男性化型との区別が難しく、家族歴やACTH負荷後の17-OHPを参考にする。</li>
+</ul></div>
+<div class="card"><h3>診断基準（参考）の4項目</h3>
+<ul>
+<li><b>I 臨床症状</b>：副腎不全症状（哺乳力低下、体重増加不良、嘔吐、脱水など）、男性化徴候、皮膚色素沈着、（年長では）低身長</li>
+<li><b>II 検査所見</b>：血清17-OHP高値（II-1）。参考に尿中プレグナントリオール・プレグナントリオロン高値、血漿ACTH高値、レニン活性高値、低Na・高K</li>
+<li><b>III 遺伝子診断</b>：CYP21A2の病的バリアント</li>
+<li><b>IV 除外</b>：3βHSD欠損症、POR欠損症、11β水酸化酵素欠損症</li>
+</ul>
+<p><b>判定</b>：確実例＝I＋II（II-1があればよい）＋III＋IV、またはI＋III＋IV。ほぼ確実例＝I＋II＋IV。</p></div>
+<div class="card"><h3>遺伝子検査の位置づけ</h3>
+<ul>
+<li>日本：診断に<b>必須ではない</b>。行うならCYP21A2をMLPA法とNested PCRで、両親を含むトリオ解析が望ましい（偽遺伝子CYP21A1Pとの組換え・欠失が多いため）。</li>
+<li>Endocrine Society 2018（推奨3.4）：ACTH負荷の結果がはっきりしないとき、すでにステロイド投与中で負荷試験ができないとき、遺伝カウンセリングのときに行う。片親でも解析すると解釈しやすい。</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band" id="nbs"><div class="wrap">
+<h2>2. 新生児マススクリーニング陽性からの流れ</h2>
+<p>スクリーニングは17-OHPの濾紙血測定です。カットオフは自治体・測定法ごとに違うので、<b>自分の地域の「即精密検査」と「再採血」の基準</b>を確認しておきます。</p>
+<div class="tree">
+<div class="node"><div class="q">① 結果の区分（ガイドライン推奨1-2、2-1、2-2）</div>
+<div class="br">
+<div><div class="if">初回で「即精密検査」カットオフ以上</div><div class="then">外性器異常・色素沈着・副腎不全症状がなくても、すぐ精密検査へ</div></div>
+<div><div class="if">軽度高値</div><div class="then">再採血。再採血後のカットオフ以上なら精密検査へ</div></div>
+<div><div class="if">早産児・低出生体重児</div><div class="then">在胎週数別の基準で判定。2,500 g到達時、生後30日、退院時のいずれかで再採血</div></div>
+</div></div>
+<div class="node"><div class="q">② 受診当日にみること・とるもの</div>
+<div class="br">
+<div><div class="if">診察</div><div class="then">哺乳・体重推移・脱水、皮膚色素沈着（乳輪・陰嚢・外陰）、外性器（陰核肥大・陰唇癒合・尿道口の位置、性腺を触れるか）。46,XXの男性化はPrader分類で記録</div></div>
+<div><div class="if">血液</div><div class="then">Na・K・血糖・血液ガス、17-OHP、ACTH・コルチゾール、レニン活性（PRA）・アルドステロン</div></div>
+<div><div class="if">尿</div><div class="then">尿中ステロイドプロフィル（GC-MS）。早産児の偽陽性や他のCAHとの鑑別に有用だが保険未収載</div></div>
+<div><div class="if">外性器が非典型的なとき</div><div class="then">染色体（核型）を急ぐ。性別の判定は検査がそろってから。超音波で子宮・性腺も確認</div></div>
+</div></div>
+<div class="node"><div class="q">③ 治療をいつ始めるか（推奨2-3）</div>
+<div class="br">
+<div><div class="if">副腎不全が疑われる（低Na・高K・脱水・哺乳不良・低血糖）</div><div class="then"><b>結果を待たずに治療開始</b>。治療前の採血（ACTH・電解質・血糖・アルドステロン・PRA・血液ガス、17-OHP）だけは先に確保</div></div>
+<div><div class="if">全身状態が良く診断がはっきりしない</div><div class="then">ACTH負荷試験（250 µg/m²静注、生後24〜48時間以降。筋注60分後の17-OHPでも評価可）。Endocrine Societyは0.25 mg、極低出生体重児は0.125 mg、0分と60分</div></div>
+</div></div>
+</div>
+<div class="crit">
+<div class="card"><h3>早産児の偽陽性をどう扱うか</h3>
+<ul>
+<li>胎児副腎由来のステロイドとの交差反応と、実際のストレスで17-OHPが高く出やすい。東京都の陽性的中率は37週以降33.3%に対し37週未満2%（ガイドライン）。</li>
+<li>対策：在胎週数別カットオフ、LC-MS/MSによる二次検査、11-デオキシコルチゾール/17-OHP比、21-DOF。抽出法で1.45%だった再採血率がLC-MS/MSで0.15%に下がった報告がある。</li>
+<li>Endocrine Society 2018も在胎週数別の基準（推奨1.2）とLC-MS/MSの二次検査（推奨1.3、遺伝子検査より優先）を勧める。</li>
+</ul></div>
+<div class="card"><h3>LC-MS/MS二次検査の判定例（ガイドラインに引用された山岸らの基準）</h3>
+<ul>
+<li><b>精密検査</b>：17-OHP ≧50 ng/mL、または37週以上で17-OHP ≧20 ng/mL、または21-DOF ≧2 ng/mL</li>
+<li><b>再採血</b>：17-OHP ≧2.5 ng/mL かつ 11-DOF/17-OHP ≦0.2 かつ（17-OHP＋A4）/コルチゾール ≧0.1</li>
+</ul>
+<p class="mute">一施設の報告値。実際の判定は各自治体のスクリーニング機関の基準に従う。</p></div>
+</div>
+</div></section>
+
+<section class="band" id="type"><div class="wrap">
+<h2>3. 病型の見分け方</h2>
+<div class="scroll"><table class="stack l">
+<thead><tr><th>病型</th><th>見つかる時期</th><th>46,XX外性器</th><th>46,XY外性器</th><th>電解質・レニン</th><th>17-OHP</th><th>治療</th></tr></thead>
+<tbody>
+<tr class="key"><td><b>塩喪失型</b></td><td>スクリーニング、生後1〜2週の塩喪失</td><td>男性化</td><td>正常</td><td><span class="lo">Na↓</span> <span class="hi">K↑</span> <span class="hi">PRA↑↑</span></td><td><span class="hi">↑↑</span></td><td>HC＋FC＋乳児期の食塩</td></tr>
+<tr><td><b>単純男性化型</b></td><td>スクリーニング、女児の外性器、男児は幼児期の成長加速・早発恥毛</td><td>男性化</td><td>正常</td><td>正常（PRAは正常〜<span class="hi">↑</span>のことがある）</td><td><span class="hi">↑↑</span></td><td>HC。PRAが高ければFCも考える</td></tr>
+<tr><td><b>非古典型</b></td><td>小児期の早発恥毛・骨年齢促進、思春期以降の多毛・月経異常。スクリーニングでは多くが見逃される</td><td>正常</td><td>正常</td><td>正常</td><td>基礎値は正常〜軽度<span class="hi">↑</span>、ACTH負荷で<span class="hi">↑</span></td><td>症状があるときだけHC</td></tr>
+</tbody></table></div>
+<p class="mute">塩喪失型と単純男性化型の区別は新生児期には難しいことがあり、実際には「新生児期に塩喪失があったか」と経過で決まる。PRA高値・Na低下傾向があればFCを入れて様子をみる。非古典型の成人女性のスクリーニングでは17-OHP 1.7 ng/mLをカットオフにすると感度100%だった報告がガイドラインに引用されている。</p>
+</div></section>
+
+<section class="band" id="table"><div class="wrap">
+<h2>4. 鑑別表：17-OHP・塩喪失・血圧・外性器を同じ列で並べる</h2>
+<p class="mute"><span class="hi">↑</span>高値、<span class="lo">↓</span>低値、→正常。典型パターンであり、重症度や時期で変わります。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>疾患</th><th>17-OHP</th><th>Na / K</th><th>血圧</th><th>PRA</th><th>アルドステロン</th><th>46,XX外性器</th><th>46,XY外性器</th><th>決め手</th></tr></thead>
+<tbody id="ddx"></tbody></table></div>
+<p class="mute">ガイドラインの診断基準で除外が必須とされるのは3βHSD欠損症・POR欠損症・11β水酸化酵素欠損症。そのほかの行（リポイド過形成、先天性副腎低形成、偽性低アルドステロン症1型、早産児の偽陽性）は、新生児期の塩喪失やスクリーニング陽性で並ぶ疾患として病態生理から典型像を並べたもの。偽性低アルドステロン症は「アルドステロンが高いのに効かない」病態で、アルドステロンが低い21-OHDとはここで分かれる。</p>
+</div></section>
+
+<section class="band" id="tx"><div class="wrap">
+<h2>5. 治療：何をどれだけ、年齢でどう変わるか</h2>
+<p>ガイドライン2021の要点は、<b>成長期の維持療法はヒドロコルチゾン（HC）を1日3回</b>（推奨3-2、3-3。プレドニゾロン・デキサメタゾンなど長時間作用型は成長期に使わない）、<b>塩喪失型の新生児・乳児にはフルドロコルチゾン（FC）と食塩</b>（推奨3-5）、<b>過少も過剰も避けて個別に調整</b>（推奨3-4）です。</p>
+<div class="scroll"><table class="stack l">
+<thead><tr><th>時期</th><th>ヒドロコルチゾン</th><th>フルドロコルチゾン</th><th>食塩（NaCl）</th></tr></thead>
+<tbody>
+<tr class="key"><td><b>新生児期の初期治療</b></td><td>25〜100 mg/m²/日 分3。アンドロゲンが抑えられたら5〜7日ごとを目安に減量し、<b>生後3〜4週までに維持量へ</b>（推奨3-1）</td><td>0.025〜0.2 mg/日 分2</td><td>塩喪失型で0.1〜0.2 g/kg/日 分3〜8</td></tr>
+<tr><td><b>新生児・乳児期の維持</b></td><td>10〜20 mg/m²/日 分3</td><td>0.025〜0.2 mg/日 分2</td><td>0.1〜0.2 g/kg/日 分3〜8</td></tr>
+<tr><td><b>幼児期・学童期・思春期</b></td><td>10〜15 mg/m²/日 分3</td><td>0.025〜0.2 mg/日 分2（年齢とともに必要量は減る）</td><td>乳児期を過ぎれば通常不要</td></tr>
+<tr><td><b>成人期</b>（表2）</td><td>15〜25 mg/日 分2〜3</td><td>0.05〜0.2 mg/日 分1〜2</td><td>—</td></tr>
+</tbody></table></div>
+<p class="mute">数値は日本のガイドライン2021の表1・表2。Endocrine Society 2018（表2）は成長期のHC 10〜15 mg/m²/日 分3、FC 0.05〜0.2 mg/日、乳児期の食塩1〜2 g/日（17〜34 mEq/日）を数回の哺乳に分けて、としている。</p>
+<div class="crit">
+<div class="card"><h3>用量で気をつけること</h3>
+<ul>
+<li>生理的なコルチゾール産生はHC換算で<b>5〜6 mg/m²/日</b>。維持量はその2倍前後で、ACTHを抑えてアンドロゲンを止めるための上乗せ分を含む。</li>
+<li><b>乳児期に20 mg/m²/日超、思春期に15〜17 mg/m²/日超</b>で成人身長が下がる（両ガイドライン）。</li>
+<li>17-OHPを<b>正常化させるのは過量</b>のサイン。目標は「やや高め」（<a href="#mon">6. モニタリング</a>）。</li>
+<li>FCの必要量は新生児・乳児で最も多く、腎の鉱質コルチコイド感受性が上がるにつれて減る。乳幼児でもFC過剰で収縮期血圧が上がりうる。</li>
+</ul></div>
+<div class="card"><h3>日本で使う製剤と適応</h3>
+<ul>
+<li><b>コートリル錠10mg</b>（ヒドロコルチゾン）：効能に「副腎性器症候群」「急性副腎皮質機能不全」があり、使い方は適応内。用法用量は<b>成人1日10〜120 mgのみで小児用量の記載はない</b>。乳児の数mg単位の投与には錠剤を粉砕した散剤を使うことが多い。新生児・乳児で一過性の肥大型心筋症の報告あり（添付文書9.7）。</li>
+<li><b>フロリネフ錠0.1mg</b>（フルドロコルチゾン酢酸エステル）：効能は<b>塩喪失型先天性副腎皮質過形成症</b>とアジソン病。通常1日0.02〜0.1 mgを2〜3回に分け、<b>新生児・乳児は0.025〜0.05 mgから開始</b>（添付文書）。ガイドラインの上限0.2 mg/日は添付文書の通常量を超える。添付文書は特に新生児・乳児期から電解質・レニン活性・血圧を定期的に測るよう求めている。</li>
+<li><b>食塩</b>：塩化ナトリウム（原末）をミルクや水に溶いて分割投与。1 gでNa 約17 mEq。</li>
+</ul></div>
+<div class="card"><h3>国内で使えない・使いにくいもの</h3>
+<ul>
+<li><b>小児用ヒドロコルチゾン顆粒（Alkindi）</b>：欧州などで承認されている乳幼児向けの低用量製剤。国内では承認されていない。</li>
+<li><b>クリネセルフォント</b>（CRENESSITY、CRF1受容体拮抗薬）：米国で2024年12月承認。HCに併用してアンドロゲンを抑え、HCを減らせる。<b>国内未承認</b>で、日本小児内分泌学会・日本内分泌学会が4歳以上の古典型について未承認薬の要望を出している（2026年）。</li>
+<li><b>出生前デキサメタゾン</b>：両ガイドラインとも研究段階の扱い。Endocrine Societyは倫理審査を経た臨床研究の中でのみとしている（推奨2.1〜2.2）。</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band" id="calc-s"><div class="wrap">
+<h2>5-2. 体重・身長から用量を計算する</h2>
+<p>体表面積はMosteller式（√(身長cm×体重kg÷3600)）。結果は目安で、実際の処方は経過と検査で調整します。</p>
+<div class="crit">
+<div class="card"><h3>入力</h3>
+<p><label for="wt">体重（kg）</label><br><input class="inp" id="wt" type="number" min="1" max="100" step="0.1" value="3.2" inputmode="decimal"></p>
+<p><label for="ht">身長（cm）</label><br><input class="inp" id="ht" type="number" min="35" max="190" step="0.1" value="50" inputmode="decimal"></p>
+<p><label for="ag">時期</label><br><select class="inp" id="ag" style="width:auto"><option value="0" selected>新生児・乳児</option><option value="1">幼児〜思春期</option></select></p>
+</div>
+<div class="card"><h3>結果</h3><div id="calc" aria-live="polite"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="stress"><div class="wrap">
+<h2>5-3. シックデイとストレス時の増量</h2>
+<p>副腎クリーゼは10歳未満、特に1歳未満に多く、胃腸炎がきっかけになることが多い（ガイドライン第6章）。<b>シックデイルールは一度で終わらせず、受診のたびに繰り返し指導</b>します。</p>
+<div class="stage">
+<div><div class="n">軽度：増量しない</div>予防接種、微熱の上気道炎、軽い運動や心理的ストレス。維持量のまま（ES推奨4.8も日常のストレスや軽症では増量しないとしている）。</div>
+<div><div class="n">中等度：内服を増やす</div>発熱&gt;38.5℃、胃腸炎、小手術、歯科治療など。<b>維持量の3〜4倍、または50〜100 mg/m²/日</b>を回数を分けて。</div>
+<div><div class="n">重度・飲めない：注射</div>嘔吐で内服できない、ぐったり、意識が悪い。<b>ヒドロコルチゾン50 mg/m²を静注か筋注</b>（目安：乳幼児25 mg、学童50 mg、成人100 mg）。その後50〜100 mg/m²/日を持続静注。敗血症・大手術では100 mg/m²/日。</div>
+</div>
+<div class="crit">
+<div class="card"><h3>家族に渡すもの（ガイドライン第6章）</h3>
+<ul>
+<li><b>医療識別票</b>（副腎機能低下症であることを示すカードやブレスレット）を常に携行。</li>
+<li><b>緊急用の自己注射</b>：ヒドロコルチゾンコハク酸エステル（ソル・コーテフ注射用100mgなど）を処方し、溶解・筋注の手技を練習。注射後は<b>そのまま医療機関を受診</b>。</li>
+<li>書面のシックデイ表：何度で何倍、何回吐いたら注射して受診、を家族の言葉で書く。</li>
+</ul></div>
+<div class="card"><h3>添付文書の扱い</h3>
+<ul>
+<li>ソル・コーテフ注射用100mgの添付文書（2025年11月改訂以降）は、<b>急性副腎皮質機能不全（副腎クリーゼ）に限って在宅自己注射</b>を記載。対象に先天性副腎皮質酵素欠損症が挙がり、患者・家族への教育訓練と、注射後すぐ受診する指導を求めている。</li>
+<li>同じ添付文書は小児への筋注を「なるべく避けること」とするが、クリーゼでラインが取れない場面では筋注がガイドラインの推奨。</li>
+<li>2024年秋にソル・コーテフ注射用100mgの出荷停止があり、学会が代替案を出した。現在の供給状況は院内の薬剤部で確認する。</li>
+</ul></div>
+<div class="card"><h3>周術期（ガイドライン第6章）</h3>
+<ul>
+<li>麻酔導入時にHC 50 mg/m²（成人100 mg）をボーラス。</li>
+<li>その後50〜100 mg/m²/日（成人200 mg/日）を持続静注し、術後は状態に応じて数日で維持量へ。</li>
+<li>Endocrine Society（表4）は初回の非経口量を乳幼児25 mg、学童50 mg、成人100 mgとし、以後は初回量の1/4を6時間ごととしている。</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band" id="mon"><div class="wrap">
+<h2>6. モニタリング：いつ何を測り、何を見て増減するか</h2>
+<div class="scroll"><table class="stack l">
+<thead><tr><th>指標</th><th>測り方・頻度</th><th>目標</th><th>高いとき</th><th>低いとき</th></tr></thead>
+<tbody>
+<tr class="key"><td><b>17-OHP</b></td><td><b>早朝の服用前</b>など毎回同じタイミング（推奨4-3）</td><td>正常化させない。4〜12 ng/mLとする報告（思春期は5.9 ng/mL未満の報告も）</td><td>アンドロゲンと成長速度・骨年齢も高ければHCを増やす。内服を確認</td><td>過量。成長速度が落ちていればHCを減らす</td></tr>
+<tr><td><b>アンドロステンジオン・テストステロン</b></td><td>17-OHPと一緒に</td><td>年齢・性別の基準内〜やや高め</td><td>アンドロゲン作用が出ている。HC増量を考える</td><td>過量のサイン</td></tr>
+<tr><td><b>レニン活性（PRA）</b></td><td>電解質・血圧と一緒に</td><td>正常上限〜軽度高値。過度に抑えない</td><td>FC・食塩の不足（Na低下があればなおさら）</td><td>FC・食塩の過剰。血圧を確認して減らす</td></tr>
+<tr><td><b>Na・K・血圧</b></td><td>受診ごと</td><td>正常</td><td>血圧が高ければFC過剰を疑う</td><td>Na低・K高はFC・食塩不足</td></tr>
+<tr><td><b>身長・体重（成長速度）</b></td><td>受診ごと。肥満度・身長年齢で補正したBMIも（推奨4-1）</td><td>標準的な成長速度</td><td>成長加速はアンドロゲン過剰</td><td>成長速度低下・体重増加はHC過量（医原性クッシング）</td></tr>
+<tr><td><b>骨年齢</b></td><td><b>2歳以降</b>に年1回。成長が急に変わったときと思春期は6か月ごと（推奨4-2）</td><td>暦年齢に沿う</td><td>促進はアンドロゲン過剰</td><td>遅延はHC過量</td></tr>
+<tr><td><b>尿中プレグナントリオロン</b></td><td>24時間尿または早朝第1尿</td><td>1.2〜2.1 mg/m²/日、第1尿で2.2〜3.3 mg/gCr（日本人小児の報告）</td><td>コントロール不良</td><td>過量</td></tr>
+<tr><td><b>精巣超音波</b>（男児）</td><td>10歳以降、1〜2年ごと（推奨4-6）</td><td>精巣副腎遺残腫瘍（TART）がない</td><td colspan="2">TARTがあればコントロールを見直す</td></tr>
+</tbody></table></div>
+<div class="crit">
+<div class="card"><h3>受診間隔（Endocrine Society 推奨4.12）</h3>
+<ul><li>生後3か月までは密に</li><li>その後18か月までは<b>3か月ごと</b></li><li>18か月以降は<b>4か月ごと</b></li></ul>
+<p class="mute">日本のガイドラインは乳児期の具体的な採血間隔を定めていない。新生児期の減量中は電解質を頻回に確認する。</p></div>
+<div class="card"><h3>読み方のコツ</h3>
+<ul>
+<li>1回の17-OHPだけで増減しない。<b>成長速度・骨年齢・アンドロゲン</b>と合わせ、方向がそろったときに動く。</li>
+<li>新生児・乳児のPRAは生理的に高く、参考にとどめる（ガイドライン）。</li>
+<li>Endocrine Societyは具体的な目標値を示さず、「よく治療された患者は17-OHP・A4が正常上限〜軽度高値」としている。</li>
+</ul></div>
+</div>
+<div class="note">「数値を正常に戻す」のではなく、「成長と思春期を年齢どおりに進める最小量」を探すのが維持療法の目標です。過少はアンドロゲン過剰と骨年齢の進行、過量は成長抑制と肥満で、どちらも成人身長を下げます。</div>
+</div></section>
+
+<section class="band" id="case"><div class="wrap">
+<h2>7. 症例報告型の経過図：新生児期の急性期から維持期まで</h2>
+<p>上段に治療薬の投与期間と用量、下段に検査値を同じ時間軸で並べた図です。変化の大きい最初の4週は目盛を広げています。くる病版と同じ形なので、実際の症例ではこの数値を差し替えれば使えます。</p>
+<figure>
+<svg id="cs" role="img" aria-label="塩喪失型21-OHDの男児の模式症例。生後8日にスクリーニング陽性で受診、低Na・高Kあり。ヒドロコルチゾンを100 mg/m²/日で開始し、週ごとに50、25と減らして4週で15 mg/m²/日の維持量へ。フルドロコルチゾン0.1 mg/日と食塩を併用し、食塩は1歳で終了、フルドロコルチゾンは1歳以降0.05 mg/日。生後7か月の発熱時にヒドロコルチゾンを3倍に。Naは2週、Kは1〜2週で基準内、17-OHPは2週で目標範囲に入る" style="width:100%;display:block"></svg>
+<figcaption><b>模式症例（実在の患者データではありません）</b>：塩喪失型の男児。生後8日（day 0）、体重3.0 kg・体表面積約0.2 m²、Na 127、K 7.2 mEq/L、17-OHP 150 ng/mL。用量は<a href="#tx">5の表</a>の範囲内に置いた一例、検査値は治療反応を想定した値です。17-OHPとPRAは対数目盛。灰色の帯は目標範囲の目安（17-OHPは服用前の4〜12 ng/mL）で、新生児・乳児のPRAは生理的に高いため帯を置いていません。狭い画面ではヒドロコルチゾンをHC、フルドロコルチゾンをFCと略しています。</figcaption>
+</figure>
+</div></section>
+
+<section class="band" id="tmpl"><div class="wrap">
+<h2>8. 21-OHD用クリニカルコースの雛形</h2>
+<p>くる病版と同じ雛形を、21-OHDの項目に入れ替えました。<b>横軸を時間、縦軸を検査値と治療</b>にして、冒頭に「診断の根拠・除外した疾患・治療反応」の3行を書いておきます。</p>
+<div class="crit">
+<div class="card"><h3>冒頭の要約（3行）</h3>
+<ul><li><b>診断の根拠</b>：例）スクリーニング17-OHP ○ ng/mL、Na ○/K ○、Prader ○度、CYP21A2 ○/○</li><li><b>除外した疾患と理由</b>：例）尿ステロイドプロフィルで11β・3βHSD・PORを否定</li><li><b>治療と反応</b>：例）○日で電解質正常化、○週で維持量へ、シックデイ○回</li></ul></div>
+<div class="card"><h3>時間軸のルール</h3>
+<ul><li>列は「治療開始からの日数」で固定（day0, 7, 14, 28, 3m, 6m, 12m…）</li><li>HCはmg/日とmg/m²/日を両方書く（体表面積が変わるため）</li><li>17-OHPは服用前か後かを必ず記録</li><li>シックデイ・入院・注射は日付と量を1行で</li></ul></div>
+</div>
+<div class="scroll"><table class="tmpl" id="tt">
+<thead><tr><th>項目</th><th>目標・基準</th><th>day 0</th><th>day 7</th><th>day 14</th><th>day 28</th><th>3m</th><th>6m</th><th>12m</th><th>メモ</th></tr></thead>
+<tbody id="tb"></tbody></table></div>
+<p style="margin-top:14px"><button class="btn" id="cp" type="button">表をコピー（Excelに貼り付け）</button> <span class="mute" id="cpm" aria-live="polite"></span></p>
+</div></section>
+
+<section class="band" id="src"><div class="wrap">
+<h2>出典</h2>
+<ol class="src">
+<li>日本小児内分泌学会（性分化・副腎疾患委員会、マススクリーニング委員会）、日本マススクリーニング学会、日本小児泌尿器科学会、日本内分泌学会、厚労省難治性疾患政策研究事業「21-水酸化酵素欠損症の診断・治療のガイドライン（2021年改訂版）」2021年10月公開. <a href="https://www.pref.toyama.jp/documents/13562/cah_guideline_2021_revised_10-27.pdf">PDF（富山県掲載版）</a>／<a href="https://minds.jcqhc.or.jp/summary/c00693/">Minds</a>／<a href="https://minds.jcqhc.or.jp/summary/e00084/">英語版</a>。新生児マススクリーニングの章（第1章）を含み、日本マススクリーニング学会が共同で作成。2026年12月時点で、これより新しい改訂版は見つからなかった。</li>
+<li>Speiser PW, Arlt W, Auchus RJ, et al. Congenital Adrenal Hyperplasia Due to Steroid 21-Hydroxylase Deficiency: An Endocrine Society Clinical Practice Guideline. J Clin Endocrinol Metab 2018;103:4043–4088. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6456929">PMC</a>／<a href="https://www.endocrine.org/clinical-practice-guidelines/congenital-adrenal-hyperplasia-guideline-resources">Endocrine Society</a></li>
+<li>コートリル錠10mg 添付文書（2026年3月改訂）. <a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/672212_2452002F1030_3_07">PMDA</a></li>
+<li>フロリネフ錠0.1mg 添付文書（2026年4月改訂）. <a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/112268_2452003F1035_2_07">PMDA</a></li>
+<li>ソル・コーテフ注射用100mg 添付文書（2026年3月改訂）. <a href="https://labeling.pfizer.com/ShowLabeling.aspx?id=15763">ファイザー</a></li>
+<li>日本小児内分泌学会「ソル・コーテフ注射用100mg製剤の出荷停止に伴う代替案」2024年10月. <a href="https://jspe.umin.jp/pdf/news_241021.pdf">PDF</a>／日本内分泌学会 供給予定の案内. <a href="https://www.j-endo.jp/modules/news/index.php?content_id=262">お知らせ</a></li>
+<li>厚生労働省 医療上の必要性の高い未承認薬・適応外薬の要望（クリネセルフォント、日本小児内分泌学会・日本内分泌学会）. <a href="https://www.mhlw.go.jp/content/11120000/001744423.pdf">PDF</a>／FDA. FDA approves new treatment for congenital adrenal hyperplasia（2024年12月）. <a href="https://fda.gov/news-events/press-announcements/fda-approves-new-treatment-congenital-adrenal-hyperplasia">FDA</a></li>
+<li>European Medicines Agency. Alkindi（hydrocortisone granules）EPAR. <a href="https://www.ema.europa.eu/en/medicines/human/EPAR/alkindi">EMA</a></li>
+</ol>
+<p class="mute">2026年12月作成。教育用のまとめで、個々の患者の診療判断は最新の添付文書と施設の方針に従ってください。鑑別表の一部と経過図の数値は病態生理と想定に基づく模式です。</p>
+</div></section>
+
+<script>
+{
+/* 目次などのページ内リンク：ミニ置き場の中（srcdoc）で開いても置き場の最初の画面に飛ばないよう、スクロールだけで動かす */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+const U='<span class="hi">↑</span>',UU='<span class="hi">↑↑</span>',D='<span class="lo">↓</span>',N='→';
+const rows=[
+['21-OHD 塩喪失型',UU,D+' / '+U,N+'〜'+D,UU,D,'男性化',N,'17-OHP・21-DOF著高',1],
+['21-OHD 単純男性化型',UU,N,N,N+'〜'+U,N,'男性化',N,'電解質正常で17-OHP高値',1],
+['21-OHD 非古典型',N+'〜'+U+'（負荷で'+U+'）',N,N,N,N,N,N,'ACTH負荷後の17-OHP',1],
+['11β水酸化酵素欠損症（CYP11B1）',U,N+'〜'+U+' / '+D,U,D,D,'男性化',N,'高血圧・低K、11-デオキシコルチゾールとDOC高値',0],
+['3βHSD欠損症（HSD3B2）',N+'〜'+U+'（末梢変換）',D+' / '+U,N+'〜'+D,U,D,'軽度男性化',D+'（男性化不全）','17OH-プレグネノロン・DHEA高値（Δ5/Δ4比）',0],
+['POR欠損症',U,N,N,N,N,'男性化',D+'（男性化不全）','骨格異常（Antley-Bixler様）、妊娠中の母体男性化、尿ステロイドで複数酵素の低下',0],
+['リポイド副腎過形成（StAR）',D,D+' / '+U,N+'〜'+D,UU,D,N,'女性型','全ステロイド低値、CTで脂肪に富む大きな副腎',0],
+['先天性副腎低形成（NR0B1/DAX-1）',D,D+' / '+U,N+'〜'+D,UU,D,'—（X連鎖で男児）',N,'全ステロイド低値、ACTH高値、のちに低ゴナドトロピン性性腺機能低下',0],
+['偽性低アルドステロン症1型',N,D+' / '+U,N+'〜'+D,UU,UU,N,N,'アルドステロンが著高なのに塩喪失（不応）',0],
+['早産児・低出生体重児の偽陽性',U+'（免疫測定法で偽高値）',N,N,N,N,N,N,'在胎週数別カットオフ、LC-MS/MS、尿ステロイドで否定',0]];
+document.getElementById('ddx').innerHTML=rows.map(r=>'<tr'+(r[9]?' class="key"':'')+'>'+r.slice(0,9).map((c,i)=>'<td>'+(i==0?'<b>'+c+'</b>':c)+'</td>').join('')+'</tr>').join('');
+
+const T=[['治療イベント',''],['ヒドロコルチゾン（mg/日・mg/m²/日）','10〜20（乳児）'],['フルドロコルチゾン（mg/日）',''],['食塩（g/日）','乳児期'],['体重（kg）・身長（cm）・BSA',''],['Na / K（mEq/L）',''],['血糖（mg/dL）',''],['17-OHP（ng/mL）服用前','4〜12'],['ACTH（pg/mL）',''],['PRA（ng/mL/h）','正常上限〜軽度高値'],['アンドロステンジオン（ng/mL）','年齢・性別'],['血圧（mmHg）',''],['骨年齢','2歳以降年1回'],['外性器（Prader）・色素沈着','']];
+document.getElementById('tb').innerHTML=T.map(r=>'<tr><td>'+r[0]+'</td><td class="mute">'+r[1]+'</td>'+'<td class="e"></td>'.repeat(7)+'<td></td></tr>').join('');
+document.getElementById('cp').addEventListener('click',async()=>{
+ const tsv=[...document.querySelectorAll('#tt tr')].map(tr=>[...tr.cells].map(c=>c.textContent).join('\t')).join('\n');
+ const m=document.getElementById('cpm');
+ try{await navigator.clipboard.writeText(tsv);m.textContent='コピーしました'}catch(e){m.textContent='コピーできませんでした。表を選択してコピーしてください'}});
+
+/* 用量計算 */
+const wt=document.getElementById('wt'),ht=document.getElementById('ht'),ag=document.getElementById('ag'),out=document.getElementById('calc');
+const f=(x,d)=>(Math.round(x*10**d)/10**d).toLocaleString('ja-JP');
+function calc(){const w=parseFloat(wt.value),h=parseFloat(ht.value);
+ if(!(w>0&&w<=100&&h>=35&&h<=190)){out.textContent='体重1〜100 kg、身長35〜190 cmで入れてください';return}
+ const bsa=Math.sqrt(w*h/3600),inf=ag.value=='0',mx=inf?20:15;
+ const R=[];
+ R.push(['体表面積','Mosteller','<b>'+f(bsa,3)+' m²</b>']);
+ if(inf)R.push(['HC 新生児初期量','25〜100 mg/m²/日 分3','<b>'+f(bsa*25,1)+'〜'+f(bsa*100,1)+' mg/日</b>（1回 '+f(bsa*25/3,1)+'〜'+f(bsa*100/3,1)+' mg）']);
+ R.push(['HC 維持量',(inf?'10〜20':'10〜15')+' mg/m²/日 分3','<b>'+f(bsa*10,1)+'〜'+f(bsa*mx,1)+' mg/日</b>（1回 '+f(bsa*10/3,1)+'〜'+f(bsa*mx/3,1)+' mg）']);
+ R.push(['HC 中等度ストレス','維持量の3〜4倍 または 50〜100 mg/m²/日','<b>'+f(bsa*50,0)+'〜'+f(bsa*100,0)+' mg/日</b>を分3〜4']);
+ R.push(['HC 緊急の静注・筋注','50 mg/m²','<b>'+f(bsa*50,0)+' mg</b>（目安：乳幼児25 mg、学童50 mg、成人100 mg）']);
+ R.push(['フルドロコルチゾン','0.025〜0.2 mg/日 分2',inf?'新生児・乳児は添付文書どおり<b>0.025〜0.05 mg/日</b>から開始（フロリネフ0.1 mg錠の1/4〜1/2）':'<b>0.025〜0.2 mg/日</b>（添付文書の通常量は0.02〜0.1 mg/日）']);
+ if(inf)R.push(['食塩（塩喪失型）','0.1〜0.2 g/kg/日 分3〜8','<b>'+f(w*.1,2)+'〜'+f(w*.2,2)+' g/日</b>（Na 約'+f(w*.1*17.1,0)+'〜'+f(w*.2*17.1,0)+' mEq/日）']);
+ out.innerHTML='<div class="scroll"><table><tbody>'+R.map(r=>'<tr><td>'+r[0]+'</td><td class="mute">'+r[1]+'</td><td style="text-align:left">'+r[2]+'</td></tr>').join('')+'</tbody></table></div><p class="mute">コートリル錠10mgは乳児では粉砕して散剤で量る。上限の目安（乳児20、思春期15〜17 mg/m²/日）を超えると成人身長が下がる。</p>';}
+[wt,ht].forEach(x=>x.addEventListener('input',calc));ag.addEventListener('change',calc);calc();
+
+/* 経過図 */
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()||'#333';
+const CS=document.getElementById('cs');
+const WK=[0,1,2,4,13,26,52,78,104];
+const DR=[
+ ['ヒドロコルチゾン','--hi',[[0,1,'100 mg/m²/日'],[1,2,'50'],[2,3,'25'],[3,104,'15 mg/m²/日 分3（体重に合わせ再計算）']]],
+ ['フルドロコルチゾン','--lo',[[0,52,'0.1 mg/日 分2'],[52,104,'0.05 mg/日']]],
+ ['食塩','--ok',[[0,52,'0.15 g/kg/日 分6']]]];
+const LB=[
+ ['Na','mEq/L',[127,133,137,138,139,139,140,139,140],[135,145],[120,148],0],
+ ['K','mEq/L',[7.2,5.8,5.2,5.0,4.8,4.6,4.5,4.4,4.4],[3.5,5.5],[3,8],0],
+ ['17-OHP','ng/mL',[150,30,12,8,7,9,6,8,7],[4,12],[1,300],1],
+ ['PRA','ng/mL/h',[60,30,18,12,8,6,4,3.5,3],null,[1,100],1]];
+function caseFig(){
+ const W=CS.clientWidth;if(!W)return;const sm=W<560;
+ const ink=css('--ink'),mu=css('--mute'),ln=css('--line'),pn=css('--panel');
+ const L=sm?62:150,R=sm?12:24,top=34,bh=40,ph=sm?74:84,gap=14;
+ const by=top,py0=by+DR.length*bh+26,H=py0+LB.length*(ph+gap)+34;
+ CS.setAttribute('viewBox','0 0 '+W+' '+H);CS.setAttribute('height',H);
+ const X=w=>L+(W-L-R)*(w<=4?.36*w/4:.36+.64*(w-4)/100);
+ const tw=t=>[...t].reduce((a,c)=>a+(c.charCodeAt(0)>255?(sm?10.5:12):(sm?6:6.8)),0);let o='';
+ const tk=sm?[[0,'0'],[2,'2週'],[4,'4週'],[26,'6か月'],[52,'1歳'],[104,'2歳']]:[[0,'0'],[1,'1週'],[2,'2週'],[3,'3週'],[4,'4週'],[13,'3か月'],[26,'6か月'],[52,'1歳'],[78,'1歳半'],[104,'2歳']];
+ tk.forEach(([w,t],i)=>{o+='<line x1="'+X(w)+'" x2="'+X(w)+'" y1="'+(top-6)+'" y2="'+(H-30)+'" stroke="'+ln+'"/><text x="'+X(w)+'" y="'+(H-12)+'" font-size="12" fill="'+mu+'" text-anchor="'+(i==tk.length-1?'end':'middle')+'">'+t+'</text>'});
+ o+='<line x1="'+X(4)+'" x2="'+X(4)+'" y1="'+(top-6)+'" y2="'+(H-30)+'" stroke="'+mu+'" stroke-dasharray="2 3"/><text x="'+(X(4)+4)+'" y="'+(H-30-4)+'" font-size="11" fill="'+mu+'">ここから目盛を圧縮</text>';
+ [[0,'▼生後8日 受診・治療開始','start'],[30,'▼発熱：HC 3倍×2日','middle'],[104,'▼骨年齢','end']].forEach(([w,t,a])=>{if(sm&&w==104)return;o+='<text x="'+X(w)+'" y="14" font-size="11.5" fill="'+ink+'" text-anchor="'+a+'">'+t+'</text>'});
+ o+='<line x1="'+X(30)+'" x2="'+X(30)+'" y1="18" y2="'+(by+40)+'" stroke="'+ink+'" stroke-width="1.5" stroke-dasharray="2 2"/><rect x="'+(X(30)-4)+'" y="'+(by+12)+'" width="8" height="28" rx="2" fill="'+ink+'"/>';
+ DR.forEach(([n,c,seg],i)=>{const y=by+i*bh,col=css(c);
+  o+='<text x="'+(L-8)+'" y="'+(y+25+4)+'" font-size="'+(sm?11:13)+'" fill="'+ink+'" text-anchor="end" font-weight="600">'+(sm?['HC','FC','食塩'][i]:n)+'</text>';
+  seg.forEach(([a,b,t],k)=>{const x1=X(a),x2=X(b),h=20,op=(i==0&&k==3)||(i==1&&k==1)?.55:1;
+   o+='<rect x="'+(x1+1)+'" y="'+(y+16)+'" width="'+(x2-x1-2)+'" height="'+h+'" rx="4" fill="'+col+'" opacity="'+op+'"/>';
+   const inside=tw(t)<x2-x1-10;
+   if(inside)o+='<text x="'+(x1+6)+'" y="'+(y+16+14)+'" font-size="'+(sm?10:11.5)+'" fill="#fff">'+t+'</text>';
+   else if(!(i==0&&k>0&&k<3))o+='<text x="'+(x1+2)+'" y="'+(y+12)+'" font-size="'+(sm?10:11)+'" fill="'+ink+'">'+t+'</text>'});
+  });
+ LB.forEach(([n,u,v,ref,rg,lg],i)=>{const y0=py0+i*(ph+gap),tr=x=>lg?Math.log10(x):x,Y=x=>y0+ph-(tr(x)-tr(rg[0]))/(tr(rg[1])-tr(rg[0]))*ph;
+  o+='<rect x="'+L+'" y="'+y0+'" width="'+(W-L-R)+'" height="'+ph+'" fill="none" stroke="'+ln+'"/>';
+  if(ref)o+='<rect x="'+L+'" y="'+Y(Math.min(ref[1],rg[1]))+'" width="'+(W-L-R)+'" height="'+(Y(Math.max(ref[0],rg[0]))-Y(Math.min(ref[1],rg[1])))+'" fill="'+pn+'"/>';
+  o+='<text x="'+(L-8)+'" y="'+(y0+ph/2)+'" font-size="'+(sm?11:13)+'" fill="'+ink+'" text-anchor="end" font-weight="600">'+n+'</text><text x="'+(L-8)+'" y="'+(y0+ph/2+15)+'" font-size="11" fill="'+mu+'" text-anchor="end">'+u+(lg?'（対数）':'')+'</text>';
+  const col=i==0?css('--lo'):i==1||i==2?css('--hi'):css('--ok');
+  o+='<polyline points="'+v.map((q,k)=>X(WK[k])+','+Y(q)).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2.4"/>';
+  v.forEach((q,k)=>{const x=X(WK[k]),y=Y(q);o+='<circle cx="'+x+'" cy="'+y+'" r="3.6" fill="'+css('--bg')+'" stroke="'+col+'" stroke-width="2"/>';
+   if(!sm||k%2==0||k==8){const up=y-y0>16;o+='<text x="'+x+'" y="'+(up?y-8:y+16)+'" font-size="11" fill="'+ink+'" text-anchor="'+(k==0?'start':k==8?'end':'middle')+'">'+q+'</text>'}})});
+ CS.innerHTML=o}
+const roC=new ResizeObserver(caseFig);roC.observe(CS);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',caseFig);new MutationObserver(caseFig).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+<script data-mini-sw>(function(){if(!/\/tools\/[^/]*$/.test(location.pathname))return;var root=location.pathname.replace(/tools\/[^/]*$/,"");if("serviceWorker"in navigator)navigator.serviceWorker.register(root+"sw.js").catch(function(){});if(navigator.standalone===true&&window.top===window){addEventListener("DOMContentLoaded",function(){var a=document.createElement("a");a.href=root;a.textContent="\u2039 ミニ置き場";a.style.cssText="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;background:rgba(20,24,32,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;padding:10px 14px;border-radius:20px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.3)";document.body.appendChild(a)})}})()</script>
+</body>
+</html>
