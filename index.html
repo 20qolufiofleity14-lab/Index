@@ -49,6 +49,10 @@ main{max-width:720px;margin:0 auto;padding-block:12px 96px}
 .card .t b{display:block;font-size:.95rem;line-height:1.3}
 .card .t small{display:block;color:var(--muted);font-size:.74rem;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .m{appearance:none;border:1px solid var(--line);background:var(--surface2);border-radius:999px;width:32px;height:32px;font-weight:900;color:var(--muted)}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 2px;align-items:center}.tagrow .lbl{font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--muted);margin-right:2px}
+.tagchip{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:700;min-height:34px}.tagchip small{color:var(--muted);font-weight:500;margin-left:3px}.tagchip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}.tagchip[aria-pressed="true"] small{color:inherit;opacity:.8}
+.badge.tg{color:var(--muted);border-color:var(--line)}.badge.sub{opacity:.85;border-style:dashed}
+.tagpick{display:flex;flex-wrap:wrap;gap:6px}.tagpick button{appearance:none;border:1.5px solid var(--line);background:var(--surface2);border-radius:999px;padding:5px 11px;font-size:.82rem;font-weight:700;color:var(--fg)}.tagpick button[aria-pressed="true"]{border-color:var(--c,var(--accent));background:color-mix(in srgb,var(--c,var(--accent)) 16%,transparent)}.tagnew{display:flex;gap:6px;margin-top:8px}.tagnew input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--surface2);color:var(--fg)}.tagnew button{appearance:none;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 10px;font-size:.8rem}
 .badge{display:inline-block;font-size:.66rem;font-weight:700;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:1px}
 .empty{text-align:center;color:var(--muted);padding:40px 12px;line-height:1.8}
 .empty b{color:var(--fg)}
@@ -149,6 +153,14 @@ if(!cats.find(c=>c.id==='other')){cats.push({id:'other',n:'共通・その他',k
 if(!ls.get('mini.conf.added',false)){if(!cats.find(c=>c.id==='conf')){const i=cats.findIndex(c=>c.id==='other');cats.splice(i<0?cats.length:i,0,{id:'conf',n:'学会関連',k:6});ls.set('mini.cats',cats)}ls.set('mini.conf.added',true)}
 if(!ls.get('mini.adr.added',false)){for(const c of [{id:'adrenal',n:'副腎',k:5},{id:'water',n:'水・電解質',k:8}]){if(!cats.find(x=>x.id===c.id)){const i=cats.findIndex(x=>x.id==='conf'||x.id==='other');cats.splice(i<0?cats.length:i,0,c)}}ls.set('mini.cats',cats);ls.set('mini.adr.added',true)}
 if(!ls.get('mini.blood.added',false)){if(!cats.find(x=>x.id==='blood')){const i=cats.findIndex(x=>x.id==='conf'||x.id==='other');cats.splice(i<0?cats.length:i,0,{id:'blood',n:'血液',k:9})}ls.set('mini.cats',cats);ls.set('mini.blood.added',true)}
+/* tags: 分類（cat）は1つ＝色。tags は追加の分類（cat id）や横断タグ（#クリニカルコース など）を複数持てる */
+const DEFAULT_TAGS=[{id:'course',n:'クリニカルコース'}];
+let tagDefs=ls.get('mini.tags',null);if(!Array.isArray(tagDefs))tagDefs=DEFAULT_TAGS.map(x=>({...x}));
+for(const d of DEFAULT_TAGS)if(!tagDefs.find(x=>x.id===d.id))tagDefs.unshift({...d});ls.set('mini.tags',tagDefs);
+const tagOf=id=>tagDefs.find(x=>x.id===id);
+const tagsOf=t=>Array.isArray(t.tags)?t.tags:[];
+const hasCat=(t,id)=>t.cat===id||tagsOf(t).includes(id);
+const parseTags=s=>String(s||'').split(/[,\s、]+/).map(x=>x.replace(/^#/,'').trim()).filter(Boolean);
 const catOf=id=>cats.find(c=>c.id===id)||cats.find(c=>c.id==='other');
 const CATS=new Proxy({},{get:(_,id)=>{const c=catOf(id);return {n:c.n,c:`var(--k${c.k})`}}});
 const KW=[['conf',/学会|JSPE|抄録|日程/i],['blood',/移植|HSCT|血液|白血病|TBI|抗がん剤|小児がん/i],['thyroid',/甲状腺|橋本|バセドウ|TSH|TRH|CH /i],['puberty',/思春期|CPP|乳房|性腺/],['adrenal',/副腎|CAH|コルチゾ|ステロイド/],['water',/尿崩|SIADH|ナトリウム|電解質|水代謝/],['growth',/身長|成長|IGF|GH|ソマト|ALP|骨|カルシウム/],['glucose',/糖|DKA|低血糖|インスリン|ケトン/],['metab',/代謝|アミノ酸|PKU|OTC|カルニチン|脂肪酸|FAOD|ライソゾーム|尿素|有機酸/]];
@@ -159,7 +171,7 @@ function parseHTML(html,fname){
   const title=(tm?tm[1].replace(/\s+/g,' ').trim():'')||fname.replace(/\.html?$/i,'');
   let cat=meta('mini-category');
   if(!cats.find(c=>c.id===cat))cat=guessCat(title);
-  return {title,cat,desc:meta('mini-desc')};
+  return {title,cat,desc:meta('mini-desc'),tags:parseTags(meta('mini-tags'))};
 }
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -167,7 +179,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&g
 const kb=n=>n>1048576?(n/1048576).toFixed(1)+'MB':Math.round(n/1024)+'KB';
 
 /* ---------- state & render ---------- */
-let tools=[],cat=ls.get('mini.tab','all'),q='',sortBy=ls.get('mini.sort','manual');if(cat!=='all'&&!cats.find(c=>c.id===cat))cat='all';
+let tagF=ls.get('mini.tagf',''),tools=[],cat=ls.get('mini.tab','all'),q='',sortBy=ls.get('mini.sort','manual');if(cat!=='all'&&!cats.find(c=>c.id===cat))cat='all';
 const main=document.getElementById('main');
 async function load(){tools=await getAll();
   for(const t of tools){if(!cats.find(c=>c.id===t.cat)){t.cat=guessCat(t.title);await put(t)}}
@@ -182,15 +194,18 @@ async function syncShelfInner(){
     const t=tools.find(x=>x.shelf===e.file);
     if(t&&t.v===e.v){if(e.upd&&t.upd!==e.upd){t.upd=e.upd;await put(t);changed||(tools._updOnly=1)}continue}
     let html;try{const r=await fetch('tools/'+encodeURIComponent(e.file),{cache:'no-store'});if(!r.ok)continue;html=await r.text()}catch(_){continue}
-    if(t){await put({...t,html,size:html.length,v:e.v,upd:e.upd||Date.now(),cat:t.catByUser?t.cat:(cats.find(c=>c.id===e.cat)?e.cat:guessCat(t.title))})}
-    else{await put({id:uid(),shelf:e.file,v:e.v,title:e.title,cat:cats.find(c=>c.id===e.cat)?e.cat:guessCat(e.title),desc:e.desc||'',html,size:html.length,added:Date.now(),upd:e.upd||Date.now(),opened:0,pinned:false,ord:-Date.now()})}
+    if(t){await put({...t,html,size:html.length,v:e.v,upd:e.upd||Date.now(),tags:t.tagsByUser?tagsOf(t):(e.tags||[]),cat:t.catByUser?t.cat:(cats.find(c=>c.id===e.cat)?e.cat:guessCat(t.title))})}
+    else{await put({id:uid(),shelf:e.file,v:e.v,title:e.title,tags:e.tags||[],cat:cats.find(c=>c.id===e.cat)?e.cat:guessCat(e.title),desc:e.desc||'',html,size:html.length,added:Date.now(),upd:e.upd||Date.now(),opened:0,pinned:false,ord:-Date.now()})}
     changed++}
   if(changed){await load();toast(changed+'個 棚から届きました')}else if(tools._updOnly)await load()
 }
 function render(){
   renderTabs();
   const ql=q.trim().toLowerCase();
-  let list=tools.filter(t=>(cat==='all'||t.cat===cat)&&(!ql||(t.title+' '+(t.desc||'')).toLowerCase().includes(ql)));
+  if(tagF&&!tagOf(tagF))tagF='';
+  const tagName=id=>tagOf(id)?'#'+tagOf(id).n:(cats.find(c=>c.id===id)?CATS[id].n:'');
+  const inCat=tools.filter(t=>cat==='all'||hasCat(t,cat));
+  let list=inCat.filter(t=>(!tagF||tagsOf(t).includes(tagF))&&(!ql||(t.title+' '+(t.desc||'')+' '+tagsOf(t).map(tagName).join(' ')).toLowerCase().includes(ql)));
   const byOrd=(a,b)=>(a.ord??1e15)-(b.ord??1e15)||(b.opened||b.added||0)-(a.opened||a.added||0);
   const pins=list.filter(t=>t.pinned).sort(byOrd);
   const updOf=t=>t.upd||t.added||0;
@@ -201,12 +216,16 @@ function render(){
   const stamp=t=>sortBy==='upd'?`<em class="when">更新 ${md(updOf(t))}</em>`:sortBy==='opened'?`<em class="when">${t.opened?'開いた '+md(t.opened):'未読'}</em>`:'';
   const sortBar=`<span class="sortbar" role="group" aria-label="並び順">${[['manual','自分の順'],['upd','更新順'],['opened','開いた順']].map(([k,n])=>`<button data-sort="${k}" aria-pressed="${sortBy===k}">${n}</button>`).join('')}</span>`;
   if(!tools.length){main.innerHTML=`<div class="empty"><b>まだ何もありません</b><br>Claudeとのトークでツールを渡して「棚に入れて」と頼むと、ここに並びます。</div>${footnote()}`;return}
-  main.innerHTML=`<div class="sec${pins.length?'':' dim'}" data-zone="pin">ピン留め${pins.length?'':'（ここにカードを置くとピン留め）'}</div><div class="pins" data-zone="pin">${pins.map(t=>`<button class="pin item" data-id="${t.id}" data-open="${t.id}" style="--c:${CATS[t.cat].c}">${esc(t.title)}<span class="grip" data-grip="${t.id}">≡</span></button>`).join('')}</div>`+
+  const usedTags=tagDefs.filter(d=>tools.some(t=>tagsOf(t).includes(d.id)));
+  const tagRow=usedTags.length?`<div class="tagrow" role="group" aria-label="タグで絞り込み"><span class="lbl">タグ</span>${usedTags.map(d=>`<button class="tagchip" data-tag="${esc(d.id)}" aria-pressed="${tagF===d.id}">#${esc(d.n)}<small>${inCat.filter(t=>tagsOf(t).includes(d.id)).length}</small></button>`).join('')}</div>`:'';
+  const badges=t=>`<span class="badge">${CATS[t.cat].n}</span>`+tagsOf(t).filter(id=>id!==t.cat&&tagName(id)).map(id=>tagOf(id)?`<span class="badge tg">#${esc(tagOf(id).n)}</span>`:`<span class="badge sub" style="--c:${CATS[id].c}">${esc(CATS[id].n)}</span>`).join('');
+  main.innerHTML=tagRow+`<div class="sec${pins.length?'':' dim'}" data-zone="pin">ピン留め${pins.length?'':'（ここにカードを置くとピン留め）'}</div><div class="pins" data-zone="pin">${pins.map(t=>`<button class="pin item" data-id="${t.id}" data-open="${t.id}" style="--c:${CATS[t.cat].c}">${esc(t.title)}<span class="grip" data-grip="${t.id}">≡</span></button>`).join('')}</div>`+
    `<div class="sec secrow" data-zone="list"><span>${pins.length?'そのほか':'一覧'}（${rest.length}）</span>${sortBar}</div>`+
-   (rest.length?`<div class="list" data-zone="list">${rest.map(t=>`<div class="card item" data-id="${t.id}" style="--c:${CATS[t.cat].c}"><span class="grip" data-grip="${t.id}">≡</span><button class="t" data-open="${t.id}"><b>${esc(t.title)}</b><small><span class="badge">${CATS[t.cat].n}</span>${stamp(t)}${esc(t.desc||'')||(t.opened?'最後に開いた日 '+new Date(t.opened).toLocaleDateString('ja-JP'):'まだ開いていない')}</small></button><button class="m" data-menu="${t.id}" aria-label="メニュー">⋯</button></div>`).join('')}</div>`:`<div class="list empty" data-zone="list">該当なし</div>`)+
-   `<p class="hint">${sortBy==='manual'?'≡ をつかんで並び替え。':'いまは'+(sortBy==='upd'?'更新':'開いた')+'順で表示中（自分の並び順はそのまま保存されています）。'}上の分類タブに落とすと移動。タブ右端の＋で分類を追加。</p>`+footnote();
+   (rest.length?`<div class="list" data-zone="list">${rest.map(t=>`<div class="card item" data-id="${t.id}" style="--c:${CATS[t.cat].c}"><span class="grip" data-grip="${t.id}">≡</span><button class="t" data-open="${t.id}"><b>${esc(t.title)}</b><small>${badges(t)}${stamp(t)}${esc(t.desc||'')||(t.opened?'最後に開いた日 '+new Date(t.opened).toLocaleDateString('ja-JP'):'まだ開いていない')}</small></button><button class="m" data-menu="${t.id}" aria-label="メニュー">⋯</button></div>`).join('')}</div>`:`<div class="list empty" data-zone="list">該当なし</div>`)+
+   `<p class="hint">${sortBy==='manual'?'≡ をつかんで並び替え。':'いまは'+(sortBy==='upd'?'更新':'開いた')+'順で表示中（自分の並び順はそのまま保存されています）。'}上の分類タブに落とすと移動。⋯ から別の分類やタグ（#クリニカルコース など）を複数つけられます。タブ右端の＋で分類を追加。</p>`+footnote();
   main.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>open(b.dataset.open));
   main.querySelectorAll('[data-menu]').forEach(b=>b.onclick=()=>menu(b.dataset.menu));
+  main.querySelectorAll('[data-tag]').forEach(b=>b.onclick=()=>{tagF=tagF===b.dataset.tag?'':b.dataset.tag;ls.set('mini.tagf',tagF);render()});
   main.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{sortBy=b.dataset.sort;ls.set('mini.sort',sortBy);render()});
   main.querySelectorAll('[data-grip]').forEach(g=>dragItem(g));
 }
@@ -299,9 +318,15 @@ function menu(id){const t=tools.find(x=>x.id===id);if(!t)return;
   <div class="fld"><label>表示名</label><input id="eTitle" value="${esc(t.title)}"></div>
   <div class="fld"><label>ひとこと（検索にも使われます）</label><input id="eDesc" value="${esc(t.desc||'')}" placeholder="例：年齢別IGF-1基準値の早見"></div>
   <div class="fld"><label>分類</label><div class="seg" id="seg">${cats.map(k=>`<button data-k="${k.id}" aria-pressed="${t.cat===k.id}" style="--c:var(--k${k.k})">${esc(k.n)}</button>`).join('')}</div></div>
+  <div class="fld"><label>ほかの分類・タグ（いくつでも）</label><div class="tagpick" id="tpick"></div><div class="tagnew"><input id="tNew" placeholder="新しいタグ名（例：比較）"><button id="tAdd">＋タグ</button></div></div>
   <div class="acts"><button class="btn pri" id="eSave">保存</button><button class="btn" id="ePin">${t.pinned?'ピンを外す':'ピン留め'}</button><button class="btn danger" id="eDel">削除</button></div>`,CATS[t.cat].c);
-  let c=t.cat;sheetIn.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{c=b.dataset.k;sheetIn.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===c));sheet.style.setProperty('--c',CATS[c].c)});
-  sheetIn.querySelector('#eSave').onclick=async()=>{t.title=sheetIn.querySelector('#eTitle').value.trim()||t.title;t.desc=sheetIn.querySelector('#eDesc').value.trim();if(t.cat!==c)t.catByUser=true;t.cat=c;await put(t);closeSheet();load();toast('保存しました')};
+  let c=t.cat,tg=[...tagsOf(t)];
+  const drawPick=()=>{const box=sheetIn.querySelector('#tpick');box.innerHTML=tagDefs.map(d=>`<button data-t="${esc(d.id)}" aria-pressed="${tg.includes(d.id)}">#${esc(d.n)}</button>`).join('')+cats.filter(k=>k.id!==c&&k.id!=='other').map(k=>`<button data-t="${k.id}" aria-pressed="${tg.includes(k.id)}" style="--c:var(--k${k.k})">${esc(k.n)}にも</button>`).join('');
+    box.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const id=b.dataset.t;tg=tg.includes(id)?tg.filter(x=>x!==id):[...tg,id];b.setAttribute('aria-pressed',tg.includes(id))})};
+  drawPick();
+  sheetIn.querySelector('#tAdd').onclick=()=>{const v=sheetIn.querySelector('#tNew').value.replace(/^#/,'').trim();if(!v)return;let d=tagDefs.find(x=>x.n===v);if(!d){d={id:'t'+Date.now().toString(36),n:v};tagDefs.push(d);ls.set('mini.tags',tagDefs)}if(!tg.includes(d.id))tg.push(d.id);sheetIn.querySelector('#tNew').value='';drawPick()};
+  sheetIn.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{c=b.dataset.k;tg=tg.filter(x=>x!==c);drawPick();sheetIn.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===c));sheet.style.setProperty('--c',CATS[c].c)});
+  sheetIn.querySelector('#eSave').onclick=async()=>{t.title=sheetIn.querySelector('#eTitle').value.trim()||t.title;t.desc=sheetIn.querySelector('#eDesc').value.trim();if(t.cat!==c)t.catByUser=true;t.cat=c;tg=tg.filter(x=>x!==c);if(tg.join()!==tagsOf(t).join())t.tagsByUser=true;t.tags=tg;await put(t);closeSheet();load();toast('保存しました')};
   sheetIn.querySelector('#ePin').onclick=async()=>{t.pinned=!t.pinned;await put(t);closeSheet();load()};
   
   sheetIn.querySelector('#eDel').onclick=()=>{openSheet(`<h2>「${esc(t.title)}」を削除しますか？</h2><p style="font-size:.85rem;color:var(--muted)">このミニコンテンツは置き場から消えます。ミニの中で保存していた記録は残るので、同じものをまた追加すれば続きから使えます。</p><div class="acts"><button class="btn danger fill" id="yes">削除する</button><button class="btn" id="no">やめる</button></div>`,'var(--ng)');
@@ -340,7 +365,7 @@ function tabScrollSetup(box){if(box.dataset.sc)return;box.dataset.sc=1;
   let block=false;box.addEventListener('click',e=>{if(block){e.stopPropagation();e.preventDefault()}},true);
 }
 function renderTabs(){const box=document.querySelector('.tabs');
-  const n=id=>tools.filter(t=>id==='all'||t.cat===id).length;
+  const n=id=>tools.filter(t=>id==='all'||hasCat(t,id)).length;
   box.innerHTML=`<button role="tab" data-cat="all" aria-selected="${cat==='all'}">すべて <small>${n('all')}</small></button>`+
    cats.map(c=>`<button role="tab" data-cat="${c.id}" style="--c:var(--k${c.k})" aria-selected="${cat===c.id}">${esc(c.n)} <small>${n(c.id)}</small></button>`).join('')+
    '';
@@ -362,7 +387,7 @@ function catSheet(){
   const commit=()=>cats.forEach((c,i)=>{const v=sheetIn.querySelector('#cn'+i).value.trim();if(v)c.n=v});
   sheetIn.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{commit();const i=+b.dataset.up;[cats[i-1],cats[i]]=[cats[i],cats[i-1]];saveCats();catSheet();render()});
   sheetIn.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{commit();const c=cats[+b.dataset.rm];cats.splice(+b.dataset.rm,1);saveCats();
-    for(const t of tools)if(t.cat===c.id){t.cat='other';await put(t)}if(cat===c.id)cat='all';catSheet();load()});
+    for(const t of tools){let ch=0;if(t.cat===c.id){t.cat='other';ch=1}if(tagsOf(t).includes(c.id)){t.tags=tagsOf(t).filter(x=>x!==c.id);ch=1}if(ch)await put(t)}if(cat===c.id)cat='all';catSheet();load()});
   sheetIn.querySelector('#catAdd').onclick=()=>{commit();const v=sheetIn.querySelector('#newCat').value.trim();if(!v){sheetIn.querySelector('#newCat').focus();return}
     let k=0;while(used.has(k)&&k<7)k++;if(used.has(k))k=cats.length%8;
     const id='c'+Date.now().toString(36);cats.splice(cats.findIndex(c=>c.id==='other'),0,{id,n:v,k});saveCats();cat=id;ls.set('mini.tab',cat);catSheet();render();toast(`「${v}」を追加しました`)};
