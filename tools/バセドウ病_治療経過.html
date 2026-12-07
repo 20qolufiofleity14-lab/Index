@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>バセドウ病（小児）の治療経過：MMIの開始量の幅、減量、やめ方</title>
+<meta name="mini-category" content="thyroid">
+<meta name="mini-tags" content="course">
+<meta name="mini-title" content="バセドウ病 治療経過（経過図つき）">
+<meta name="mini-desc" content="MMIの開始量を重症度・体重・年齢の幅で、βブロッカー、減量の進め方と維持量、やめ方と中止後の再発、副作用の見張り、開始から中止後までの経過図">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 臨床的・静か。くる病版・21-OHD版と同じ
+   LAYOUT: 経過図→目安→用量（幅で）→減量・維持→やめ方→計算→モニタリング→雛形→（復習）→出典 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12171b);--ink:light-dark(#14212b,#e6ebee);--mute:light-dark(#5b6872,#9aa7b0);--line:light-dark(#d9dfe3,#2c363d);--panel:light-dark(#f3f6f7,#1a2126);--hi:light-dark(#c4302b,#ff7a6e);--lo:light-dark(#1d58a6,#7fb0ff);--ok:light-dark(#3f5f4a,#9cc7a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;font-weight:700;line-height:1.25;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,4.6vw,46px)}h2{font-size:clamp(22px,2.6vw,28px);margin-top:.2em}h3{font-size:18px;margin-top:1.4em}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.band+.band{border-top:1px solid var(--line)}
+p{margin:.4em 0 .9em;max-width:72ch}.mute{color:var(--mute);font-size:14px}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{border-color:var(--ink)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:17px}
+.keys{display:grid;gap:10px;margin:16px 0 0;padding:0;list-style:none}
+.keys li{padding:12px 14px;background:var(--panel);border-radius:10px}
+.keys b{font-family:"Zen Kaku Gothic New",sans-serif}
+figure{margin:0}figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.hi{color:var(--hi);font-weight:600}.lo{color:var(--lo);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:center;vertical-align:top}
+th{font-weight:600;font-size:13.5px;color:var(--mute);background:var(--panel)}
+td:first-child,th:first-child{text-align:left}
+.stack.l td{text-align:left}td:first-child{min-width:7.5em}
+tr.key td{background:light-dark(#fff8f2,#211a16)}
+.scroll{overflow-x:auto}
+.crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin-top:0}
+.card ul{margin:.3em 0;padding-left:1.2em}
+.tree{display:grid;gap:12px;margin-top:16px}
+.node{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel)}
+.node .q{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:17px}
+.br{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:10px}
+.br>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.br .if{font-size:13.5px;color:var(--mute)}
+.br .then{font-weight:600;margin-top:4px}
+.stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(max-width:700px){.stage{grid-template-columns:minmax(0,1fr)}}
+.stage>div{border-top:4px solid var(--ink);padding:10px 2px}
+.stage .n{font-family:"Zen Kaku Gothic New";font-weight:700}
+.note{border-left:3px solid var(--hi);padding:6px 14px;margin:14px 0;background:var(--panel);border-radius:0 8px 8px 0}
+.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--lo);outline-offset:2px}
+.inp{font:inherit;font-size:16px;min-height:44px;width:8em;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.tmpl td,.tmpl th{text-align:left;white-space:nowrap}.tmpl td.e{min-width:64px}
+ol.src{padding-left:1.3em;font-size:14px}ol.src li{margin:.4em 0}
+a{color:var(--lo)}
+section[id]{scroll-margin-top:12px}@media(min-width:900px){section[id]{scroll-margin-top:64px}}
+/* 経路図 */
+#path{width:100%;height:auto;display:block}
+#path .bx{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+#path .bx.up{fill:light-dark(#fdeceb,#3a1f1d);stroke:var(--hi)}
+#path .bx.dn{fill:light-dark(#e9f0fa,#1a2738);stroke:var(--lo);stroke-dasharray:5 4}
+#path .t1{font:600 15px "Noto Sans JP",sans-serif;fill:var(--ink)}
+#path .t2{font:11.5px "Noto Sans JP",sans-serif;fill:var(--mute)}
+#path .up .t1,#path .t1.up{fill:var(--hi)}#path .t1.dn{fill:var(--lo)}
+#path .ar{stroke:var(--mute);stroke-width:1.4;fill:none;marker-end:url(#ah)}
+#path .ar.w{stroke-dasharray:3 4}
+#path .en{font:11px "Noto Sans JP",sans-serif;fill:var(--mute)}
+#path .blk{stroke:var(--hi);stroke-width:3}
+#path .blkt{font:700 12.5px "Noto Sans JP",sans-serif;fill:var(--hi)}
+#path .col{font:700 13px "Zen Kaku Gothic New",sans-serif;fill:var(--ink)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+.top{padding-bottom:0}.top h1{font-size:clamp(26px,3.6vw,38px)}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:14px 0 6px}
+.glance>div{background:var(--panel);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.glance .k{font-size:13px;color:var(--mute)}.glance b{font-family:"Zen Kaku Gothic New",sans-serif;font-size:20px;line-height:1.3}
+.glance .u{font-size:13px;color:var(--mute)}@media(min-width:900px){.glance{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:600px){.glance b{font-size:17px}}
+.rv{background:var(--panel)}
+</style>
+<style>.rng{font-variant-numeric:tabular-nums}.why{font-size:14px;color:var(--mute)}</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="scroll" aria-label="目次">
+<a href="#case">経過図</a><a href="#glance">目安</a><a href="#tx">開始量（幅）</a><a href="#taper">減量と維持</a><a href="#stop">やめ方</a><a href="#after">中止後・再発</a><a href="#calc-s">用量計算</a><a href="#mon">副作用の見張り</a><a href="#tmpl">雛形</a><a href="#rv">復習</a><a href="#src">出典</a>
+</nav>
+<header class="band top"><div class="wrap">
+<h1>バセドウ病（小児）治療の目安と経過：MMIの開始からやめるまで</h1>
+</div></header>
+
+<section class="band" id="case" style="padding-top:8px"><div class="wrap">
+<h2>クリニカルコース：中等症の思春期女児、MMI開始から中止後まで</h2>
+<p class="mute">上段が治療薬、下段が検査値。横軸は治療開始からの月数（後半は間隔が広い）。灰色の帯は基準域の目安。実際の症例は数値を差し替えて使えます。</p>
+<figure>
+<svg data-c="g1" role="img" aria-label="バセドウ病の12歳女児の模式症例。FT4 5.8 ng/dLでMMI 15 mg/日とプロプラノロールを開始。1か月半でFT4が正常域に入り、10、7.5、5 mg/日と減量。TSHは4〜5か月遅れて回復。5 mg/日を1年あまり続けたのち5 mg隔日に減らし、TRAb陰性で機能正常が1年続いた30か月で中止。中止後も1年は3か月ごとに確認。" style="width:100%;display:block"></svg>
+<figcaption><b>模式症例（実在の患者データではありません）</b>：12歳女児、体重40 kg。動悸・手指振戦・びまん性甲状腺腫。FT4 5.8 ng/dL、TSH 測定感度未満、TRAb 18 IU/L。開始量は0.375 mg/kg/日（下の表の「軽度〜中等度 0.2〜0.5 mg/kg/日」の中で、成人量上限15 mg/日に収まる量）。<b>同じ体重・重症度でも 10〜20 mg/日の幅で始めることがある</b>ので、開始量は<a href="#tx">1の表</a>の幅から選んでください。</figcaption>
+</figure>
+</div></section>
+
+<section class="band" id="glance"><div class="wrap">
+<h2>治療の目安（数字は幅で）</h2>
+<div class="glance">
+<div><span class="k">MMI 開始（軽度〜中等度）</span><b class="rng">0.2〜0.5 mg/kg/日</b><span class="u">分1〜2。成人量（15 mg/日）を超えない（GL2016）</span></div>
+<div><span class="k">MMI 開始（重症）</span><b class="rng">〜1.0 mg/kg/日</b><span class="u">最大30 mg/日。20 mg/日以上は無顆粒球症が増える</span></div>
+<div><span class="k">添付文書の小児量</span><b class="rng">10〜20／20〜30 mg/日</b><span class="u">5〜10歳／10〜15歳、分2〜4</span></div>
+<div><span class="k">βブロッカー（脈が速い間）</span><b class="rng">0.5〜2 mg/kg/日</b><span class="u">プロプラノロール分3。喘息ではβ1選択性へ</span></div>
+<div><span class="k">FT4が正常化するまで</span><b class="rng">1〜3か月</b><span class="u">7歳未満は平均6か月かかるという報告</span></div>
+<div><span class="k">TSHが戻るまで</span><b class="rng">FT4から数か月遅れ</b><span class="u">減量はFT4を指標に。TSH抑制だけで増量しない</span></div>
+<div><span class="k">維持量</span><b class="rng">5 mg隔日〜5〜10 mg/日</b><span class="u">開始量のおよそ1/4（GL2016）</span></div>
+<div><span class="k">中止を考える</span><b class="rng">18〜24か月以上</b><span class="u">最少量で6か月以上正常＋TRAb陰性などを総合判断</span></div>
+</div>
+<p class="mute">「この量で始める」という単一の値はありません。重症度（FT4・甲状腺腫・症状）、体重、年齢、副作用の心配で幅の中から選びます。数値は小児期発症バセドウ病診療のガイドライン2016（<a href="#src">R1</a>）とメルカゾール添付文書（<a href="#src">R2</a>）による。</p>
+</div></section>
+
+<section class="band" id="tx"><div class="wrap">
+<h2>1. 開始量（すべて幅で）</h2>
+<p>第一選択はチアマゾール（MMI、メルカゾール）。小児ではPTUは重篤な肝障害のため原則使いません。開始量は<b>体重換算・年齢の目安・添付文書</b>の3つの物差しがあり、それぞれ幅があります。体重換算で選び、他の2つで大きく外れていないか確かめる使い方が実際的です。</p>
+<h3>重症度で選ぶ（体重換算）</h3>
+<div class="scroll"><table class="stack l">
+<thead><tr><th>重症度（治療前FT4の目安）</th><th>MMI 開始量</th><th>上限</th><th>選び方</th></tr></thead>
+<tbody>
+<tr><td><b>軽度</b>（FT4 &lt;5 ng/dL）</td><td><b>0.2〜0.5 mg/kg/日</b> 分1〜2</td><td>成人量 15 mg/日</td><td>低めから始めても寛解率は変わらない。効きが足りなければ増やす</td></tr>
+<tr class="key"><td><b>中等度</b>（FT4 5〜7 ng/dL）</td><td><b>0.5 mg/kg/日前後</b>（0.3〜0.7の範囲で調整）</td><td>成人量 15〜30 mg/日</td><td>2週後のFT4の下がり方を見て増減</td></tr>
+<tr><td><b>重度</b>（FT4 ≥7 ng/dL、心不全症状）</td><td><b>0.7〜1.0 mg/kg/日</b> 分2</td><td>30 mg/日</td><td>早く正常化させたい例。副作用は量依存なので、正常化したら早めに減らす</td></tr>
+</tbody></table></div>
+<p class="mute">FT4の区切りは測定キットで変わる参考値（GL2016）。甲状腺腫の大きさ、症状、超音波の血流も合わせて重症度を決めます。</p>
+<h3>年齢で見当をつける（体重換算との照合用）</h3>
+<div class="scroll"><table class="stack l">
+<thead><tr><th>年齢</th><th>米国GLの目安</th><th>国内の報告</th><th>添付文書（メルカゾール）</th></tr></thead>
+<tbody>
+<tr><td>乳児</td><td>1.25 mg/日</td><td rowspan="1">—</td><td>記載なし</td></tr>
+<tr><td>1〜5歳</td><td>2.5〜5 mg/日</td><td>4歳未満 2.5〜10 mg/日</td><td>記載なし</td></tr>
+<tr><td>5〜10歳</td><td>5〜10 mg/日</td><td>4〜10歳 10〜20 mg/日</td><td><b>10〜20 mg/日</b> 分2〜4</td></tr>
+<tr><td>10〜18歳</td><td>10〜20 mg/日</td><td>10歳以上 15〜30 mg/日</td><td>10〜15歳 <b>20〜30 mg/日</b> 分2〜4</td></tr>
+</tbody></table></div>
+<p class="why">物差しによって同じ年齢でも2倍ほど違います。GL2016は「大量でも効果は変わらず副作用だけ増える」「低用量で始めて足りなければ増量でよい」という立場なので、迷ったら幅の下〜中ほどから始めて2週後に見直すのが無難です。7歳未満は体重あたり多め（平均0.7 mg/kg/日）を要することが多いという報告もあります。</p>
+<h3>併用する薬</h3>
+<div class="scroll"><table class="stack l">
+<thead><tr><th>薬</th><th>量（幅）</th><th>いつまで</th><th>注意</th></tr></thead>
+<tbody>
+<tr class="key"><td><b>プロプラノロール</b></td><td>0.5〜2 mg/kg/日 分3</td><td>脈が落ち着くまで（多くは数週）。FT4が下がってきたら漸減して中止</td><td>喘息には使わない</td></tr>
+<tr><td><b>アテノロール</b>（β1選択性）</td><td>1〜2 mg/kg/日 分1</td><td>同上</td><td>喘息合併ならこちら</td></tr>
+<tr><td><b>ヨウ化カリウム</b></td><td>幼児〜学童 10〜20 mg/日、中学生 38.2〜76.4 mg/日（1〜2丸）</td><td>MMIが使えない間、術前</td><td>エスケープと中止後の急な再燃に注意。専門医と相談</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="taper"><div class="wrap">
+<h2>2. 減量の進め方と維持量</h2>
+<div class="stage">
+<div><div class="n">開始〜正常化</div>2週ごとにFT4・FT3・TSH・血算・肝機能。FT4が下がりきらなければ増量。FT3はFT4より遅れて下がる。</div>
+<div><div class="n">減量期</div><b>FT4が正常域に入ったら</b>、1〜4週ごとに段階的に減らす（添付文書）。目安は1回に現量の1/4〜1/3ずつ（例：15→10→7.5→5 mg/日）。TSHが測れるようになったら、TSHを正常に保つことを目標に。</div>
+<div><div class="n">維持期</div>維持量 <b>5 mg隔日〜5〜10 mg/日</b>（開始量のおよそ1/4）。3〜4か月ごとに機能とTRAb。減量で不安定なら、少量MMIに少量LT4を足して安定させる方法もある（GL2016で容認）。</div>
+</div>
+<div class="note">TSHは数か月抑制されたまま残ることがあります。<b>FT4が正常〜低めなのにTSHが低いだけ</b>なら、増量ではなく減量を続けます。逆にFT4が下がりすぎたら減量を早めます（甲状腺腫が大きくなる、TSHが上がるのは効きすぎのサイン）。</div>
+</div></section>
+
+<section class="band" id="stop"><div class="wrap">
+<h2>3. やめ方</h2>
+<p>明確な中止基準はありません（GL2016）。少なくとも<b>18〜24か月</b>続け、次をそろえて判断します。1〜2年で寛解しなくても、すぐに手術や131Iへ切り替える必要はなく、5〜10年続けて寛解する例もあります。</p>
+<div class="scroll"><table class="stack l">
+<thead><tr><th>見るもの</th><th>中止を考えてよい状態</th><th>注意</th></tr></thead>
+<tbody>
+<tr class="key"><td><b>維持量</b></td><td>5 mg隔日（1日あたり2.5 mg相当）で<b>6か月以上</b>、TSHを含めて正常</td><td>最少量で正常な期間が長いほど寛解しやすい</td></tr>
+<tr><td><b>TRAb</b></td><td>陰性が続いている</td><td>陰性でも約30%は再発、陽性でも約30%は寛解。単独では決めない</td></tr>
+<tr><td><b>甲状腺腫</b></td><td>小さくなっている</td><td>大きいままは再発しやすい</td></tr>
+<tr><td><b>時期</b></td><td>受験・進学・新学期を避ける</td><td>環境の変化で再発しやすい</td></tr>
+</tbody></table></div>
+<div class="crit">
+<div class="card"><h3>手術・131Iへ切り替えを考えるとき</h3><ul>
+<li>重い副作用（無顆粒球症、重い肝障害、血管炎）でMMIが使えない</li>
+<li>服薬が続かず機能が安定しない</li>
+<li>甲状腺腫が大きく薬で難治、早く確実に治したい事情がある</li>
+<li>131Iは5歳以下は原則禁忌、18歳以下は慎重投与。手術は全摘または準全摘（術後はLT4を一生）</li></ul></div>
+<div class="card"><h3>家族に先に話しておくこと</h3><ul>
+<li>小児の寛解率は約30%（報告により18〜65%）。成人より治療が長くなりやすい</li>
+<li>症状が消えても自己判断でやめない理由（TRAbの値を見せながら）</li>
+<li>中止後の再発は1年以内が多いが、その後もありうる</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="after"><div class="wrap">
+<h2>4. 中止後と再発</h2>
+<div class="stage">
+<div><div class="n">中止〜1年</div><b>1〜3か月ごと</b>にFT4・TSH（施設により幅）。再発の多くはこの期間。動悸・体重減少・汗が増えたら臨時に採血。</div>
+<div><div class="n">1〜2年</div>3〜6か月ごとにTSH・FT4・TRAb。</div>
+<div><div class="n">2〜3年以降</div>TRAb陰性で機能正常が続けば年1回、本人・家族と相談して終了も検討。再燃の可能性は残ると伝える。</div>
+</div>
+<div class="note">再発したら、前回効いた量を参考に<b>重症度に応じた量で再開</b>します（再発時はたいてい初回より軽い）。2回目以降の再発や長期化では、手術・131Iを一度は選択肢として話します。</div>
+</div></section>
+
+<section class="band" id="calc-s"><div class="wrap">
+<h2>5. 体重から量の幅を出す</h2>
+<p>体重を入れると、重症度ごとのMMIの幅とβブロッカーの幅を出します。5 mg錠（2.5 mg錠もある）で飲める量に丸めています。</p>
+<div class="crit">
+<div class="card"><h3>入力</h3>
+<p><label for="wt">体重（kg）</label><br><input class="inp" id="wt" type="number" min="5" max="120" step="0.1" value="40" inputmode="decimal"></p>
+</div>
+<div class="card"><h3>結果</h3><div id="calc" aria-live="polite"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="mon"><div class="wrap">
+<h2>6. 副作用の見張り</h2>
+<div class="scroll"><table class="stack l">
+<thead><tr><th>時期</th><th>受診・採血</th><th>見るもの</th></tr></thead>
+<tbody>
+<tr class="key"><td><b>開始〜2か月</b></td><td>2週ごと</td><td>FT4・FT3・TSH、血算＋分画、AST・ALT・γGTP・T-Bil・CK、尿</td></tr>
+<tr><td><b>2〜3か月</b></td><td>2〜3週ごと（少なくとも3か月はこの頻度）</td><td>同上</td></tr>
+<tr><td><b>維持期</b></td><td>3〜4か月ごと</td><td>甲状腺機能、TRAb、血算・肝機能</td></tr>
+</tbody></table></div>
+<div class="crit">
+<div class="card"><h3>無顆粒球症（約0.35%）</h3><ul>
+<li>多くは開始3か月以内。20 mg/日以上で増える</li>
+<li>発熱・咽頭痛 → <b>服薬を止めて当日受診、血算</b>（電話で済ませない）</li>
+<li>好中球 &lt;500/µL → 中止、無機ヨウ素へ。PTUへは替えない（交差反応）。G-CSF、専門施設へ</li></ul></div>
+<div class="card"><h3>軽い副作用（5〜50%）</h3><ul>
+<li>皮疹・軽い肝機能障害・関節痛は量依存。続けながら様子を見て、皮疹には抗ヒスタミン薬</li>
+<li>思春期女子：妊娠初期のMMIは先天異常との関連あり。妊娠を考える時期の話をしておく</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="tmpl"><div class="wrap">
+<h2>7. 自分の症例用クリニカルコースの雛形</h2>
+<p>くる病版・21-OHD版・思春期早発症版と同じ形です。冒頭の3行を書いてから表を埋めると、あとで見返したときに経過が追えます。</p>
+<div class="crit">
+<div class="card"><h3>冒頭の要約（3行）</h3>
+<ul><li><b>診断と重症度</b>：例）FT4 ◯、TRAb ◯、甲状腺腫 ◯度。開始量 ◯ mg/日（◯ mg/kg/日）</li><li><b>やめる条件</b>：例）5 mg隔日で6か月正常、TRAb陰性、受験期を外す</li><li><b>中止後の経過</b>：例）中止◯か月で再発／寛解継続◯年</li></ul></div>
+<div class="card"><h3>時間軸のルール</h3>
+<ul><li>列は「開始からの月数」：0, 2週, 1, 2, 3, 6, 12か月…中止、中止後3, 6, 12か月</li><li>MMIは mg/日 と mg/kg/日 を両方書く</li><li>減量・増量・中止の日は、理由（FT4値、副作用など）を1行で</li></ul></div>
+</div>
+<div class="scroll"><table class="tmpl" id="tt">
+<thead><tr><th>項目</th><th>目標・基準</th><th>開始</th><th>2週</th><th>1m</th><th>2m</th><th>3m</th><th>6m</th><th>12m</th><th>中止時</th><th>中止後3m</th><th>中止後12m</th><th>メモ</th></tr></thead>
+<tbody id="tb"></tbody></table></div>
+<p style="margin-top:14px"><button class="btn" id="cp" type="button">表をコピー（Excelに貼り付け）</button> <span class="mute" id="cpm" aria-live="polite"></span></p>
+</div></section>
+
+<div class="band rv" id="rv"><div class="wrap"><h2 style="margin:0">ここから復習</h2><p class="mute" style="margin:.3em 0 0">診断基準・重症度・クリーゼの治療・手術と131Iの詳細は、置き場の「小児バセドウ病【2016GL】」にまとめてあります。ここでは治療経過に関わる点だけ。</p></div></div>
+<section class="band"><div class="wrap">
+<div class="crit">
+<div class="card"><h3>寛解しにくい・再発しやすい</h3><ul><li>低年齢（特に7歳未満）</li><li>大きな甲状腺腫、治療前FT4高値</li><li>TRAbが下がりにくい、T3優位型</li><li>喫煙（本人・家族）</li></ul></div>
+<div class="card"><h3>甲状腺中毒症でもMMIを使わないもの</h3><ul><li>無痛性甲状腺炎・橋本病の一過性中毒症（TRAb陰性、エコー血流低下）→ βブロッカーのみ</li><li>亜急性甲状腺炎（痛み、CRP高値）</li><li>詳しくは置き場の「橋本病 治療経過」の4へ</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="src"><div class="wrap">
+<h2>出典</h2>
+<ol class="src">
+<li>R1　日本小児内分泌学会・日本甲状腺学会．小児期発症バセドウ病診療のガイドライン2016（2026年12月時点でこれが最新版）．<a href="https://square.umin.ac.jp/jspe/medical/files/gravesdisease_guideline2016.pdf">PDF</a></li>
+<li>R2　メルカゾール錠 添付文書（用法・用量：成人初期30 mg/日 分3〜4、小児5〜10歳 10〜20 mg/日・10〜15歳 20〜30 mg/日 分2〜4、維持5〜10 mg/日）．<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/470007_2432001F1033_2_06">PMDA</a></li>
+<li>R3　日本甲状腺学会．バセドウ病治療ガイドライン2019（成人：軽度〜中等度 MMI 15 mg/日、重症 30 mg/日など）．</li>
+<li>R4　Ross DS, et al. 2016 American Thyroid Association Guidelines for Diagnosis and Management of Hyperthyroidism and Other Causes of Thyrotoxicosis. Thyroid 2016;26:1343-1421（小児の年齢別MMI量）．</li>
+</ol>
+<p class="mute">経過図は説明用の模式症例です。用量は施設の方針と添付文書を確認して使ってください。</p>
+</div></section>
+<script>
+{
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+
+const T=[['治療イベント（開始・増減・中止）',''],['MMI（mg/日・mg/kg/日）','開始0.2〜1.0、維持5 mg隔日〜10'],['βブロッカー（mg/日）','0.5〜2 mg/kg/日'],['脈拍・症状',''],['甲状腺腫（大きさ）',''],['FT4（ng/dL）','基準域'],['FT3（pg/mL）','基準域'],['TSH（µIU/mL）','基準域'],['TRAb（IU/L）','陰性化'],['白血球／好中球（/µL）','好中球≥1500'],['AST／ALT／T-Bil',''],['体重（kg）・身長',''],['副作用・服薬状況','']];
+const NCOL=10;
+document.getElementById('tb').innerHTML=T.map(r=>'<tr><td>'+r[0]+'</td><td class="mute">'+r[1]+'</td>'+'<td class="e"></td>'.repeat(NCOL)+'<td></td></tr>').join('');
+document.getElementById('cp').addEventListener('click',async()=>{
+ const tsv=[...document.querySelectorAll('#tt tr')].map(tr=>[...tr.cells].map(c=>c.textContent).join('\t')).join('\n');
+ const m=document.getElementById('cpm');
+ try{await navigator.clipboard.writeText(tsv);m.textContent='コピーしました'}catch(e){m.textContent='コピーできませんでした。表を選択してコピーしてください'}});
+const wt=document.getElementById('wt'),out=document.getElementById('calc');
+const r25=x=>Math.max(1.25,Math.round(x/2.5)*2.5),fx=x=>(Math.round(x*10)/10).toLocaleString('ja-JP');
+function calc(){const w=parseFloat(wt.value);
+ if(!(w>=5&&w<=120)){out.textContent='体重5〜120 kgで入れてください';return}
+ const R=[['軽度',0.2,0.5,15],['中等度',0.3,0.7,30],['重度',0.7,1.0,30]].map(([n,a,b,cap])=>{const lo=Math.min(r25(w*a),cap),hi=Math.min(r25(w*b),cap);return '<tr><td>'+n+'</td><td style="text-align:left">'+a+'〜'+b+' mg/kg</td><td style="text-align:left"><b>'+(lo===hi?lo:lo+'〜'+hi)+' mg/日</b>'+((w*b>cap)?'（上限'+cap+' mg/日で頭打ち）':'')+'</td></tr>'}).join('');
+ out.innerHTML='<div class="scroll"><table><thead><tr><th>重症度</th><th>体重換算</th><th>MMI 1日量</th></tr></thead><tbody>'+R+'</tbody></table></div>'+
+ '<p style="margin:.6em 0 0">プロプラノロール：<b>'+fx(w*0.5)+'〜'+fx(w*2)+' mg/日</b> 分3（0.5〜2 mg/kg/日）</p>'+
+ '<p class="mute">維持量の目安：5 mg隔日〜5〜10 mg/日。年齢の目安（<a href="#tx">1の表</a>）と大きく違うときは低い方から始めて2週後に見直す。</p>';}
+wt.addEventListener('input',calc);calc();
+const M=[0,1,2,3,4,6,9,12,18,24,30,36,42],m=a=>M.map((t,i)=>[t,a[i]]);
+const CS_DATA={g1:{x0:0,x1:42,
+ tk:[[0,'開始'],[3,'3か月'],[6,'6'],[12,'12'],[18,'18'],[24,'24'],[30,'30'],[36,'36'],[42,'42か月']],
+ tks:[[0,'0'],[6,'6'],[12,'12'],[24,'24'],[30,'30'],[42,'42か月']],
+ ev:[[1.5,'▼FT4正常化→減量開始','▼減量','start'],[18,'▼5 mg隔日へ','','middle'],[30,'▼中止（隔日で12か月正常・TRAb陰性）','▼中止','end']],
+ drugs:[['チアマゾール（MMI）','MMI','--lo',[[0,1.5,'15 mg 分2',1,'15'],[1.5,3,'10',1,''],[3,5,'7.5',1,''],[5,18,'5 mg/日 分1',1,'5 mg'],[18,30,'5 mg 隔日',.55,'隔日']]],
+        ['プロプラノロール','βB','--hi',[[0,1,'20〜30 mg/日',1,'']]]],
+ labs:[['FT4','ng/dL',m([5.8,2.6,1.4,1.2,1.1,1.3,1.2,1.3,1.2,1.3,1.2,1.4,1.3]),[0.9,1.6],[0,7],0,'--hi'],
+       ['TSH','µIU/mL',m([0.005,0.005,0.006,0.02,0.15,1.6,2.1,1.8,2.2,2.6,2.0,2.3,2.1]),[0.5,4.5],[0.003,10],1,'--lo'],
+       ['TRAb','IU/L',m([18,16,14,12,10,8,6,4.5,2.8,1.6,1.2,1.1,1.0]),[0,2],[0,20],0,'--ok'],
+       ['好中球|好中球','/µL',m([3400,2700,3100,3000,3300,3400,3300,3500,3400,3300,3500,3600,3500]),[1500,6000],[0,6000],0,'--mute']]}};
+
+/* 経過図（共通） */
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()||'#333';
+function fig(CS,C){
+ const W=CS.clientWidth;if(!W)return;const sm=W<560;
+ const ink=css('--ink'),mu=css('--mute'),ln=css('--line'),pn=css('--panel'),bg=css('--bg');
+ const L=sm?62:150,R=sm?14:24,top=34,bh=40,ph=sm?70:80,gap=14;
+ const by=top,py0=by+C.drugs.length*bh+26,H=py0+C.labs.length*(ph+gap)+34;
+ CS.setAttribute('viewBox','0 0 '+W+' '+H);CS.setAttribute('height',H);
+ const X=t=>L+(W-L-R)*(t-C.x0)/(C.x1-C.x0);
+ const tw=t=>[...t].reduce((a,c)=>a+(c.charCodeAt(0)>255?(sm?10.5:12):(sm?6:6.8)),0);let o='';
+ const tk=sm?C.tks:C.tk;
+ tk.forEach(([t,s],i)=>{o+='<line x1="'+X(t)+'" x2="'+X(t)+'" y1="'+(top-6)+'" y2="'+(H-30)+'" stroke="'+ln+'"/><text x="'+X(t)+'" y="'+(H-12)+'" font-size="12" fill="'+mu+'" text-anchor="'+(i==0?'start':i==tk.length-1?'end':'middle')+'">'+s+'</text>'});
+ C.ev.forEach(([t,s,ss,a])=>{const lab=sm?ss:s;if(!lab)return;o+='<line x1="'+X(t)+'" x2="'+X(t)+'" y1="18" y2="'+(H-30)+'" stroke="'+ink+'" stroke-width="1.2" stroke-dasharray="2 3" opacity=".55"/><text x="'+X(t)+'" y="14" font-size="11.5" fill="'+ink+'" text-anchor="'+a+'">'+lab+'</text>'});
+ C.drugs.forEach(([n,ns,c,seg],i)=>{const y=by+i*bh,col=css(c);
+  o+='<text x="'+(L-8)+'" y="'+(y+29)+'" font-size="'+(sm?11:13)+'" fill="'+ink+'" text-anchor="end" font-weight="600">'+(sm?ns:n)+'</text>';
+  seg.forEach(([a,b,t0,op,ts])=>{const x1=X(a),x2=X(b),t=sm&&ts!=null?ts:t0;
+   o+='<rect x="'+(x1+1)+'" y="'+(y+16)+'" width="'+Math.max(2,x2-x1-2)+'" height="20" rx="4" fill="'+col+'" opacity="'+(op||1)+'"/>';
+   if(tw(t)<x2-x1-10)o+='<text x="'+(x1+6)+'" y="'+(y+30)+'" font-size="'+(sm?10:11.5)+'" fill="#fff">'+t+'</text>';
+   else o+='<text x="'+(x1+2)+'" y="'+(y+12)+'" font-size="'+(sm?10:11)+'" fill="'+ink+'">'+t+'</text>'})});
+ C.labs.forEach(([n,u,v,ref,rg,lg,c,v2],i)=>{const y0=py0+i*(ph+gap),tr=x=>lg?Math.log10(x):x,Y=x=>y0+ph-(tr(Math.min(Math.max(x,rg[0]),rg[1]))-tr(rg[0]))/(tr(rg[1])-tr(rg[0]))*ph,col=css(c);
+  o+='<rect x="'+L+'" y="'+y0+'" width="'+(W-L-R)+'" height="'+ph+'" fill="none" stroke="'+ln+'"/>';
+  if(ref){const[x1,x2]=ref[2]||[C.x0,C.x1];o+='<rect x="'+X(x1)+'" y="'+Y(ref[1])+'" width="'+(X(x2)-X(x1))+'" height="'+(Y(ref[0])-Y(ref[1]))+'" fill="'+pn+'"/>'}
+  o+='<text x="'+(L-8)+'" y="'+(y0+ph/2)+'" font-size="'+(sm?11:13)+'" fill="'+ink+'" text-anchor="end" font-weight="600">'+(sm?n.split('|').pop():n.split('|')[0])+'</text><text x="'+(L-8)+'" y="'+(y0+ph/2+15)+'" font-size="11" fill="'+mu+'" text-anchor="end">'+u+(lg&&!sm?'（対数）':'')+'</text>';
+  if(v2)o+='<polyline points="'+v2.map(([t,q])=>X(t)+','+Y(q)).join(' ')+'" fill="none" stroke="'+mu+'" stroke-width="1.4" stroke-dasharray="4 4"/><text x="'+X(14)+'" y="'+(Y(14)+14)+'" font-size="11" fill="'+mu+'" text-anchor="end">暦年齢</text>';
+  o+='<polyline points="'+v.map(([t,q])=>X(t)+','+Y(q)).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2.4"/>';
+  v.forEach(([t,q],k)=>{const x=X(t),y=Y(q);o+='<circle cx="'+x+'" cy="'+y+'" r="3.4" fill="'+bg+'" stroke="'+col+'" stroke-width="2"/>';
+   if(!sm||k%2==0||k==v.length-1){const up=y-y0>16;o+='<text x="'+x+'" y="'+(up?y-8:y+16)+'" font-size="11" fill="'+ink+'" text-anchor="'+(k==0?'start':k==v.length-1?'end':'middle')+'">'+q+'</text>'}})});
+ CS.innerHTML=o}
+const figs=[...document.querySelectorAll('svg[data-c]')],draw=()=>figs.forEach(s=>fig(s,CS_DATA[s.dataset.c]));
+figs.forEach(s=>new ResizeObserver(draw).observe(s));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+<script data-mini-sw>(function(){if(!/\/tools\/[^/]*$/.test(location.pathname))return;var root=location.pathname.replace(/tools\/[^/]*$/,"");if("serviceWorker"in navigator)navigator.serviceWorker.register(root+"sw.js").catch(function(){});if(navigator.standalone===true&&window.top===window){addEventListener("DOMContentLoaded",function(){var a=document.createElement("a");a.href=root;a.textContent="\u2039 ミニ置き場";a.style.cssText="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;background:rgba(20,24,32,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;padding:10px 14px;border-radius:20px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.3)";document.body.appendChild(a)})}})()</script>
+</body>
+</html>
