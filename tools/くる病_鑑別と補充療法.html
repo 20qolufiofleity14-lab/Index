@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="mini-category" content="growth">
 <meta name="mini-title" content="くる病の鑑別と補充療法">
-<meta name="mini-desc" content="P×PTHで読む鑑別表とフロー、VD欠乏性くる病の処方の流れ（ALF→天然型・乳酸Ca、体重計算）、治療薬と検査値の経過図">
+<meta name="mini-desc" content="クリニカルコース（治療薬バー＋検査値）と治療の目安が最初に。処方の流れと体重計算、鑑別表・フロー">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>くる病の鑑別と補充療法</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,137 +73,30 @@ section[id]{scroll-margin-top:12px}@media(min-width:900px){section[id]{scroll-ma
 </head>
 <body>
 <nav class="scroll" aria-label="目次">
-<a href="#crit">診断基準</a><a href="#axis">Ca・P・PTHの読み方</a><a href="#table">鑑別表</a><a href="#flow">鑑別フロー</a><a href="#tx">補充療法</a><a href="#rx">処方の流れ</a><a href="#course">治療経過の時間軸</a><a href="#case">症例型の経過図</a><a href="#tmpl">クリニカルコース雛形</a><a href="#src">出典</a>
+<a href="#case">クリニカルコース・治療の目安</a><a href="#rx">処方の流れ</a><a href="#course">治療経過の時間軸</a><a href="#tx">補充療法の根拠</a><a href="#crit">診断基準</a><a href="#axis">Ca・P・PTHの読み方</a><a href="#table">鑑別表</a><a href="#flow">鑑別フロー</a><a href="#tmpl">クリニカルコース雛形</a><a href="#src">出典</a>
 </nav>
 
-<header class="band"><div class="wrap hero">
-<div>
-<h1>くる病は「P と PTH」の組み合わせで読む</h1>
-<p class="lead">高ALPとX線のくる病変化でくる病と決め、次に<b>血清リン</b>と<b>PTH</b>を並べると、原因が「カルシウム側（ビタミンD作用不足）」か「リン側（FGF23など）」かに分かれます。そこから25(OH)D・1,25(OH)<sub>2</sub>D・尿中Ca・TmP/GFRで疾患を絞ります。</p>
-<ul class="keys">
-<li><b>P低＋PTH高</b>：Caを守るためにPTHが上がり、腎からPが捨てられている。ビタミンD欠乏・依存症。</li>
-<li><b>P低＋PTH正常</b>：リン自体が腎から漏れている。FGF23関連（XLHなど）を考え、FGF23を測る。</li>
-<li><b>P高＋Ca低</b>：PTHが効いていない。PTH低なら副甲状腺機能低下症、PTH高なら偽性副甲状腺機能低下症。通常くる病にはならない。</li>
-</ul>
-</div>
-<figure>
-<div class="fig" style="min-height:360px"><svg id="hero" role="img" aria-label="ビタミンD欠乏性くる病の治療開始後、Ca・P・PTHは数週で正常化し、ALPは数か月かけて下がり、X線は約3か月で改善する模式図"></svg></div>
-<figcaption>治療開始からの動き（模式図）。PTH・Ca・Pは数週で戻り、ALPとX線はそれより遅れる。詳細は<a href="#course">時間軸</a>。</figcaption>
-</figure>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+<h1 style="margin:0">くる病（ビタミンD欠乏性）クリニカルコースと治療の目安</h1>
 </div></header>
 
-<section class="band" id="crit"><div class="wrap">
-<h2>1. くる病と診断する基準</h2>
-<p>くる病そのものの診断と、ビタミンD欠乏が原因であることの診断は、別の基準で行います。</p>
-<div class="crit">
-<div class="card"><h3>くる病の診断（指定難病238の基準／くる病・骨軟化症の診断マニュアル）</h3>
-<p><b>大項目</b>（2つとも必要）</p>
-<ul><li>a. 単純X線のくる病変化（骨幹端の杯状陥凹、骨端線の拡大や毛ばだち）</li><li>b. 高ALP血症</li></ul>
-<p><b>小項目</b></p>
-<ul><li>c. 低リン血症（マニュアルでは低リン血症または低Ca血症）</li><li>d. 臨床症状：O脚・X脚などの骨変形、脊柱弯曲、頭蓋癆、大泉門開離、肋骨念珠、関節腫脹のいずれか</li></ul>
-<p><b>判定</b>：大2＋小2で確定（Definite）、大2＋小1で疑い（Probable）。</p>
+<section class="band" id="case" style="padding-top:16px"><div class="wrap">
+<p class="mute" style="margin:0 0 8px">上段＝治療薬と用量、下段＝検査値（同じ週数の軸、最初の4週は目盛を拡大）</p>
+<figure>
+<svg id="cs" role="img" aria-label="1歳・体重10 kgのビタミンD欠乏性くる病の模式症例。アルファカルシドールは2週で中止、乳酸カルシウムは2週で半量、4週で中止し、天然型ビタミンD 2000 IU/日を12週続けて400 IU/日の維持へ。Caは2週、PTHは4週、ALPは12〜24週で基準内に戻る" style="width:100%;display:block"></svg>
+<figcaption><b>模式症例（実在の患者データではありません）</b>：1歳、体重10 kg、25(OH)D 8 ng/mL、低Ca血症あり。用量は<a href="#rx">処方の流れ</a>に沿わせ、検査値の戻る時期は<a href="#course">時間軸</a>の報告（PTH・Ca・Pは数週、ALPは10〜12週以降）に合わせた想定値です。灰色の帯は基準範囲の目安で、ALPは基準上限に対する倍数で示しています。乳酸Caは導入期に元素Ca 500 mg/日＝乳酸カルシウム水和物 約3.8 g/日、狭い画面ではアルファカルシドールをALF、天然型ビタミンD₃をVD₃と略しています。</figcaption>
+</figure>
+<h2 style="margin-top:28px">治療の目安</h2>
+<div class="crit" style="margin-top:6px">
+<div class="card"><h3>導入（Caが低いとき）</h3><p style="margin:0"><b style="font-size:18px">アルファカルシドール 0.05〜0.1 µg/kg/日</b> 分1<br><b style="font-size:18px">元素Ca 30〜75 mg/kg/日</b> 分3（乳酸Ca水和物は元素Ca÷0.13 g）<br>天然型ビタミンD 治療量を同時に開始</p></div>
+<div class="card"><h3>Ca正常化（1〜2週）で</h3><p style="margin:0">アルファカルシドール<b>中止</b>、Caは1〜2週<b>半量</b>。天然型は治療量を<b>最低12週</b>（1歳未満 2000 IU、1〜12歳 3000〜6000 IU/日）。Caは食事と合わせ<b>500 mg/日以上</b>。</p></div>
+<div class="card"><h3>3か月で評価 → 維持</h3><p style="margin:0">Ca・P・ALP・PTH・25(OH)D・尿Ca/Cr・X線。治っていれば天然型<b>400 IU/日（1歳未満）／600 IU/日</b>で維持。PTH・25(OH)D正常ならCa製剤は通常不要。<span class="hi">高Ca血症→ALF直ちに休薬</span>。</p></div>
 </div>
-<div class="card"><h3>ビタミンD欠乏性くる病（日本小児内分泌学会 診断の手引き、2013）</h3>
-<ul><li><b>必須</b>：血清25(OH)D低値。<b>20 ng/mL以下</b>、15 ng/mL以下ならより確実</li>
-<li>X線のくる病変化、臨床所見、低P血症または低Ca血症、高ALP血症、高PTH血症</li></ul>
-<p><b>判定</b>：すべてそろえば確定。25(OH)D低値＋X線所見＋高ALP＋高PTHがあれば最も疑わしく、他疾患を除外して確定。X線所見がはっきりしなければ「疑い」で、治療は慎重に判断。</p>
-</div>
-<div class="card"><h3>手引きの年齢別カットオフ</h3>
-<div class="scroll"><table>
-<thead><tr><th>項目</th><th>1歳未満</th><th>1歳〜小児期</th><th>思春期以降</th></tr></thead>
-<tbody>
-<tr><td>血清P（未満で低値）</td><td>4.5</td><td>4.0</td><td>3.5 mg/dL</td></tr>
-<tr><td>ALP（以上で高値）</td><td>1200</td><td>1000</td><td>1200 IU/L*</td></tr>
-</tbody></table></div>
-<p class="mute">Caは補正Ca 8.4 mg/dL未満またはイオン化Ca 1.05 mmol/L未満で低値。PTHはintactまたはwhole PTHで評価。*思春期の成長加速期。ALPは2020年以降のIFCC法切り替えで数値が変わっているので、施設の測定法を確認。</p>
-</div>
-</div>
-<div class="note">低Ca血症（けいれん・テタニー）で見つかりX線にくる病変化がない例では、<b>偽性副甲状腺機能低下症</b>の鑑別が特に重要と手引きに明記されています。</div>
-</div></section>
-
-<section class="band" id="axis"><div class="wrap">
-<h2>2. ビタミンD欠乏で二次性副甲状腺機能亢進症がどう進むか</h2>
-<p>ビタミンD作用が落ちると腸からのCa吸収が減り、体はPTHを上げてCaを守ります。PTHは骨からCaを動かし、腎でCaを再吸収させる一方、<b>Pを尿へ捨てる</b>ため、血清Pが下がります。くる病の本態は「石灰化に必要なCa×Pが足りない」ことで、ビタミンD欠乏ではこのP低下がPTHを介して起こります。古典的には3段階で説明されます（Fraserら）。</p>
-<div class="stage">
-<div><div class="n">第1段階</div><span class="lo">Ca↓</span>、P正常、PTHはまだ追いつかない。乳児のテタニー・けいれんはここで見つかりやすい。</div>
-<div><div class="n">第2段階</div>PTH<span class="hi">↑</span>でCaは正常化。代償として<span class="lo">P↓</span>、ALP<span class="hi">↑</span>。Caが正常でも安心できない段階。</div>
-<div><div class="n">第3段階</div>代償が破綻して<span class="lo">Ca↓・P↓</span>、PTH・ALP<span class="hi">↑↑</span>。X線と骨変形がはっきりする。</div>
-</div>
-<p>この流れから、<b>「Caが正常＝ビタミンD欠乏ではない」とは言えない</b>こと、また欠乏でも1,25(OH)<sub>2</sub>Dは高PTHに刺激されて正常〜高値になりうるので、<b>欠乏の判定は25(OH)Dで行う</b>ことが説明できます。</p>
-</div></section>
-
-<section class="band" id="table"><div class="wrap">
-<h2>3. 鑑別表：同じ列で並べる</h2>
-<p class="mute"><span class="hi">↑</span>高値、<span class="lo">↓</span>低値、→正常。尿Caは尿中Ca/Cr比。典型パターンであり、病期や治療で変わります。</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>疾患</th><th>Ca</th><th>P</th><th>ALP</th><th>PTH</th><th>25(OH)D</th><th>1,25(OH)₂D</th><th>尿Ca</th><th>TmP/GFR</th><th>決め手</th></tr></thead>
-<tbody id="ddx"></tbody></table></div>
-<p class="mute">ビタミンD依存症1A型・2型の所見は指定難病239の基準、FGF23の目安（低P血症下で30 pg/mL以上ならFGF23関連）は指定難病238の判定フローに基づく。そのほかの行は一般的な病態生理による典型像。</p>
-</div></section>
-
-<section class="band" id="flow"><div class="wrap">
-<h2>4. 鑑別フロー</h2>
-<div class="tree">
-<div class="node"><div class="q">① くる病か：X線のくる病変化＋高ALP（大項目2つ）</div>
-<div class="br">
-<div><div class="if">ALPが低い・正常なのに骨病変</div><div class="then">低ホスファターゼ症を考える</div></div>
-<div><div class="if">X線変化なし、Ca低値で発見</div><div class="then">副甲状腺機能低下症・偽性副甲状腺機能低下症も含めて③へ</div></div>
-</div></div>
-<div class="node"><div class="q">② 血清P・Ca・PTHを並べる</div>
-<div class="br">
-<div><div class="if">P↓＋PTH↑（Caは↓〜正常）</div><div class="then">ビタミンD作用不足 → ③で25(OH)Dと1,25(OH)₂D</div></div>
-<div><div class="if">P↓＋PTH正常〜軽度↑、Ca正常</div><div class="then">リン喪失 → ④でTmP/GFRとFGF23</div></div>
-<div><div class="if">P↑＋Ca↓</div><div class="then">PTH↓なら副甲状腺機能低下症、PTH↑なら偽性副甲状腺機能低下症</div></div>
-<div><div class="if">Ca↑＋P↓＋PTH↑</div><div class="then">原発性副甲状腺機能亢進症</div></div>
-</div></div>
-<div class="node"><div class="q">③ ビタミンD作用不足の内訳</div>
-<div class="br">
-<div><div class="if">25(OH)D ≤20 ng/mL</div><div class="then">ビタミンD欠乏性くる病（母乳単独、食事制限、日光不足を確認）</div></div>
-<div><div class="if">25(OH)D正常、1,25(OH)₂D↓</div><div class="then">ビタミンD依存症1A型（CYP27B1）</div></div>
-<div><div class="if">25(OH)D正常、1,25(OH)₂D↑↑、脱毛</div><div class="then">ビタミンD依存症2型（VDR）</div></div>
-<div><div class="if">25(OH)D低値で通常量の補充に反応しない</div><div class="then">1B型（CYP2R1）・3型（CYP3A4）も考える</div></div>
-</div></div>
-<div class="node"><div class="q">④ リン喪失の内訳（TmP/GFR↓を確認）</div>
-<div class="br">
-<div><div class="if">FGF23 ≥30 pg/mL</div><div class="then">FGF23関連：XLH（PHEX）、ADHR、ARHR、腫瘍性骨軟化症など</div></div>
-<div><div class="if">FGF23低値、1,25(OH)₂D↑、尿Ca↑</div><div class="then">HHRH（SLC34A3）</div></div>
-<div><div class="if">糖尿・アミノ酸尿・アシドーシスを伴う</div><div class="then">Fanconi症候群</div></div>
-</div></div>
-</div>
-</div></section>
-
-<section class="band" id="tx"><div class="wrap">
-<h2>5. ビタミンD欠乏性くる病の補充療法</h2>
-<div class="crit">
-<div class="card"><h3>国際コンセンサス（Munnsら 2016）の天然型ビタミンD</h3>
-<div class="scroll"><table>
-<thead><tr><th>年齢</th><th>連日（90日）</th><th>単回</th><th>その後の維持</th></tr></thead>
-<tbody>
-<tr><td>3か月未満</td><td>2000 IU</td><td>—</td><td>400 IU</td></tr>
-<tr><td>3〜12か月</td><td>2000 IU</td><td>50,000 IU</td><td>400 IU</td></tr>
-<tr><td>1〜12歳</td><td>3000〜6000 IU</td><td>150,000 IU</td><td>600 IU</td></tr>
-<tr><td>12歳超</td><td>6000 IU</td><td>300,000 IU</td><td>600 IU</td></tr>
-</tbody></table></div>
-<ul><li>最低12週。連日投与が第一選択、内服を優先。</li><li><b>Ca 500 mg/日</b>を年齢・体重によらず併用（食事＋補充）。</li><li>3か月で反応を再評価し、必要なら延長。</li></ul>
-</div>
-<div class="card"><h3>日本で処方できるもの</h3>
-<ul>
-<li><b>天然型ビタミンD（コレカルシフェロール）</b>は医療用医薬品として承認されたものがなく、市販のサプリメント（乳児用ドロップなど）で補う形になる。</li>
-<li><b>アルファカルシドール</b>（アルファロール、ワンアルファなど）：添付文書の小児用量は、骨粗鬆症以外の疾患で<b>1日1回0.05〜0.1 µg/kg</b>（未熟児は0.008〜0.1 µg/kg）。効能に挙がるのはビタミンD抵抗性くる病・副甲状腺機能低下症などで、「ビタミンD欠乏性くる病」は名指しされていない。</li>
-<li>国内の実態：厚労科研の登録103例では<b>活性型ビタミンD 95例</b>、乳酸Ca 20例、天然型ビタミンD 10例。日本では活性型が主流。</li>
-</ul></div>
-<div class="card"><h3>活性型を使うときの注意</h3>
-<ul>
-<li>活性型は腸でのCa吸収を直接上げるが、<b>25(OH)Dの貯えは補充しない</b>。終了後に原因（栄養・日光）が残れば再発しうるので、食事指導と天然型の維持を並行する。</li>
-<li>添付文書：血清Caと腎機能を定期的にみて、Caが正常上限を超えないよう用量を調整。<b>高Ca血症が出たら直ちに休薬</b>し、正常化後に減量して再開。</li>
-<li>骨の取り込みが落ち着くと（ALPが下がってくると）余ったCaが尿に出やすい。<b>尿中Ca/Crを追い、高Ca尿症・腎石灰化</b>に注意する。</li>
-</ul></div>
-</div>
-<div class="note">日本小児内分泌学会の手引き（2013）は診断のみを扱い、治療用量は示していません。用量は上記コンセンサスと添付文書を根拠にしています。施設の方針と最新の添付文書を必ず確認してください。</div>
+<p class="mute" style="margin:8px 0 0">アルファカルシドールはこの疾患では適応外。根拠と体重計算は<a href="#rx">処方の流れ</a>、診断と鑑別はページ下に。</p>
 </div></section>
 
 <section class="band" id="rx"><div class="wrap">
-<h2>5-2. 処方の流れ：活性型から天然型へ、Caはいつまで</h2>
+<h2>処方の流れ：活性型から天然型へ、Caはいつまで</h2>
 <p>「アルファカルシドールをどこまで続けて天然型に替えるか」を決めた日本のガイドラインはありません。下の流れは、査読論文の推奨（米国小児内分泌学会 薬物治療委員会 Misraら 2008、国際コンセンサス Munnsら 2016）と添付文書をつないだものです。各段階に根拠を書いています。</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>段階</th><th>活性型ビタミンD</th><th>天然型ビタミンD</th><th>Ca製剤</th><th>次へ進む目安</th></tr></thead>
@@ -236,7 +129,7 @@ section[id]{scroll-margin-top:12px}@media(min-width:900px){section[id]{scroll-ma
 </div></section>
 
 <section class="band" id="course"><div class="wrap">
-<h2>6. 治療開始から正常化までの時間軸</h2>
+<h2>治療開始から正常化までの時間軸</h2>
 <figure>
 <div class="fig" style="min-height:380px"><svg id="tl" role="img" aria-label="治療開始後の検査値の推移の模式図。25(OH)Dは1週で上昇、PTH・Ca・Pは約3週で正常化、ALPは約10〜12週かけて低下、X線は12週で評価"></svg></div>
 <figcaption>模式図（実測ではない）。時期はMunnsらのコンセンサスに引用された報告：天然型ビタミンD投与で25(OH)Dは1週以内に上昇、PTH・Ca・Pは3週以内に正常化したがALPは高値が残った報告、Ca・P・ALPが10週で正常化した報告、12週で完全治癒が約半数だった報告。</figcaption>
@@ -252,17 +145,125 @@ section[id]{scroll-margin-top:12px}@media(min-width:900px){section[id]{scroll-ma
 </tbody></table></div>
 </div></section>
 
-<section class="band" id="case"><div class="wrap">
-<h2>6-2. 症例報告型の経過図：治療薬と検査値を同じ時間軸で</h2>
-<p>上段に治療薬の投与期間と用量、下段に検査値を同じ週数の軸で並べた図です。変化の大きい最初の4週は目盛を広げています。症例報告の図と同じ形なので、実際の症例ではこの数値を差し替えれば使えます。</p>
-<figure>
-<svg id="cs" role="img" aria-label="1歳・体重10 kgのビタミンD欠乏性くる病の模式症例。アルファカルシドールは2週で中止、乳酸カルシウムは2週で半量、4週で中止し、天然型ビタミンD 2000 IU/日を12週続けて400 IU/日の維持へ。Caは2週、PTHは4週、ALPは12〜24週で基準内に戻る" style="width:100%;display:block"></svg>
-<figcaption><b>模式症例（実在の患者データではありません）</b>：1歳、体重10 kg、25(OH)D 8 ng/mL、低Ca血症あり。用量は<a href="#rx">5-2の処方の流れ</a>に沿わせ、検査値の戻る時期は<a href="#course">時間軸</a>の報告（PTH・Ca・Pは数週、ALPは10〜12週以降）に合わせた想定値です。灰色の帯は基準範囲の目安で、ALPは基準上限に対する倍数で示しています。乳酸Caは導入期に元素Ca 500 mg/日＝乳酸カルシウム水和物 約3.8 g/日、狭い画面ではアルファカルシドールをALF、天然型ビタミンD₃をVD₃と略しています。</figcaption>
-</figure>
+<section class="band" id="tx"><div class="wrap">
+<h2>ビタミンD欠乏性くる病の補充療法</h2>
+<div class="crit">
+<div class="card"><h3>国際コンセンサス（Munnsら 2016）の天然型ビタミンD</h3>
+<div class="scroll"><table>
+<thead><tr><th>年齢</th><th>連日（90日）</th><th>単回</th><th>その後の維持</th></tr></thead>
+<tbody>
+<tr><td>3か月未満</td><td>2000 IU</td><td>—</td><td>400 IU</td></tr>
+<tr><td>3〜12か月</td><td>2000 IU</td><td>50,000 IU</td><td>400 IU</td></tr>
+<tr><td>1〜12歳</td><td>3000〜6000 IU</td><td>150,000 IU</td><td>600 IU</td></tr>
+<tr><td>12歳超</td><td>6000 IU</td><td>300,000 IU</td><td>600 IU</td></tr>
+</tbody></table></div>
+<ul><li>最低12週。連日投与が第一選択、内服を優先。</li><li><b>Ca 500 mg/日</b>を年齢・体重によらず併用（食事＋補充）。</li><li>3か月で反応を再評価し、必要なら延長。</li></ul>
+</div>
+<div class="card"><h3>日本で処方できるもの</h3>
+<ul>
+<li><b>天然型ビタミンD（コレカルシフェロール）</b>は医療用医薬品として承認されたものがなく、市販のサプリメント（乳児用ドロップなど）で補う形になる。</li>
+<li><b>アルファカルシドール</b>（アルファロール、ワンアルファなど）：添付文書の小児用量は、骨粗鬆症以外の疾患で<b>1日1回0.05〜0.1 µg/kg</b>（未熟児は0.008〜0.1 µg/kg）。効能に挙がるのはビタミンD抵抗性くる病・副甲状腺機能低下症などで、「ビタミンD欠乏性くる病」は名指しされていない。</li>
+<li>国内の実態：厚労科研の登録103例では<b>活性型ビタミンD 95例</b>、乳酸Ca 20例、天然型ビタミンD 10例。日本では活性型が主流。</li>
+</ul></div>
+<div class="card"><h3>活性型を使うときの注意</h3>
+<ul>
+<li>活性型は腸でのCa吸収を直接上げるが、<b>25(OH)Dの貯えは補充しない</b>。終了後に原因（栄養・日光）が残れば再発しうるので、食事指導と天然型の維持を並行する。</li>
+<li>添付文書：血清Caと腎機能を定期的にみて、Caが正常上限を超えないよう用量を調整。<b>高Ca血症が出たら直ちに休薬</b>し、正常化後に減量して再開。</li>
+<li>骨の取り込みが落ち着くと（ALPが下がってくると）余ったCaが尿に出やすい。<b>尿中Ca/Crを追い、高Ca尿症・腎石灰化</b>に注意する。</li>
+</ul></div>
+</div>
+<div class="note">日本小児内分泌学会の手引き（2013）は診断のみを扱い、治療用量は示していません。用量は上記コンセンサスと添付文書を根拠にしています。施設の方針と最新の添付文書を必ず確認してください。</div>
+</div></section>
+
+<section class="band" id="crit"><div class="wrap">
+<h2>くる病と診断する基準</h2>
+<p>くる病そのものの診断と、ビタミンD欠乏が原因であることの診断は、別の基準で行います。</p>
+<div class="crit">
+<div class="card"><h3>くる病の診断（指定難病238の基準／くる病・骨軟化症の診断マニュアル）</h3>
+<p><b>大項目</b>（2つとも必要）</p>
+<ul><li>a. 単純X線のくる病変化（骨幹端の杯状陥凹、骨端線の拡大や毛ばだち）</li><li>b. 高ALP血症</li></ul>
+<p><b>小項目</b></p>
+<ul><li>c. 低リン血症（マニュアルでは低リン血症または低Ca血症）</li><li>d. 臨床症状：O脚・X脚などの骨変形、脊柱弯曲、頭蓋癆、大泉門開離、肋骨念珠、関節腫脹のいずれか</li></ul>
+<p><b>判定</b>：大2＋小2で確定（Definite）、大2＋小1で疑い（Probable）。</p>
+</div>
+<div class="card"><h3>ビタミンD欠乏性くる病（日本小児内分泌学会 診断の手引き、2013）</h3>
+<ul><li><b>必須</b>：血清25(OH)D低値。<b>20 ng/mL以下</b>、15 ng/mL以下ならより確実</li>
+<li>X線のくる病変化、臨床所見、低P血症または低Ca血症、高ALP血症、高PTH血症</li></ul>
+<p><b>判定</b>：すべてそろえば確定。25(OH)D低値＋X線所見＋高ALP＋高PTHがあれば最も疑わしく、他疾患を除外して確定。X線所見がはっきりしなければ「疑い」で、治療は慎重に判断。</p>
+</div>
+<div class="card"><h3>手引きの年齢別カットオフ</h3>
+<div class="scroll"><table>
+<thead><tr><th>項目</th><th>1歳未満</th><th>1歳〜小児期</th><th>思春期以降</th></tr></thead>
+<tbody>
+<tr><td>血清P（未満で低値）</td><td>4.5</td><td>4.0</td><td>3.5 mg/dL</td></tr>
+<tr><td>ALP（以上で高値）</td><td>1200</td><td>1000</td><td>1200 IU/L*</td></tr>
+</tbody></table></div>
+<p class="mute">Caは補正Ca 8.4 mg/dL未満またはイオン化Ca 1.05 mmol/L未満で低値。PTHはintactまたはwhole PTHで評価。*思春期の成長加速期。ALPは2020年以降のIFCC法切り替えで数値が変わっているので、施設の測定法を確認。</p>
+</div>
+</div>
+<div class="note">低Ca血症（けいれん・テタニー）で見つかりX線にくる病変化がない例では、<b>偽性副甲状腺機能低下症</b>の鑑別が特に重要と手引きに明記されています。</div>
+</div></section>
+
+<section class="band" id="axis"><div class="wrap">
+<h2>Ca・P・PTHの読み方</h2>
+<p class="lead">くる病は「PとPTH」の組み合わせで読む。高ALPとX線でくる病と決めたら、血清PとPTHを並べて「Ca側（ビタミンD作用不足）」か「リン側（FGF23など）」かに分ける。</p>
+<ul class="keys">
+<li><b>P低＋PTH高</b>：Caを守るためにPTHが上がり、腎からPが捨てられている。ビタミンD欠乏・依存症。</li>
+<li><b>P低＋PTH正常</b>：リン自体が腎から漏れている。FGF23関連（XLHなど）を考え、FGF23を測る。</li>
+<li><b>P高＋Ca低</b>：PTHが効いていない。PTH低なら副甲状腺機能低下症、PTH高なら偽性副甲状腺機能低下症。通常くる病にはならない。</li>
+</ul>
+<h3>ビタミンD欠乏で二次性副甲状腺機能亢進症がどう進むか</h3>
+<p>ビタミンD作用が落ちると腸からのCa吸収が減り、体はPTHを上げてCaを守ります。PTHは骨からCaを動かし、腎でCaを再吸収させる一方、<b>Pを尿へ捨てる</b>ため、血清Pが下がります。くる病の本態は「石灰化に必要なCa×Pが足りない」ことで、ビタミンD欠乏ではこのP低下がPTHを介して起こります。古典的には3段階で説明されます（Fraserら）。</p>
+<div class="stage">
+<div><div class="n">第1段階</div><span class="lo">Ca↓</span>、P正常、PTHはまだ追いつかない。乳児のテタニー・けいれんはここで見つかりやすい。</div>
+<div><div class="n">第2段階</div>PTH<span class="hi">↑</span>でCaは正常化。代償として<span class="lo">P↓</span>、ALP<span class="hi">↑</span>。Caが正常でも安心できない段階。</div>
+<div><div class="n">第3段階</div>代償が破綻して<span class="lo">Ca↓・P↓</span>、PTH・ALP<span class="hi">↑↑</span>。X線と骨変形がはっきりする。</div>
+</div>
+<p>この流れから、<b>「Caが正常＝ビタミンD欠乏ではない」とは言えない</b>こと、また欠乏でも1,25(OH)<sub>2</sub>Dは高PTHに刺激されて正常〜高値になりうるので、<b>欠乏の判定は25(OH)Dで行う</b>ことが説明できます。</p>
+</div></section>
+
+<section class="band" id="table"><div class="wrap">
+<h2>鑑別表：同じ列で並べる</h2>
+<p class="mute"><span class="hi">↑</span>高値、<span class="lo">↓</span>低値、→正常。尿Caは尿中Ca/Cr比。典型パターンであり、病期や治療で変わります。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>疾患</th><th>Ca</th><th>P</th><th>ALP</th><th>PTH</th><th>25(OH)D</th><th>1,25(OH)₂D</th><th>尿Ca</th><th>TmP/GFR</th><th>決め手</th></tr></thead>
+<tbody id="ddx"></tbody></table></div>
+<p class="mute">ビタミンD依存症1A型・2型の所見は指定難病239の基準、FGF23の目安（低P血症下で30 pg/mL以上ならFGF23関連）は指定難病238の判定フローに基づく。そのほかの行は一般的な病態生理による典型像。</p>
+</div></section>
+
+<section class="band" id="flow"><div class="wrap">
+<h2>鑑別フロー</h2>
+<div class="tree">
+<div class="node"><div class="q">① くる病か：X線のくる病変化＋高ALP（大項目2つ）</div>
+<div class="br">
+<div><div class="if">ALPが低い・正常なのに骨病変</div><div class="then">低ホスファターゼ症を考える</div></div>
+<div><div class="if">X線変化なし、Ca低値で発見</div><div class="then">副甲状腺機能低下症・偽性副甲状腺機能低下症も含めて③へ</div></div>
+</div></div>
+<div class="node"><div class="q">② 血清P・Ca・PTHを並べる</div>
+<div class="br">
+<div><div class="if">P↓＋PTH↑（Caは↓〜正常）</div><div class="then">ビタミンD作用不足 → ③で25(OH)Dと1,25(OH)₂D</div></div>
+<div><div class="if">P↓＋PTH正常〜軽度↑、Ca正常</div><div class="then">リン喪失 → ④でTmP/GFRとFGF23</div></div>
+<div><div class="if">P↑＋Ca↓</div><div class="then">PTH↓なら副甲状腺機能低下症、PTH↑なら偽性副甲状腺機能低下症</div></div>
+<div><div class="if">Ca↑＋P↓＋PTH↑</div><div class="then">原発性副甲状腺機能亢進症</div></div>
+</div></div>
+<div class="node"><div class="q">③ ビタミンD作用不足の内訳</div>
+<div class="br">
+<div><div class="if">25(OH)D ≤20 ng/mL</div><div class="then">ビタミンD欠乏性くる病（母乳単独、食事制限、日光不足を確認）</div></div>
+<div><div class="if">25(OH)D正常、1,25(OH)₂D↓</div><div class="then">ビタミンD依存症1A型（CYP27B1）</div></div>
+<div><div class="if">25(OH)D正常、1,25(OH)₂D↑↑、脱毛</div><div class="then">ビタミンD依存症2型（VDR）</div></div>
+<div><div class="if">25(OH)D低値で通常量の補充に反応しない</div><div class="then">1B型（CYP2R1）・3型（CYP3A4）も考える</div></div>
+</div></div>
+<div class="node"><div class="q">④ リン喪失の内訳（TmP/GFR↓を確認）</div>
+<div class="br">
+<div><div class="if">FGF23 ≥30 pg/mL</div><div class="then">FGF23関連：XLH（PHEX）、ADHR、ARHR、腫瘍性骨軟化症など</div></div>
+<div><div class="if">FGF23低値、1,25(OH)₂D↑、尿Ca↑</div><div class="then">HHRH（SLC34A3）</div></div>
+<div><div class="if">糖尿・アミノ酸尿・アシドーシスを伴う</div><div class="then">Fanconi症候群</div></div>
+</div></div>
+</div>
 </div></section>
 
 <section class="band" id="tmpl"><div class="wrap">
-<h2>7. どの疾患でも使い回せるクリニカルコースの雛形</h2>
+<h2>どの疾患でも使い回せるクリニカルコースの雛形</h2>
 <p>カルテは開かないと思い出せません。<b>横軸を時間、縦軸を検査値と治療</b>にした1枚の表と、最初に「診断の根拠・除外した疾患・治療反応」の3行を書いておくと、後で症例報告や説明にそのまま使えます。尿崩症の経過表と同じ考え方で、行の項目を入れ替えるだけで他疾患にも使えます。</p>
 <div class="crit">
 <div class="card"><h3>冒頭の要約（3行）</h3>
@@ -362,10 +363,10 @@ function chart(svg,narrow){
  if(!narrow)s.forEach(a=>o+='<text x="'+(L-4)+'" y="'+(a.y+4)+'" font-size="11" fill="'+a.c+'" text-anchor="end">'+(a.n=='尿Ca/Cr'?'尿Ca':a.n)+'</text>');
  svg.setAttribute('class','draw');svg.innerHTML=o}
 const hero=document.getElementById('hero'),tl=document.getElementById('tl');
-const roH=new ResizeObserver(()=>chart(hero,true));roH.observe(hero);
+if(hero){const roH=new ResizeObserver(()=>chart(hero,true));roH.observe(hero)}
 const roT=new ResizeObserver(()=>chart(tl,tl.clientWidth<520));roT.observe(tl);
-const mq=matchMedia('(prefers-color-scheme: dark)');mq.addEventListener('change',()=>{chart(hero,true);chart(tl,tl.clientWidth<520)});
-new MutationObserver(()=>{chart(hero,true);chart(tl,tl.clientWidth<520)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+const mq=matchMedia('(prefers-color-scheme: dark)');mq.addEventListener('change',()=>{hero&&chart(hero,true);chart(tl,tl.clientWidth<520)});
+new MutationObserver(()=>{hero&&chart(hero,true);chart(tl,tl.clientWidth<520)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 const CS=document.getElementById('cs');
 const WK=[0,1,2,4,8,12,24];
 const DR=[
