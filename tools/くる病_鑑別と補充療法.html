@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="mini-category" content="growth">
+<meta name="mini-title" content="くる病の鑑別と補充療法">
+<meta name="mini-desc" content="P×PTHで読む鑑別表とフロー、VD欠乏性くる病の処方の流れ（ALF→天然型・乳酸Ca、体重計算）、治療薬と検査値の経過図">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>くる病の鑑別と補充療法</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 臨床的・静か。研修医に口頭で説明できる順に並べる
+   IDEA: 検査伝票と経過表。↑↓のパターンを読む紙
+   PICTURE: 治療開始からの検査値の動き（模式図）と鑑別の判定表
+   COLOUR and TYPE: 白地・墨色、高値=朱、低値=藍の2色のみ。Zen Kaku Gothic New + Noto Sans JP
+   LAYOUT: 結論→基準→Ca/P/PTHの読み方→鑑別表→治療と経過図→テンプレート→出典 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12171b);--ink:light-dark(#14212b,#e6ebee);--mute:light-dark(#5b6872,#9aa7b0);--line:light-dark(#d9dfe3,#2c363d);--panel:light-dark(#f3f6f7,#1a2126);--hi:light-dark(#c4302b,#ff7a6e);--lo:light-dark(#1d58a6,#7fb0ff);--ok:light-dark(#3f5f4a,#9cc7a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;font-weight:700;line-height:1.25;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,4.6vw,46px)}h2{font-size:clamp(22px,2.6vw,28px);margin-top:.2em}h3{font-size:18px;margin-top:1.4em}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.band+.band{border-top:1px solid var(--line)}
+p{margin:.4em 0 .9em;max-width:72ch}.mute{color:var(--mute);font-size:14px}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{border-color:var(--ink)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:17px}
+.keys{display:grid;gap:10px;margin:16px 0 0;padding:0;list-style:none}
+.keys li{padding:12px 14px;background:var(--panel);border-radius:10px}
+.keys b{font-family:"Zen Kaku Gothic New",sans-serif}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+figure{margin:0}figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.hi{color:var(--hi);font-weight:600}.lo{color:var(--lo);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:center;vertical-align:top}
+th{font-weight:600;font-size:13.5px;color:var(--mute);background:var(--panel)}
+td:first-child,th:first-child{text-align:left}
+tr.key td{background:light-dark(#fff8f2,#211a16)}
+.scroll{overflow-x:auto}pre{overflow-x:auto}
+.crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin-top:0}
+.card ul{margin:.3em 0;padding-left:1.2em}
+.tree{display:grid;gap:12px;margin-top:16px}
+.node{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel)}
+.node .q{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:17px}
+.br{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:10px}
+.br>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.br .if{font-size:13.5px;color:var(--mute)}
+.br .then{font-weight:600;margin-top:4px}
+.stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(max-width:700px){.stage{grid-template-columns:minmax(0,1fr)}}
+.stage>div{border-top:4px solid var(--ink);padding:10px 2px}
+.stage .n{font-family:"Zen Kaku Gothic New";font-weight:700}
+.note{border-left:3px solid var(--hi);padding:6px 14px;margin:14px 0;background:var(--panel);border-radius:0 8px 8px 0}
+.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--lo);outline-offset:2px}
+.tmpl td,.tmpl th{text-align:left;white-space:nowrap}.tmpl td.e{min-width:64px}
+ol.src{padding-left:1.3em;font-size:14px}ol.src li{margin:.4em 0}
+a{color:var(--lo)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.draw path.ln{animation:d .9s ease-out}@keyframes d{from{opacity:0}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="scroll" aria-label="目次">
+<a href="#crit">診断基準</a><a href="#axis">Ca・P・PTHの読み方</a><a href="#table">鑑別表</a><a href="#flow">鑑別フロー</a><a href="#tx">補充療法</a><a href="#rx">処方の流れ</a><a href="#course">治療経過の時間軸</a><a href="#case">症例型の経過図</a><a href="#tmpl">クリニカルコース雛形</a><a href="#src">出典</a>
+</nav>
+
+<header class="band"><div class="wrap hero">
+<div>
+<h1>くる病は「P と PTH」の組み合わせで読む</h1>
+<p class="lead">高ALPとX線のくる病変化でくる病と決め、次に<b>血清リン</b>と<b>PTH</b>を並べると、原因が「カルシウム側（ビタミンD作用不足）」か「リン側（FGF23など）」かに分かれます。そこから25(OH)D・1,25(OH)<sub>2</sub>D・尿中Ca・TmP/GFRで疾患を絞ります。</p>
+<ul class="keys">
+<li><b>P低＋PTH高</b>：Caを守るためにPTHが上がり、腎からPが捨てられている。ビタミンD欠乏・依存症。</li>
+<li><b>P低＋PTH正常</b>：リン自体が腎から漏れている。FGF23関連（XLHなど）を考え、FGF23を測る。</li>
+<li><b>P高＋Ca低</b>：PTHが効いていない。PTH低なら副甲状腺機能低下症、PTH高なら偽性副甲状腺機能低下症。通常くる病にはならない。</li>
+</ul>
+</div>
+<figure>
+<div class="fig" style="min-height:360px"><svg id="hero" role="img" aria-label="ビタミンD欠乏性くる病の治療開始後、Ca・P・PTHは数週で正常化し、ALPは数か月かけて下がり、X線は約3か月で改善する模式図"></svg></div>
+<figcaption>治療開始からの動き（模式図）。PTH・Ca・Pは数週で戻り、ALPとX線はそれより遅れる。詳細は<a href="#course">時間軸</a>。</figcaption>
+</figure>
+</div></header>
+
+<section class="band" id="crit"><div class="wrap">
+<h2>1. くる病と診断する基準</h2>
+<p>くる病そのものの診断と、ビタミンD欠乏が原因であることの診断は、別の基準で行います。</p>
+<div class="crit">
+<div class="card"><h3>くる病の診断（指定難病238の基準／くる病・骨軟化症の診断マニュアル）</h3>
+<p><b>大項目</b>（2つとも必要）</p>
+<ul><li>a. 単純X線のくる病変化（骨幹端の杯状陥凹、骨端線の拡大や毛ばだち）</li><li>b. 高ALP血症</li></ul>
+<p><b>小項目</b></p>
+<ul><li>c. 低リン血症（マニュアルでは低リン血症または低Ca血症）</li><li>d. 臨床症状：O脚・X脚などの骨変形、脊柱弯曲、頭蓋癆、大泉門開離、肋骨念珠、関節腫脹のいずれか</li></ul>
+<p><b>判定</b>：大2＋小2で確定（Definite）、大2＋小1で疑い（Probable）。</p>
+</div>
+<div class="card"><h3>ビタミンD欠乏性くる病（日本小児内分泌学会 診断の手引き、2013）</h3>
+<ul><li><b>必須</b>：血清25(OH)D低値。<b>20 ng/mL以下</b>、15 ng/mL以下ならより確実</li>
+<li>X線のくる病変化、臨床所見、低P血症または低Ca血症、高ALP血症、高PTH血症</li></ul>
+<p><b>判定</b>：すべてそろえば確定。25(OH)D低値＋X線所見＋高ALP＋高PTHがあれば最も疑わしく、他疾患を除外して確定。X線所見がはっきりしなければ「疑い」で、治療は慎重に判断。</p>
+</div>
+<div class="card"><h3>手引きの年齢別カットオフ</h3>
+<div class="scroll"><table>
+<thead><tr><th>項目</th><th>1歳未満</th><th>1歳〜小児期</th><th>思春期以降</th></tr></thead>
+<tbody>
+<tr><td>血清P（未満で低値）</td><td>4.5</td><td>4.0</td><td>3.5 mg/dL</td></tr>
+<tr><td>ALP（以上で高値）</td><td>1200</td><td>1000</td><td>1200 IU/L*</td></tr>
+</tbody></table></div>
+<p class="mute">Caは補正Ca 8.4 mg/dL未満またはイオン化Ca 1.05 mmol/L未満で低値。PTHはintactまたはwhole PTHで評価。*思春期の成長加速期。ALPは2020年以降のIFCC法切り替えで数値が変わっているので、施設の測定法を確認。</p>
+</div>
+</div>
+<div class="note">低Ca血症（けいれん・テタニー）で見つかりX線にくる病変化がない例では、<b>偽性副甲状腺機能低下症</b>の鑑別が特に重要と手引きに明記されています。</div>
+</div></section>
+
+<section class="band" id="axis"><div class="wrap">
+<h2>2. ビタミンD欠乏で二次性副甲状腺機能亢進症がどう進むか</h2>
+<p>ビタミンD作用が落ちると腸からのCa吸収が減り、体はPTHを上げてCaを守ります。PTHは骨からCaを動かし、腎でCaを再吸収させる一方、<b>Pを尿へ捨てる</b>ため、血清Pが下がります。くる病の本態は「石灰化に必要なCa×Pが足りない」ことで、ビタミンD欠乏ではこのP低下がPTHを介して起こります。古典的には3段階で説明されます（Fraserら）。</p>
+<div class="stage">
+<div><div class="n">第1段階</div><span class="lo">Ca↓</span>、P正常、PTHはまだ追いつかない。乳児のテタニー・けいれんはここで見つかりやすい。</div>
+<div><div class="n">第2段階</div>PTH<span class="hi">↑</span>でCaは正常化。代償として<span class="lo">P↓</span>、ALP<span class="hi">↑</span>。Caが正常でも安心できない段階。</div>
+<div><div class="n">第3段階</div>代償が破綻して<span class="lo">Ca↓・P↓</span>、PTH・ALP<span class="hi">↑↑</span>。X線と骨変形がはっきりする。</div>
+</div>
+<p>この流れから、<b>「Caが正常＝ビタミンD欠乏ではない」とは言えない</b>こと、また欠乏でも1,25(OH)<sub>2</sub>Dは高PTHに刺激されて正常〜高値になりうるので、<b>欠乏の判定は25(OH)Dで行う</b>ことが説明できます。</p>
+</div></section>
+
+<section class="band" id="table"><div class="wrap">
+<h2>3. 鑑別表：同じ列で並べる</h2>
+<p class="mute"><span class="hi">↑</span>高値、<span class="lo">↓</span>低値、→正常。尿Caは尿中Ca/Cr比。典型パターンであり、病期や治療で変わります。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>疾患</th><th>Ca</th><th>P</th><th>ALP</th><th>PTH</th><th>25(OH)D</th><th>1,25(OH)₂D</th><th>尿Ca</th><th>TmP/GFR</th><th>決め手</th></tr></thead>
+<tbody id="ddx"></tbody></table></div>
+<p class="mute">ビタミンD依存症1A型・2型の所見は指定難病239の基準、FGF23の目安（低P血症下で30 pg/mL以上ならFGF23関連）は指定難病238の判定フローに基づく。そのほかの行は一般的な病態生理による典型像。</p>
+</div></section>
+
+<section class="band" id="flow"><div class="wrap">
+<h2>4. 鑑別フロー</h2>
+<div class="tree">
+<div class="node"><div class="q">① くる病か：X線のくる病変化＋高ALP（大項目2つ）</div>
+<div class="br">
+<div><div class="if">ALPが低い・正常なのに骨病変</div><div class="then">低ホスファターゼ症を考える</div></div>
+<div><div class="if">X線変化なし、Ca低値で発見</div><div class="then">副甲状腺機能低下症・偽性副甲状腺機能低下症も含めて③へ</div></div>
+</div></div>
+<div class="node"><div class="q">② 血清P・Ca・PTHを並べる</div>
+<div class="br">
+<div><div class="if">P↓＋PTH↑（Caは↓〜正常）</div><div class="then">ビタミンD作用不足 → ③で25(OH)Dと1,25(OH)₂D</div></div>
+<div><div class="if">P↓＋PTH正常〜軽度↑、Ca正常</div><div class="then">リン喪失 → ④でTmP/GFRとFGF23</div></div>
+<div><div class="if">P↑＋Ca↓</div><div class="then">PTH↓なら副甲状腺機能低下症、PTH↑なら偽性副甲状腺機能低下症</div></div>
+<div><div class="if">Ca↑＋P↓＋PTH↑</div><div class="then">原発性副甲状腺機能亢進症</div></div>
+</div></div>
+<div class="node"><div class="q">③ ビタミンD作用不足の内訳</div>
+<div class="br">
+<div><div class="if">25(OH)D ≤20 ng/mL</div><div class="then">ビタミンD欠乏性くる病（母乳単独、食事制限、日光不足を確認）</div></div>
+<div><div class="if">25(OH)D正常、1,25(OH)₂D↓</div><div class="then">ビタミンD依存症1A型（CYP27B1）</div></div>
+<div><div class="if">25(OH)D正常、1,25(OH)₂D↑↑、脱毛</div><div class="then">ビタミンD依存症2型（VDR）</div></div>
+<div><div class="if">25(OH)D低値で通常量の補充に反応しない</div><div class="then">1B型（CYP2R1）・3型（CYP3A4）も考える</div></div>
+</div></div>
+<div class="node"><div class="q">④ リン喪失の内訳（TmP/GFR↓を確認）</div>
+<div class="br">
+<div><div class="if">FGF23 ≥30 pg/mL</div><div class="then">FGF23関連：XLH（PHEX）、ADHR、ARHR、腫瘍性骨軟化症など</div></div>
+<div><div class="if">FGF23低値、1,25(OH)₂D↑、尿Ca↑</div><div class="then">HHRH（SLC34A3）</div></div>
+<div><div class="if">糖尿・アミノ酸尿・アシドーシスを伴う</div><div class="then">Fanconi症候群</div></div>
+</div></div>
+</div>
+</div></section>
+
+<section class="band" id="tx"><div class="wrap">
+<h2>5. ビタミンD欠乏性くる病の補充療法</h2>
+<div class="crit">
+<div class="card"><h3>国際コンセンサス（Munnsら 2016）の天然型ビタミンD</h3>
+<div class="scroll"><table>
+<thead><tr><th>年齢</th><th>連日（90日）</th><th>単回</th><th>その後の維持</th></tr></thead>
+<tbody>
+<tr><td>3か月未満</td><td>2000 IU</td><td>—</td><td>400 IU</td></tr>
+<tr><td>3〜12か月</td><td>2000 IU</td><td>50,000 IU</td><td>400 IU</td></tr>
+<tr><td>1〜12歳</td><td>3000〜6000 IU</td><td>150,000 IU</td><td>600 IU</td></tr>
+<tr><td>12歳超</td><td>6000 IU</td><td>300,000 IU</td><td>600 IU</td></tr>
+</tbody></table></div>
+<ul><li>最低12週。連日投与が第一選択、内服を優先。</li><li><b>Ca 500 mg/日</b>を年齢・体重によらず併用（食事＋補充）。</li><li>3か月で反応を再評価し、必要なら延長。</li></ul>
+</div>
+<div class="card"><h3>日本で処方できるもの</h3>
+<ul>
+<li><b>天然型ビタミンD（コレカルシフェロール）</b>は医療用医薬品として承認されたものがなく、市販のサプリメント（乳児用ドロップなど）で補う形になる。</li>
+<li><b>アルファカルシドール</b>（アルファロール、ワンアルファなど）：添付文書の小児用量は、骨粗鬆症以外の疾患で<b>1日1回0.05〜0.1 µg/kg</b>（未熟児は0.008〜0.1 µg/kg）。効能に挙がるのはビタミンD抵抗性くる病・副甲状腺機能低下症などで、「ビタミンD欠乏性くる病」は名指しされていない。</li>
+<li>国内の実態：厚労科研の登録103例では<b>活性型ビタミンD 95例</b>、乳酸Ca 20例、天然型ビタミンD 10例。日本では活性型が主流。</li>
+</ul></div>
+<div class="card"><h3>活性型を使うときの注意</h3>
+<ul>
+<li>活性型は腸でのCa吸収を直接上げるが、<b>25(OH)Dの貯えは補充しない</b>。終了後に原因（栄養・日光）が残れば再発しうるので、食事指導と天然型の維持を並行する。</li>
+<li>添付文書：血清Caと腎機能を定期的にみて、Caが正常上限を超えないよう用量を調整。<b>高Ca血症が出たら直ちに休薬</b>し、正常化後に減量して再開。</li>
+<li>骨の取り込みが落ち着くと（ALPが下がってくると）余ったCaが尿に出やすい。<b>尿中Ca/Crを追い、高Ca尿症・腎石灰化</b>に注意する。</li>
+</ul></div>
+</div>
+<div class="note">日本小児内分泌学会の手引き（2013）は診断のみを扱い、治療用量は示していません。用量は上記コンセンサスと添付文書を根拠にしています。施設の方針と最新の添付文書を必ず確認してください。</div>
+</div></section>
+
+<section class="band" id="rx"><div class="wrap">
+<h2>5-2. 処方の流れ：活性型から天然型へ、Caはいつまで</h2>
+<p>「アルファカルシドールをどこまで続けて天然型に替えるか」を決めた日本のガイドラインはありません。下の流れは、査読論文の推奨（米国小児内分泌学会 薬物治療委員会 Misraら 2008、国際コンセンサス Munnsら 2016）と添付文書をつないだものです。各段階に根拠を書いています。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>段階</th><th>活性型ビタミンD</th><th>天然型ビタミンD</th><th>Ca製剤</th><th>次へ進む目安</th></tr></thead>
+<tbody>
+<tr class="key"><td><b>A. 導入</b><br><span class="mute">低Ca血症がある時</span></td><td>アルファカルシドール 0.05〜0.1 µg/kg/日 分1（添付文書の小児用量）。Misraらはカルシトリオール 20〜100 ng/kg/日 分2〜3を「Caが正常化するまで」使うとしている</td><td>治療量を同時に開始（年齢別、下の計算）</td><td>元素Ca 30〜75 mg/kg/日 分3（Misraら）。けいれん・テタニーは施設のプロトコルで静注Ca</td><td>血清Caが正常化（多くは1〜2週）</td></tr>
+<tr><td><b>B. 減量</b></td><td><b>Ca正常化で中止</b>が論文上の目安。続ける場合は血清Ca・尿Ca/Crをみて減量</td><td>治療量を継続</td><td>Ca正常化後の1〜2週は<b>半量</b>（Misraら）</td><td>Ca・Pが安定</td></tr>
+<tr><td><b>C. 治療量の継続</b><br><span class="mute">〜12週</span></td><td>なし</td><td>治療量を<b>最低12週</b>（Munnsら）</td><td>食事と合わせて元素Ca <b>500 mg/日以上</b>（Munnsら）</td><td>3か月でCa・P・Mg・ALP・PTH・25(OH)D・尿Ca/Cr・X線を再評価</td></tr>
+<tr><td><b>D. 維持</b></td><td>なし</td><td>1歳未満 400 IU/日、それ以上 600 IU/日（Munnsら）。Misraらは400 IU/日</td><td>天然型400 IU/日でPTH・25(OH)Dが正常なら<b>通常は不要</b>（Misraら）</td><td>25(OH)Dは年1回（Misraら）。原因（母乳単独・食事制限・日光不足）が続く間は維持を続ける</td></tr>
+</tbody></table></div>
+<div class="crit">
+<div class="card"><h3>体重から計算する</h3>
+<p><label for="wt">体重（kg）</label><br><input id="wt" type="number" min="1" max="80" step="0.1" value="10" inputmode="decimal" style="font:inherit;font-size:16px;min-height:44px;width:8em;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)"></p>
+<p><label for="ag">年齢</label><br><select id="ag" style="font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)"><option value="0">3か月未満</option><option value="1" selected>3〜12か月</option><option value="2">1〜12歳</option><option value="3">12歳超</option></select></p>
+<div id="calc" aria-live="polite"></div>
+</div>
+<div class="card"><h3>日本で使う製剤と注意</h3>
+<ul>
+<li><b>アルファカルシドール</b>：アルファロール内用液0.5 µg/mL（液剤は乳児の微量調整に向く）、散、カプセル。ワンアルファ錠など。<b>効能・効果にビタミンD欠乏性くる病は書かれておらず、この用途は適応外</b>（効能はビタミンD抵抗性くる病・骨軟化症、副甲状腺機能低下症、慢性腎不全、未熟児など）。</li>
+<li><b>乳酸カルシウム水和物</b>（原末）：効能に「発育期におけるカルシウム補給」「低Ca血症に起因するテタニー」があり、使い方は適応内。ただし用量は成人1回1 g 1日2〜5回のみで、<b>小児用量の記載はない</b>。元素Caは約13%（1 gで約130 mg、分子量からの計算）。禁忌は高Ca血症・腎結石・重篤な腎不全。活性型ビタミンDとの併用で高Ca血症が起こりやすいと記載。</li>
+<li><b>天然型ビタミンD₃</b>：医療用医薬品として承認された製剤がなく、市販のサプリメント（乳児用ドロップなど）を使う。1滴あたりの量は製品ごとに確認。</li>
+</ul></div>
+<div class="card"><h3>止める・減らすサイン</h3>
+<ul>
+<li><b>高Ca血症</b>：アルファカルシドールは直ちに休薬し、正常化後に減量して再開（添付文書）。Ca製剤も減量。</li>
+<li><b>尿Ca/Crの上昇</b>：骨の取り込みが落ち着く時期（ALPが下がってくる頃）に起こりやすい。活性型とCaから先に減らす。</li>
+<li><b>12週たってもALP・X線が改善しない</b>：内服の確認、吸収障害、ビタミンD依存症・低P性くる病の見直し。</li>
+</ul></div>
+</div>
+<p class="mute">日本の実臨床では活性型を単独で数か月続ける例も多く、国内登録でも活性型が95/103例でした。どちらの方針でも、Ca・尿Ca/Crを追って用量を下げていくことは共通です。</p>
+</div></section>
+
+<section class="band" id="course"><div class="wrap">
+<h2>6. 治療開始から正常化までの時間軸</h2>
+<figure>
+<div class="fig" style="min-height:380px"><svg id="tl" role="img" aria-label="治療開始後の検査値の推移の模式図。25(OH)Dは1週で上昇、PTH・Ca・Pは約3週で正常化、ALPは約10〜12週かけて低下、X線は12週で評価"></svg></div>
+<figcaption>模式図（実測ではない）。時期はMunnsらのコンセンサスに引用された報告：天然型ビタミンD投与で25(OH)Dは1週以内に上昇、PTH・Ca・Pは3週以内に正常化したがALPは高値が残った報告、Ca・P・ALPが10週で正常化した報告、12週で完全治癒が約半数だった報告。</figcaption>
+</figure>
+<div class="scroll"><table class="stack" style="margin-top:18px">
+<thead><tr><th>時期</th><th>みるもの</th><th>期待される動き</th></tr></thead>
+<tbody>
+<tr><td>開始時</td><td>Ca, P, ALP, PTH, 25(OH)D, 1,25(OH)₂D, 尿Ca/Cr, Cr, X線（手関節・膝）</td><td>診断の根拠をそろえる。低Ca血症があればCaを先に補う</td></tr>
+<tr><td>1〜2週</td><td>Ca, P, 尿Ca/Cr</td><td>Caが正常化。活性型なら高Ca・高Ca尿症の早期チェック</td></tr>
+<tr><td>約1か月</td><td>Ca, P, ALP, PTH, 尿Ca/Cr</td><td>PTH・Pがほぼ正常化。ALPはまだ高い</td></tr>
+<tr><td>約3か月</td><td>上記＋25(OH)D、X線</td><td>ALPが下がりX線で治癒像。ここで延長か維持量へ移るかを判断</td></tr>
+<tr><td>以後</td><td>ALP, 尿Ca/Cr, 身長・下肢変形</td><td>維持量・食事・日光で再発予防</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="case"><div class="wrap">
+<h2>6-2. 症例報告型の経過図：治療薬と検査値を同じ時間軸で</h2>
+<p>上段に治療薬の投与期間と用量、下段に検査値を同じ週数の軸で並べた図です。変化の大きい最初の4週は目盛を広げています。症例報告の図と同じ形なので、実際の症例ではこの数値を差し替えれば使えます。</p>
+<figure>
+<svg id="cs" role="img" aria-label="1歳・体重10 kgのビタミンD欠乏性くる病の模式症例。アルファカルシドールは2週で中止、乳酸カルシウムは2週で半量、4週で中止し、天然型ビタミンD 2000 IU/日を12週続けて400 IU/日の維持へ。Caは2週、PTHは4週、ALPは12〜24週で基準内に戻る" style="width:100%;display:block"></svg>
+<figcaption><b>模式症例（実在の患者データではありません）</b>：1歳、体重10 kg、25(OH)D 8 ng/mL、低Ca血症あり。用量は<a href="#rx">5-2の処方の流れ</a>に沿わせ、検査値の戻る時期は<a href="#course">時間軸</a>の報告（PTH・Ca・Pは数週、ALPは10〜12週以降）に合わせた想定値です。灰色の帯は基準範囲の目安で、ALPは基準上限に対する倍数で示しています。乳酸Caは導入期に元素Ca 500 mg/日＝乳酸カルシウム水和物 約3.8 g/日、狭い画面ではアルファカルシドールをALF、天然型ビタミンD₃をVD₃と略しています。</figcaption>
+</figure>
+</div></section>
+
+<section class="band" id="tmpl"><div class="wrap">
+<h2>7. どの疾患でも使い回せるクリニカルコースの雛形</h2>
+<p>カルテは開かないと思い出せません。<b>横軸を時間、縦軸を検査値と治療</b>にした1枚の表と、最初に「診断の根拠・除外した疾患・治療反応」の3行を書いておくと、後で症例報告や説明にそのまま使えます。尿崩症の経過表と同じ考え方で、行の項目を入れ替えるだけで他疾患にも使えます。</p>
+<div class="crit">
+<div class="card"><h3>冒頭の要約（3行）</h3>
+<ul><li><b>診断の根拠</b>：例）大項目2＋小項目2、25(OH)D ○ ng/mL</li><li><b>除外した疾患と理由</b>：例）FGF23 ○ pg/mLでFGF23関連を否定</li><li><b>治療と反応</b>：例）○週でPTH正常化、○週でALP正常化</li></ul></div>
+<div class="card"><h3>時間軸のルール</h3>
+<ul><li>列は「治療開始からの日数」で固定（day0, 7, 14, 30, 90, 180…）</li><li>治療の変更は1行に「日付・薬剤・用量」で書く</li><li>正常化した時点のセルに印をつける</li></ul></div>
+</div>
+<div class="scroll"><table class="tmpl" id="tt">
+<thead><tr><th>項目</th><th>基準</th><th>day 0</th><th>day 7</th><th>day 14</th><th>day 30</th><th>day 90</th><th>day 180</th><th>メモ</th></tr></thead>
+<tbody id="tb"></tbody></table></div>
+<p style="margin-top:14px"><button class="btn" id="cp" type="button">表をコピー（Excelに貼り付け）</button> <span class="mute" id="cpm" aria-live="polite"></span></p>
+</div></section>
+
+<section class="band" id="src"><div class="wrap">
+<h2>出典</h2>
+<ol class="src">
+<li>日本小児内分泌学会 ビタミンD診療ガイドライン策定委員会「ビタミンD欠乏性くる病・低カルシウム血症の診断の手引き」2013. <a href="https://square.umin.ac.jp/jspe/medical/files/_vitaminD.pdf">PDF</a></li>
+<li>くる病・骨軟化症の診断マニュアル（日本内分泌学会・日本骨代謝学会、2015）. <a href="https://jsbmr.umin.jp/guide/pdf/ricketsmanual2015.pdf">PDF</a></li>
+<li>厚生労働省 指定難病238 ビタミンD抵抗性くる病/骨軟化症 診断基準. <a href="https://www.mhlw.go.jp/content/10905000/001212058.pdf">PDF</a></li>
+<li>厚生労働省 指定難病239 ビタミンD依存性くる病/骨軟化症 診断基準. <a href="https://www.mhlw.go.jp/content/10905000/001212059.pdf">PDF</a></li>
+<li>小児慢性特定疾病情報センター ビタミンD依存性くる病. <a href="https://www.shouman.jp/archives/print/print_5_35_80_01.pdf">PDF</a></li>
+<li>Munns CF, et al. Global Consensus Recommendations on Prevention and Management of Nutritional Rickets. J Clin Endocrinol Metab 2016;101:394–415. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4880117">PMC</a></li>
+<li>大薗恵一・窪田拓生「低カルシウム血症性疾患、低リン血症性くる病の検討」厚労科研 ホルモン受容機構異常に関する調査研究 分担報告書. <a href="https://mhlw-grants.niph.go.jp/system/files/2017/172051/201711014B_upload/201711014B0010.pdf">PDF</a></li>
+<li>アルファロール内用液 添付文書（2024年2月改訂）. <a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/450045_3112001S1045_1_05">PMDA</a></li>
+<li>Misra M, Pacaud D, Petryk A, et al. Vitamin D deficiency in children and its management: review of current knowledge and recommendations. Pediatrics 2008;122:398–417. <a href="https://doi.org/10.1542/peds.2007-1894">DOI</a></li>
+<li>乳酸カルシウム「ケンエー」添付文書（2023年8月改訂）. <a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/260024_3211001X1059_1_03">PMDA</a></li>
+<li>Fraser D, Kooh SW, Scriver CR. Hyperparathyroidism as the cause of hyperaminoaciduria and phosphaturia in human vitamin D deficiency. Pediatr Res 1967;1:425–435.（3段階の古典的記述）</li>
+</ol>
+<p class="mute">2026年12月作成、同月に処方の流れを追記。教育用のまとめで、個々の患者の診療判断は最新の添付文書と施設の方針に従ってください。</p>
+</div></section>
+
+<script>
+{
+const U='<span class="hi">↑</span>',UU='<span class="hi">↑↑</span>',D='<span class="lo">↓</span>',N='→';
+const rows=[
+['ビタミンD欠乏性くる病','↓〜'+N,D,UU,UU,D+'（≤20）',N+'〜'+U,D,D,'25(OH)D低値。Caが正常でも否定できない',1],
+['FGF23関連低P性くる病（XLHなど）',N,D,U,N+'〜軽度'+U,N,'低〜'+N+'（Pが低いのに上がらない）',N+'〜'+D,D,'FGF23 ≥30 pg/mL。家族歴',0],
+['HHRH',N,D,U,N+'〜'+D,N,U,U,D,'FGF23低値、高Ca尿症',0],
+['ビタミンD依存症1A型',D,D,UU,UU,N,D,D,D,'25(OH)D正常なのに1,25(OH)₂D低値',0],
+['ビタミンD依存症2型',D,D,UU,UU,N,UU,D,D,'1,25(OH)₂D著高、脱毛',0],
+['低ホスファターゼ症',N+'〜'+U,N+'〜'+U,D,N+'〜'+D,N,N,N+'〜'+U,N+'〜'+U,'ALP低値が決め手',0],
+['副甲状腺機能低下症',D,U,N,D+'（不適切に正常）',N,D,'相対的'+U,U,'くる病にならない。Ca補正で高Ca尿症に注意',0],
+['偽性副甲状腺機能低下症',D,U,N+'〜'+U,U,N,D,D,U,'PTH高値でもP高値（PTH不応）',0],
+['原発性副甲状腺機能亢進症',U,D,N+'〜'+U,U,N,U,U,D,'Ca高値',0]];
+document.getElementById('ddx').innerHTML=rows.map(r=>'<tr'+(r[10]?' class="key"':'')+'>'+r.slice(0,10).map((c,i)=>'<td>'+(i==0?'<b>'+c+'</b>':c)+'</td>').join('')+'</tr>').join('');
+
+const T=[['治療イベント','',],['アルファカルシドール（µg/kg/日）',''],['Ca製剤（mg/日）',''],['Ca（mg/dL）','8.4〜'],['P（mg/dL）','年齢別'],['ALP（U/L）','年齢・測定法別'],['intact PTH（pg/mL）','施設基準'],['25(OH)D（ng/mL）','>20'],['1,25(OH)₂D（pg/mL）','施設基準'],['尿Ca/Cr（mg/mg）','年齢別'],['TmP/GFR（mg/dL）','年齢別'],['FGF23（pg/mL）','低P時 <30'],['X線所見',''],['身長（SDS）・下肢変形','']];
+document.getElementById('tb').innerHTML=T.map(r=>'<tr><td>'+r[0]+'</td><td class="mute">'+r[1]+'</td>'+'<td class="e"></td>'.repeat(6)+'<td></td></tr>').join('');
+document.getElementById('cp').addEventListener('click',async()=>{
+ const tsv=[...document.querySelectorAll('#tt tr')].map(tr=>[...tr.cells].map(c=>c.textContent).join('\t')).join('\n');
+ const m=document.getElementById('cpm');
+ try{await navigator.clipboard.writeText(tsv);m.textContent='コピーしました'}catch(e){m.textContent='コピーできませんでした。表を選択してコピーしてください'}});
+
+
+const wt=document.getElementById('wt'),ag=document.getElementById('ag'),out=document.getElementById('calc');
+const VD=[['2000 IU/日','—','400 IU/日'],['2000 IU/日','50,000 IU','400 IU/日'],['3000〜6000 IU/日','150,000 IU','600 IU/日'],['6000 IU/日','300,000 IU','600 IU/日']];
+const f=(x,d)=>(Math.round(x*10**d)/10**d).toLocaleString('ja-JP');
+function calc(){const w=parseFloat(wt.value);if(!(w>0&&w<=80)){out.textContent='体重を1〜80 kgで入れてください';return}
+ const v=VD[+ag.value];
+ out.innerHTML='<table><tbody>'+[
+ ['アルファカルシドール','0.05〜0.1 µg/kg/日','<b>'+f(w*.05,2)+'〜'+f(w*.1,2)+' µg/日</b>（内用液0.5 µg/mLなら '+f(w*.1,1)+'〜'+f(w*.2,1)+' mL）'],
+ ['元素Ca（導入期）','30〜75 mg/kg/日 分3','<b>'+f(w*30,0)+'〜'+f(w*75,0)+' mg/日</b>'],
+ ['乳酸Ca水和物に換算','元素Ca÷0.13','<b>'+f(w*30/.13/1000,1)+'〜'+f(w*75/.13/1000,1)+' g/日</b>'],
+ ['天然型（治療量）','12週以上',v[0]+(v[1]!='—'?'（単回なら '+v[1]+'）':'')],
+ ['天然型（維持）','',v[2]]].map(r=>'<tr><td>'+r[0]+'</td><td class="mute">'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')+'</tbody></table>';}
+wt.addEventListener('input',calc);ag.addEventListener('change',calc);calc();
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()||'#333';
+// series: [label, colorVar, points(weeks, level 0..1 where 0.5=正常上限/下限帯)]
+const S=[
+ ['PTH','--hi',[[0,.92],[1,.8],[2,.6],[3,.45],[6,.42],[16,.42]],'up'],
+ ['ALP','--hi',[[0,.96],[2,.94],[4,.85],[8,.66],[11,.48],[16,.42]],'up'],
+ ['Ca','--lo',[[0,.24],[1,.36],[2,.42],[4,.45],[16,.45]],'lo'],
+ ['P','--lo',[[0,.16],[1,.24],[2,.34],[3,.42],[6,.45],[16,.45]],'lo'],
+ ['尿Ca/Cr','--ok',[[0,.18],[4,.28],[8,.36],[12,.46],[16,.5]],'lo']];
+function chart(svg,narrow){
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const ink=css('--ink'),mu=css('--mute'),ln=css('--line');
+ const L=narrow?14:44,R=W<520?60:84,Tp=26,B=40,X=w=>L+(W-L-R)*w/16,Y=v=>Tp+(H-Tp-B)*(1-v);
+ let o='<rect x="'+L+'" y="'+Y(.52)+'" width="'+(W-L-R)+'" height="'+(Y(.38)-Y(.52))+'" fill="'+ln+'" opacity=".6"/>';
+ o+='<text x="'+(L+6)+'" y="'+(Y(.52)-6)+'" font-size="12" fill="'+mu+'">基準範囲</text>';
+ const tk=W<520?[0,4,8,12,16]:[0,1,2,3,4,6,8,10,12,14,16];
+ tk.forEach(w=>{o+='<line x1="'+X(w)+'" x2="'+X(w)+'" y1="'+Tp+'" y2="'+(H-B)+'" stroke="'+ln+'" stroke-width="1"/><text x="'+X(w)+'" y="'+(H-B+18)+'" font-size="12" fill="'+mu+'" text-anchor="middle">'+w+'</text>'});
+ o+='<text x="'+(W-R)+'" y="'+(H-6)+'" font-size="12" fill="'+mu+'" text-anchor="end">治療開始からの週数</text>';
+ [[1,'25(OH)D上昇'],[3,'PTH正常化'],[12,'X線評価']].forEach(([w,t],i)=>{o+='<line x1="'+X(w)+'" x2="'+X(w)+'" y1="'+(Tp-2)+'" y2="'+(H-B)+'" stroke="'+ink+'" stroke-dasharray="3 4" stroke-width="1"/>';if(!(W<520&&i==0))o+='<text x="'+(X(w)+4)+'" y="'+(Tp+(i==1?14:0)-6+12)+'" font-size="12" fill="'+ink+'">'+t+'</text>'});
+ const ys=[];
+ S.forEach(([n,c,p])=>{const col=css(c);const P=p.map(q=>[X(q[0]),Y(q[1])]);let d='M'+P[0][0]+' '+P[0][1];for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],c=P[i+1],e=P[i+2]||c;const y1=Math.min(Math.max(b[1]+(c[1]-a[1])/6,Math.min(b[1],c[1])),Math.max(b[1],c[1])),y2=Math.min(Math.max(c[1]-(e[1]-b[1])/6,Math.min(b[1],c[1])),Math.max(b[1],c[1]));d+='C'+(b[0]+(c[0]-a[0])/6)+' '+y1+' '+(c[0]-(e[0]-b[0])/6)+' '+y2+' '+c[0]+' '+c[1]}
+  o+='<path class="ln" d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+(n=='ALP'||n=='P'?3:2)+'" '+(n=='PTH'||n=='Ca'||n=='尿Ca/Cr'?'stroke-dasharray="7 5"':'')+'/>';
+  ys.push([n,Y(p[0][1]),Y(p[p.length-1][1]),col])});
+ // start labels
+  // end labels with collision avoidance
+ const e=ys.map(a=>({n:a[0],y:a[2],c:a[3]})).sort((a,b)=>a.y-b.y);for(let i=1;i<e.length;i++)if(e[i].y-e[i-1].y<15)e[i].y=e[i-1].y+15;
+ e.forEach(a=>o+='<text x="'+(W-R+6)+'" y="'+(a.y+4)+'" font-size="12" font-weight="600" fill="'+a.c+'">'+a.n+'</text>');
+ // initial labels near start
+ const s=ys.map(a=>({n:a[0],y:a[1],c:a[3]})).sort((a,b)=>a.y-b.y);for(let i=1;i<s.length;i++)if(s[i].y-s[i-1].y<15)s[i].y=s[i-1].y+15;
+ if(!narrow)s.forEach(a=>o+='<text x="'+(L-4)+'" y="'+(a.y+4)+'" font-size="11" fill="'+a.c+'" text-anchor="end">'+(a.n=='尿Ca/Cr'?'尿Ca':a.n)+'</text>');
+ svg.setAttribute('class','draw');svg.innerHTML=o}
+const hero=document.getElementById('hero'),tl=document.getElementById('tl');
+const roH=new ResizeObserver(()=>chart(hero,true));roH.observe(hero);
+const roT=new ResizeObserver(()=>chart(tl,tl.clientWidth<520));roT.observe(tl);
+const mq=matchMedia('(prefers-color-scheme: dark)');mq.addEventListener('change',()=>{chart(hero,true);chart(tl,tl.clientWidth<520)});
+new MutationObserver(()=>{chart(hero,true);chart(tl,tl.clientWidth<520)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+const CS=document.getElementById('cs');
+const WK=[0,1,2,4,8,12,24];
+const DR=[
+ ['アルファカルシドール','--hi',[[0,2,'0.1 µg/kg/日']]],
+ ['乳酸Ca','--ok',[[0,2,'元素Ca 50 mg/kg'],[2,4,'半量'],[4,12,'食事と合わせ500 mg/日']]],
+ ['天然型VD₃','--lo',[[0,12,'2000 IU/日'],[12,24,'400 IU/日']]]];
+const LB=[
+ ['Ca','mg/dL',[7.4,8.6,9.3,9.5,9.6,9.6,9.7],[8.4,10.4],[7,10.5]],
+ ['P','mg/dL',[3.0,3.6,4.3,4.8,5.0,5.1,5.0],[4.0,6.5],[2.5,6.5]],
+ ['intact PTH','pg/mL',[320,210,110,60,45,40,38],[10,65],[0,340]],
+ ['ALP','×上限',[3.8,3.9,3.5,2.8,1.9,1.2,0.9],[0,1],[0,4.8]],
+ ['尿Ca/Cr','mg/mg',[0.03,0.05,0.08,0.12,0.18,0.22,0.2],null,[0,0.3]]];
+function caseFig(){
+ const W=CS.clientWidth;if(!W)return;const sm=W<560;
+ const ink=css('--ink'),mu=css('--mute'),ln=css('--line'),pn=css('--panel');
+ const L=sm?62:150,R=sm?12:24,top=30,bh=40,ph=sm?74:84,gap=14;
+ const by=top, py0=by+DR.length*bh+26, H=py0+LB.length*(ph+gap)+34;
+ CS.setAttribute('viewBox','0 0 '+W+' '+H);CS.setAttribute('height',H);
+ const X=w=>L+(W-L-R)*(w<=4?.36*w/4:.36+.64*(w-4)/20);const tw=t=>[...t].reduce((a,c)=>a+(c.charCodeAt(0)>255?(sm?10.5:12):(sm?6:6.8)),0);let o='';
+ const tk=sm?[0,2,4,12,24]:[0,1,2,3,4,8,12,16,20,24];
+ tk.forEach(w=>{o+='<line x1="'+X(w)+'" x2="'+X(w)+'" y1="'+(top-6)+'" y2="'+(H-30)+'" stroke="'+ln+'"/><text x="'+X(w)+'" y="'+(H-12)+'" font-size="12" fill="'+mu+'" text-anchor="middle">'+w+'</text>'});
+ o+='<text x="'+(W-R)+'" y="'+(H-12)+'" dy="0" font-size="12" fill="'+mu+'" text-anchor="end" transform="translate(0,0)"></text>';o+='<line x1="'+X(4)+'" x2="'+X(4)+'" y1="'+(top-6)+'" y2="'+(H-30)+'" stroke="'+mu+'" stroke-dasharray="2 3"/><text x="'+(X(4)+4)+'" y="'+(H-30-4)+'" font-size="11" fill="'+mu+'">ここから目盛を圧縮</text>';
+ [[0,'▼X線・採血'],[12,'▼X線・25(OH)D']].forEach(([w,t])=>{o+='<text x="'+X(w)+'" y="14" font-size="11.5" fill="'+ink+'" text-anchor="'+(w?'middle':'start')+'">'+t+'</text>'});
+ DR.forEach(([n,c,seg],i)=>{const y=by+i*bh,col=css(c);
+  o+='<text x="'+(L-8)+'" y="'+(y+25+4)+'" font-size="'+(sm?11:13)+'" fill="'+ink+'" text-anchor="end" font-weight="600">'+(sm?['ALF','乳酸Ca','VD₃'][i]:n)+'</text>';
+  seg.forEach(([a,b,t],k)=>{const x1=X(a),x2=X(b),h=20,op=k==0?1:.55;
+   o+='<rect x="'+(x1+1)+'" y="'+(y+16)+'" width="'+(x2-x1-2)+'" height="'+h+'" rx="4" fill="'+col+'" opacity="'+op+'"/>';
+   const inside=tw(t)<x2-x1-10;
+   o+=inside?'<text x="'+(x1+6)+'" y="'+(y+16+14)+'" font-size="'+(sm?10:11.5)+'" fill="#fff">'+t+'</text>':'<text x="'+(x1+2)+'" y="'+(y+12)+'" font-size="'+(sm?10:11)+'" fill="'+ink+'">'+t+'</text>'})});
+ LB.forEach(([n,u,v,ref,rg],i)=>{const y0=py0+i*(ph+gap),Y=x=>y0+ph-(x-rg[0])/(rg[1]-rg[0])*ph;
+  o+='<rect x="'+L+'" y="'+y0+'" width="'+(W-L-R)+'" height="'+ph+'" fill="none" stroke="'+ln+'"/>';
+  if(ref)o+='<rect x="'+L+'" y="'+Y(Math.min(ref[1],rg[1]))+'" width="'+(W-L-R)+'" height="'+(Y(Math.max(ref[0],rg[0]))-Y(Math.min(ref[1],rg[1])))+'" fill="'+pn+'"/>';
+  o+='<text x="'+(L-8)+'" y="'+(y0+ph/2)+'" font-size="'+(sm?11:13)+'" fill="'+ink+'" text-anchor="end" font-weight="600">'+n+'</text><text x="'+(L-8)+'" y="'+(y0+ph/2+15)+'" font-size="11" fill="'+mu+'" text-anchor="end">'+u+'</text>';
+  const col=i==2||i==3?css('--hi'):i==4?css('--ok'):css('--lo');
+  o+='<polyline points="'+v.map((q,k)=>X(WK[k])+','+Y(q)).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2.4"/>';
+  v.forEach((q,k)=>{const x=X(WK[k]),y=Y(q);o+='<circle cx="'+x+'" cy="'+y+'" r="3.6" fill="'+css('--bg')+'" stroke="'+col+'" stroke-width="2"/>';
+   if(!sm||k%2==0||k==6){const up=y-y0>16;o+='<text x="'+x+'" y="'+(up?y-8:y+16)+'" font-size="11" fill="'+ink+'" text-anchor="'+(k==0?'start':k==6?'end':'middle')+'">'+q+'</text>'}})});
+ CS.innerHTML=o}
+const roC=new ResizeObserver(caseFig);roC.observe(CS);
+mq.addEventListener('change',caseFig);new MutationObserver(caseFig).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+}
+</script>
+<script data-mini-sw>(function(){if(!/\/tools\/[^/]*$/.test(location.pathname))return;var root=location.pathname.replace(/tools\/[^/]*$/,"");if("serviceWorker"in navigator)navigator.serviceWorker.register(root+"sw.js").catch(function(){});if(navigator.standalone===true&&window.top===window){addEventListener("DOMContentLoaded",function(){var a=document.createElement("a");a.href=root;a.textContent="\u2039 ミニ置き場";a.style.cssText="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;background:rgba(20,24,32,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;padding:10px 14px;border-radius:20px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.3)";document.body.appendChild(a)})}})()</script>
+</body>
+</html>
