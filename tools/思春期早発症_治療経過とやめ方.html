@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>思春期早発症の治療経過：GnRHアナログ、プリモボラン併用、やめ方</title>
+<meta name="mini-category" content="puberty">
+<meta name="mini-title" content="思春期早発症 治療経過とやめ方（経過図つき）">
+<meta name="mini-desc" content="リュープロレリンの開始量と増量、男児のプリモボラン併用（適応外）、中止の判断と中止後の経過、思春期遅発のテストステロン、開始から中止後までの経過図">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 臨床的・静か。くる病版・21-OHD版と同じ
+   LAYOUT: 経過図→目安→用量→やめ方→中止後→計算→モニタリング→思春期遅発→雛形→（復習）診断→鑑別→出典 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12171b);--ink:light-dark(#14212b,#e6ebee);--mute:light-dark(#5b6872,#9aa7b0);--line:light-dark(#d9dfe3,#2c363d);--panel:light-dark(#f3f6f7,#1a2126);--hi:light-dark(#c4302b,#ff7a6e);--lo:light-dark(#1d58a6,#7fb0ff);--ok:light-dark(#3f5f4a,#9cc7a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;font-weight:700;line-height:1.25;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,4.6vw,46px)}h2{font-size:clamp(22px,2.6vw,28px);margin-top:.2em}h3{font-size:18px;margin-top:1.4em}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.band+.band{border-top:1px solid var(--line)}
+p{margin:.4em 0 .9em;max-width:72ch}.mute{color:var(--mute);font-size:14px}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{border-color:var(--ink)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:17px}
+.keys{display:grid;gap:10px;margin:16px 0 0;padding:0;list-style:none}
+.keys li{padding:12px 14px;background:var(--panel);border-radius:10px}
+.keys b{font-family:"Zen Kaku Gothic New",sans-serif}
+figure{margin:0}figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.hi{color:var(--hi);font-weight:600}.lo{color:var(--lo);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:center;vertical-align:top}
+th{font-weight:600;font-size:13.5px;color:var(--mute);background:var(--panel)}
+td:first-child,th:first-child{text-align:left}
+.stack.l td{text-align:left}td:first-child{min-width:7.5em}
+tr.key td{background:light-dark(#fff8f2,#211a16)}
+.scroll{overflow-x:auto}
+.crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin-top:0}
+.card ul{margin:.3em 0;padding-left:1.2em}
+.tree{display:grid;gap:12px;margin-top:16px}
+.node{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel)}
+.node .q{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:17px}
+.br{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:10px}
+.br>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.br .if{font-size:13.5px;color:var(--mute)}
+.br .then{font-weight:600;margin-top:4px}
+.stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(max-width:700px){.stage{grid-template-columns:minmax(0,1fr)}}
+.stage>div{border-top:4px solid var(--ink);padding:10px 2px}
+.stage .n{font-family:"Zen Kaku Gothic New";font-weight:700}
+.note{border-left:3px solid var(--hi);padding:6px 14px;margin:14px 0;background:var(--panel);border-radius:0 8px 8px 0}
+.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--lo);outline-offset:2px}
+.inp{font:inherit;font-size:16px;min-height:44px;width:8em;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.tmpl td,.tmpl th{text-align:left;white-space:nowrap}.tmpl td.e{min-width:64px}
+ol.src{padding-left:1.3em;font-size:14px}ol.src li{margin:.4em 0}
+a{color:var(--lo)}
+section[id]{scroll-margin-top:12px}@media(min-width:900px){section[id]{scroll-margin-top:64px}}
+/* 経路図 */
+#path{width:100%;height:auto;display:block}
+#path .bx{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+#path .bx.up{fill:light-dark(#fdeceb,#3a1f1d);stroke:var(--hi)}
+#path .bx.dn{fill:light-dark(#e9f0fa,#1a2738);stroke:var(--lo);stroke-dasharray:5 4}
+#path .t1{font:600 15px "Noto Sans JP",sans-serif;fill:var(--ink)}
+#path .t2{font:11.5px "Noto Sans JP",sans-serif;fill:var(--mute)}
+#path .up .t1,#path .t1.up{fill:var(--hi)}#path .t1.dn{fill:var(--lo)}
+#path .ar{stroke:var(--mute);stroke-width:1.4;fill:none;marker-end:url(#ah)}
+#path .ar.w{stroke-dasharray:3 4}
+#path .en{font:11px "Noto Sans JP",sans-serif;fill:var(--mute)}
+#path .blk{stroke:var(--hi);stroke-width:3}
+#path .blkt{font:700 12.5px "Noto Sans JP",sans-serif;fill:var(--hi)}
+#path .col{font:700 13px "Zen Kaku Gothic New",sans-serif;fill:var(--ink)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+.top{padding-bottom:0}.top h1{font-size:clamp(26px,3.6vw,38px)}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:14px 0 6px}
+.glance>div{background:var(--panel);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.glance .k{font-size:13px;color:var(--mute)}.glance b{font-family:"Zen Kaku Gothic New",sans-serif;font-size:20px;line-height:1.3}
+.glance .u{font-size:13px;color:var(--mute)}@media(min-width:900px){.glance{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:600px){.glance b{font-size:17px}}
+.rv{background:var(--panel)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="scroll" aria-label="目次">
+<a href="#case">経過図</a><a href="#glance">目安</a><a href="#tx">治療と用量</a><a href="#stop">やめ方</a><a href="#after">中止後</a><a href="#calc-s">用量計算</a><a href="#mon">モニタリング</a><a href="#delay">思春期遅発</a><a href="#tmpl">雛形</a><a href="#crit">診断基準</a><a href="#ddx">鑑別</a><a href="#src">出典</a>
+</nav>
+<header class="band top"><div class="wrap">
+<h1>思春期早発症 治療の目安と経過：GnRHアナログ、プリモボラン併用、やめ方まで</h1>
+</div></header>
+
+<section class="band" id="case" style="padding-top:8px"><div class="wrap">
+<h2>クリニカルコース：男児の中枢性思春期早発症、開始からプリモボラン併用、中止後まで</h2>
+<p class="mute">上段が治療薬、下段が検査値と成長。横軸は暦年齢。灰色の帯は治療中の目標域の目安。実際の症例は数値を差し替えて使えます。</p>
+<figure>
+<svg id="cs" role="img" aria-label="中枢性思春期早発症の男児の模式症例。8歳6か月で精巣腫大と成長加速があり診断、リュープロレリン30 µg/kgを4週ごとに開始し、LHが下がりきらず9歳で60 µg/kgに増量。LHとテストステロンは前思春期域まで抑えられた。10歳で成長速度が年4 cmまで落ちたためメテノロン5 mg/日を併用し、10歳9か月で10 mg/日に増量、成長速度は年5〜6 cmに戻った。12歳6か月、骨年齢13.5歳で両方を中止。中止後3〜6か月でLHとテストステロンが思春期域に戻り、成長速度が再び上がって、16歳で年1 cm前後まで落ち着いた。ALTは治療中に軽く上がったが基準内" style="width:100%;display:block"></svg>
+<figcaption><b>模式症例（実在の患者データではありません）</b>：8歳6か月の男児。精巣容積6 mL、身長128 cm、骨年齢11.0歳（骨年齢−暦年齢 2.5年）。用量は<a href="#tx">1の表</a>と文献の範囲に置いた一例、検査値は治療反応を想定した値です。LHとテストステロンは対数目盛。<b>メテノロン（プリモボラン）の併用は適応外使用</b>です。狭い画面ではリュープロレリンをGnRHa、メテノロンをMT、テストステロンをTと略しています。</figcaption>
+</figure>
+</div></section>
+
+<section class="band" id="glance"><div class="wrap">
+<h2>治療の目安（数字だけ）</h2>
+<div class="glance">
+<div><span class="k">リュープリン 開始</span><b>30 µg/kg</b><span class="u">4週に1回 皮下注（添付文書・手引き）</span></div>
+<div><span class="k">増量の上限</span><b>180 µg/kg</b><span class="u">臨床症状・LH・性ステロイドをみて段階的に</span></div>
+<div><span class="k">抑えられているか</span><b>LH 前思春期域</b><span class="u">負荷後LH &gt;4 IU/L・診察で進行・成長が落ちない＝抑制不十分</span></div>
+<div><span class="k">受診・骨年齢</span><b>3〜6か月ごと</b><span class="u">骨年齢は6か月後から進みが緩むはず</span></div>
+<div><span class="k">プリモボラン（適応外）</span><b>5 mg/日 就寝前</b><span class="u">成長率が落ちたら10〜15 mg/日（報告例は最大20 mg/日）</span></div>
+<div><span class="k">中止を考える骨年齢</span><b>女 12.5／男 14.0</b><span class="u">以降の継続は上乗せが小さい（国際コンセンサス2019）</span></div>
+<div><span class="k">伸びが期待できない骨年齢</span><b>女 13／男 15</b><span class="u">日本の手引き。中止の統一基準はない</span></div>
+<div><span class="k">中止後の月経（女児）</span><b>3〜6か月／2年以内</b><span class="u">治療前に性器出血あり／なし（手引き）</span></div>
+</div>
+<p class="mute">GnRHアナログの数値はリュープリン添付文書と、間脳下垂体機能障害の診療ガイドライン2023年版（中枢性思春期早発症の手引き）による。プリモボラン併用は国内の単施設報告（Tanaka 2012）の量。根拠は<a href="#tx">治療と用量</a>、やめどきは<a href="#stop">やめ方</a>。</p>
+</div></section>
+
+<section class="band" id="tx"><div class="wrap">
+<h2>1. 治療と用量</h2>
+<p>中枢性思春期早発症（CPP）の治療はGnRHアナログ（日本ではリュープロレリン）で下垂体を脱感作して、ゴナドトロピンと性ステロイドを止めることです。目的は<b>成人身長を損なわないこと</b>と<b>年齢に合わない二次性徴・月経による心理社会的な負担を減らすこと</b>の2つで、症例ごとにどちらを重く見るかを決めておくと、やめどきの判断がぶれません。</p>
+<div class="scroll"><table class="stack l">
+<thead><tr><th>薬</th><th>使い方</th><th>量</th><th>適応</th><th>気をつけること</th></tr></thead>
+<tbody>
+<tr class="key"><td><b>リュープロレリン酢酸塩</b>（リュープリン注射用1.88mg／3.75mg、キット）</td><td>4週に1回 皮下注</td><td><b>30 µg/kg</b>で開始、症状に応じて<b>180 µg/kgまで</b>増量可</td><td>中枢性思春期早発症で承認</td><td>4週を超える間隔は避ける。キットは体重から決めた量を超えないように（添付文書7.1、7.5）。90 µg/kg超では注射部位反応が74例中8例（10.8%）</td></tr>
+<tr><td><b>リュープリンSR 11.25mg</b>（12週製剤）</td><td>—</td><td>—</td><td><b>CPPの適応はない</b>（前立腺癌・閉経前乳癌・球脊髄性筋萎縮症のみ）</td><td>小児で12週製剤を使うなら適応外</td></tr>
+<tr class="key"><td><b>メテノロン酢酸エステル</b>（プリモボラン錠5mg）</td><td>GnRHa開始の約1年後、成長率が落ちてきたら就寝前に内服</td><td><b>5 mg/日</b>から。成長率の低下に合わせて<b>10〜15 mg/日</b>（Tanaka 2012では終了時5〜20 mg/日）</td><td><b>適応外</b>。効能は骨粗鬆症、著しい消耗状態、再生不良性貧血の骨髄消耗。成人量は1日10〜20 mg 分2〜3</td><td>肝機能障害・黄疸（重大な副作用）、骨端の早期閉鎖と性的早熟（小児等）。長期投与では肝機能を定期的に</td></tr>
+</tbody></table></div>
+<div class="crit">
+<div class="card"><h3>開始の判断（手引き）</h3>
+<ul>
+<li>診断基準（<a href="#crit">R1</a>）を満たし、<b>ゴナドトロピンと性ステロイドの両方の分泌亢進</b>を確認してから。</li>
+<li>器質性（脳腫瘍・水頭症など）はMRIで先に除外。原因があればその治療も。</li>
+<li>女児で乳房発育の開始が6歳以降、または進行がゆっくりな例では、成人身長の上乗せははっきりしないことが多い。身長より心理社会面が目的になる。</li>
+<li>初回投与の直後は一時的にゴナドトロピンが上がり、所見が一時的に悪化することがあるが、続ければ消える（添付文書8.6）。女児では消退出血として出ることがあると家族に伝えておく。</li>
+</ul></div>
+<div class="card"><h3>プリモボランを足す理屈と根拠</h3>
+<ul>
+<li>GnRHaで性ステロイドを止めると、骨年齢の進みは緩むが<b>成長速度も前思春期並みかそれ以下に落ちる</b>。この「伸びない期間」を同化作用で支え、骨端線が閉じるまでの時間を身長に変える狙い。</li>
+<li>根拠は国内の単施設・非ランダム化の報告：思春期開始時135 cm以下の男児21人にGnRHa（開始時平均62 µg/kg、LH 0.5 mIU/mL以下を目標に調整）と同化ステロイド（スタノゾロール2〜4 mgまたはメテノロン5〜20 mg）を併用。思春期の伸び33.9 vs 26.4 cm、成人身長164.3 vs 156.9 cm（未治療群）。</li>
+<li>この報告の対象は「低身長で思春期が来た男児」で、診断基準上のCPP（9歳未満の精巣発育）とは重ならない例も含む。<b>ガイドラインの推奨には入っていない</b>。</li>
+</ul></div>
+<div class="card"><h3>家族への説明で外さないこと</h3>
+<ul>
+<li>プリモボランは<b>この目的では保険適応外</b>であること、肝機能を採血で追うこと。</li>
+<li>同化ステロイドは弱い男性化作用もあり、骨年齢を進めうる。<b>骨年齢が速く進んだら減量・中止</b>する前提で始める。</li>
+<li>報告では男児の陰毛・変声が早めに出た例があった（21人中4人）。外性器の発育は保たれ、心理社会的な問題は出なかったとされる。</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band" id="stop"><div class="wrap">
+<h2>2. やめ方：いつ、何を見てやめるか</h2>
+<p><b>中止時期に統一された基準はありません</b>（日本の手引き、国際コンセンサスとも）。骨年齢だけで決めず、暦年齢・身長と予測成人身長・最近の成長速度・本人と家族の希望（同級生と思春期をそろえたいか）を合わせて決めます。</p>
+<div class="scroll"><table class="stack l">
+<thead><tr><th>見るもの</th><th>女児</th><th>男児</th><th>根拠・注意</th></tr></thead>
+<tbody>
+<tr class="key"><td><b>骨年齢</b></td><td>12.5歳を超えて続けても上乗せは小さい。13歳以降は伸びが期待できない</td><td>14.0歳を超えて続けても上乗せは小さい。15歳以降は伸びが期待できない</td><td>12.5／14.0は国際コンセンサス2019、13／15は日本の手引き。骨年齢単独で決めない</td></tr>
+<tr><td><b>暦年齢</b></td><td>同級生の思春期に合わせられる年齢</td><td>同上</td><td>心理社会面の目的が主なら、ここが中心になる</td></tr>
+<tr><td><b>成長速度</b></td><td colspan="2">治療中にかなり落ち、骨年齢も止まりかけている（年4 cm未満など）なら、続ける利益は小さい</td><td>落ちきる前に止めるとスパートが残る</td></tr>
+<tr><td><b>予測成人身長</b></td><td colspan="2">目標身長（両親から）に届いた、またはこれ以上伸びない</td><td>中止時の予測は過大になりやすい（成人身長は「開始時予測より高く、中止時予測より低い」）</td></tr>
+<tr><td><b>本人・家族</b></td><td colspan="2">注射の負担、同級生との差、月経への準備</td><td>手引きも「患者とよく相談して個別に決める」</td></tr>
+</tbody></table></div>
+<div class="crit">
+<div class="card"><h3>プリモボランのやめ方</h3>
+<ul>
+<li>基本は<b>GnRHaと同時か、その前に中止</b>。GnRHaをやめれば自前のテストステロンが戻り、同化作用を足す意味がなくなる。Tanaka 2012ではGnRHa終了（平均16.3〜16.4歳）とほぼ同時期（16.6〜16.7歳）に終了。</li>
+<li>漸減は必須ではない（副腎抑制を起こす薬ではない）。</li>
+<li>途中でやめる理由：<b>骨年齢が1年で1歳以上進む</b>、ALTが基準上限の2倍超（目安）、黄疸、ざ瘡・変声などの男性化が強い。</li>
+</ul></div>
+<div class="card"><h3>中止を決めたら（中止の3〜6か月前から）</h3>
+<ul>
+<li>最後の骨年齢と予測成人身長を更新し、カルテに残す。</li>
+<li>家族に「止めると思春期が再開し、いったん成長が加速してから止まる」「女児は数か月〜2年で月経」と先に話す。</li>
+<li>最終投与日を決め、<b>薬効持続期間（4週製剤なら約4週）が切れた後も経過を見る</b>（添付文書8.1）。</li>
+</ul></div>
+</div>
+<div class="note">「骨年齢が◯歳になったら自動的にやめる」ではなく、「この子はなぜ治療しているのか（身長か、心理社会面か）」を最初に書いておき、その目的に照らしてやめどきを決めます。</div>
+</div></section>
+
+<section class="band" id="after"><div class="wrap">
+<h2>3. 中止後：何をいつ見るか</h2>
+<div class="stage">
+<div><div class="n">中止〜6か月</div>LH・FSH・E2／テストステロンが思春期域に戻るか。二次性徴の再開（乳房・精巣容積）。成長速度が再び上がるか。女児で治療前に性器出血があった例は<b>3〜6か月以内に月経</b>（手引き）。</div>
+<div><div class="n">6か月〜2年</div>成長速度のピークと低下。骨年齢を年1回。女児で治療前に出血がなかった例も<b>2年以内にほぼ全例で月経</b>、LHサージも確認される（手引き）。</div>
+<div><div class="n">成人身長まで</div>年1 cm以下になったら成人身長として記録（Tanaka 2012の定義）。身長SDSは中止後に下がることが多く、<b>中止時の身長が高いほど成人身長も高い</b>傾向（手引き）。</div>
+</div>
+<div class="crit">
+<div class="card"><h3>中止後に聞かれること（国際コンセンサス2019）</h3>
+<ul>
+<li><b>妊孕性</b>：治療で損なわれる根拠はない。治療歴のある女性の自然妊娠率は90%超で対照と同程度。</li>
+<li><b>骨密度</b>：治療中は骨塩の増え方が鈍るが、思春期後半には同年代と差がなくなる。</li>
+<li><b>肥満</b>：治療で体重が増えるという長期データはない。初診時のBMIが高い子が成人で太りやすい。</li>
+<li><b>大腿骨頭すべり症</b>：治療中・中止後に少数報告。股関節痛・跛行はすぐに診る。</li>
+</ul></div>
+<div class="card"><h3>男児で中止後に見ること</h3>
+<ul>
+<li>精巣容積の再増大とテストステロンの回復。戻らなければ低ゴナドトロピン性性腺機能低下症を考え直す。</li>
+<li>Tanaka 2012の併用群はGnRHa中止後も平均約5 cm伸びた（中止時159.6 cm→成人164.6 cm）。</li>
+<li>プリモボランを使った例は、中止後も一度は肝機能を確認しておく。</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band" id="calc-s"><div class="wrap">
+<h2>4. 体重から量を出す</h2>
+<p>リュープロレリンは体重あたりで決めます。結果は目安で、実際の量は抑制の程度と診察で調整します。</p>
+<div class="crit">
+<div class="card"><h3>入力</h3>
+<p><label for="wt">体重（kg）</label><br><input class="inp" id="wt" type="number" min="10" max="100" step="0.1" value="28" inputmode="decimal"></p>
+</div>
+<div class="card"><h3>結果</h3><div id="calc" aria-live="polite"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="mon"><div class="wrap">
+<h2>5. モニタリング：何を見て増量・減量・中止するか</h2>
+<div class="scroll"><table class="stack l">
+<thead><tr><th>指標</th><th>頻度</th><th>目標</th><th>足りない（抑制不十分）</th><th>行き過ぎ・副作用</th></tr></thead>
+<tbody>
+<tr class="key"><td><b>二次性徴（Tanner・精巣容積）</b></td><td>受診ごと（3〜6か月）</td><td>止まる、または戻る</td><td>進む → LH・性ステロイドを測り増量</td><td>—</td></tr>
+<tr class="key"><td><b>成長速度</b></td><td>受診ごと</td><td>年齢相応まで落ち着く</td><td>落ちない → 抑制不十分</td><td>大きく落ちる（年4 cm前後未満）→ 男児でプリモボラン併用を考える、または中止時期の検討</td></tr>
+<tr><td><b>LH・FSH</b></td><td>3〜6か月ごと。添付文書は定期的なLH-RHテストを求める</td><td>前思春期域（Tanaka 2012はLH 0.5 mIU/mL以下を目標）</td><td>負荷後LH &gt;4 IU/L は抑制不十分の目安（国際コンセンサス）。抑えられないときは投与中止（添付文書8.7）</td><td>—</td></tr>
+<tr><td><b>E2／テストステロン</b></td><td>LHと一緒に</td><td>前思春期域（男児テストステロン 0.5 ng/mL未満を目安）</td><td>高い → 増量、投与間隔の確認</td><td>—</td></tr>
+<tr class="key"><td><b>骨年齢</b></td><td>6か月ごと</td><td>開始6か月後から進みが緩む</td><td>年1歳以上進む</td><td>プリモボラン中に速く進む → 減量・中止</td></tr>
+<tr><td><b>肝機能（AST・ALT・γ-GTP）</b></td><td>プリモボラン開始1か月後、以後3か月ごと</td><td>基準内</td><td>—</td><td>ALT 基準上限の2倍超（目安）で減量・中止。黄疸は即中止</td></tr>
+<tr><td><b>注射部位</b></td><td>受診ごと</td><td>硬結・発赤がない</td><td>—</td><td>無菌性膿瘍は徐放ポリマーへの反応。90 µg/kg超で注射部位反応が増える</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="delay"><div class="wrap">
+<h2>6. もう一つの使い方：男児の思春期遅発にテストステロン、プリモボラン</h2>
+<p>「プリモボランを始めて、やめるまで」が思春期の<b>遅れ</b>（体質性思春期遅発、低身長で思春期が遅い男児）の話なら、こちらの流れです。目的は思春期を<b>早めに一押しして自前の思春期に引き継ぐこと</b>で、ここでも「いつやめて、何で自然な思春期を確かめるか」が要です。</p>
+<figure>
+<svg id="cs2" role="img" aria-label="体質性思春期遅発の男児の模式症例。14歳0か月で精巣容積3 mL、テストステロンは前思春期域。テストステロンエナント酸エステル50 mgを4週ごとに4回投与して中止。中止2か月後に精巣容積が6 mLに増え、テストステロンも思春期域に上がっていて、自然な思春期に移行したと判断。成長速度は治療開始とともに年4 cmから8 cm前後に上がった" style="width:100%;display:block"></svg>
+<figcaption><b>模式症例（実在の患者データではありません）</b>：14歳0か月の男児、精巣容積3 mL、骨年齢12歳。横軸は治療開始からの月数。テストステロンは対数目盛。外から入れたテストステロンでは精巣は大きくならないので、<b>中止後に精巣容積が増えるか</b>が自分の思春期が始まったかの目印です。</figcaption>
+</figure>
+<div class="scroll" style="margin-top:16px"><table class="stack l">
+<thead><tr><th>薬</th><th>始める目安</th><th>量・期間</th><th>やめ方と確認</th><th>適応</th></tr></thead>
+<tbody>
+<tr class="key"><td><b>テストステロンエナント酸エステル</b>（エナルモンデポー筋注125mg／250mg）</td><td>13〜14歳で思春期徴候がなく、本人が困っている</td><td><b>50〜100 mg 筋注 月1回、3〜6か月</b>（BSPED 2024）</td><td>1コースで中止し<b>1〜2か月後に精巣容積</b>を見る。増えていなければもう1コース。<b>2コースで精巣容積とテストステロンが上がらなければ低ゴナドトロピン性性腺機能低下症を精査</b></td><td>効能は男子性腺機能不全（類宦官症）など。成人量の記載のみで、思春期遅発への低用量・短期投与は添付文書の用法外</td></tr>
+<tr><td><b>メテノロン</b>（プリモボラン錠5mg）</td><td>低身長が主な悩みで、テストステロン注射を避けたいとき</td><td>定まった小児量はない。成人量は1日10〜20 mg</td><td>骨年齢・肝機能を見ながら。思春期徴候が自然に出たら終了</td><td><b>適応外</b>。この使い方を支える質の高い研究は乏しい</td></tr>
+</tbody></table></div>
+<div class="crit">
+<div class="card"><h3>始める前に確かめること</h3>
+<ul>
+<li>思春期遅発の目安は男児で13〜14歳までに精巣が大きくならないこと（MSDマニュアル）。</li>
+<li>LH・FSH・テストステロン（午前、高感度法）。FSH 20 mIU/mL超は原発性（性腺側）。</li>
+<li>骨年齢。慢性疾患・甲状腺・栄養・神経性やせ症などの「機能性」の遅れを除く。</li>
+<li>体質性か低ゴナドトロピン性かは初診では分けられないことが多い。治療後の経過で分かれる。</li>
+</ul></div>
+<div class="card"><h3>やめた後に何を見るか</h3>
+<ul>
+<li><b>精巣容積</b>（4 mL以上に増えてくるか）と<b>テストステロン</b>：中止後数週〜数か月で測る。</li>
+<li>成長速度：思春期のスパートが続くか。</li>
+<li>2コースでも進まなければ永続的な欠損と考え、18〜24か月かけて成人量まで漸増する補充に切り替える（MSDマニュアル）。</li>
+<li>低用量・短期のテストステロンで成人身長は下がらないとされる（MSDマニュアル）。</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band" id="tmpl"><div class="wrap">
+<h2>7. 自分の症例用クリニカルコースの雛形</h2>
+<p>くる病版・21-OHD版と同じ雛形を、思春期の項目に入れ替えました。<b>横軸を時間、縦軸を検査値と治療</b>にして、冒頭に「治療の目的・やめる条件・中止後の経過」の3行を書いておきます。</p>
+<div class="crit">
+<div class="card"><h3>冒頭の要約（3行）</h3>
+<ul><li><b>診断と治療の目的</b>：例）CPP（精巣◯mL、LH頂値◯、骨年齢◯歳）。目的は身長／心理社会面</li><li><b>やめる条件</b>：例）骨年齢◯歳、暦年齢◯歳、または予測成人身長◯cmに届いたら</li><li><b>中止後の経過</b>：例）◯か月でLH回復、◯か月で月経、成人身長◯cm</li></ul></div>
+<div class="card"><h3>時間軸のルール</h3>
+<ul><li>列は「治療開始からの月数」で固定（0, 3, 6, 12, 18, 24か月…中止、中止後3, 6, 12か月）</li><li>リュープロレリンはmgとµg/kgを両方書く（体重が変わるため）</li><li>LH・性ステロイドは基礎値か負荷後か、何分値かを書く</li><li>プリモボランは開始日・増量日・中止日と理由を1行で</li></ul></div>
+</div>
+<div class="scroll"><table class="tmpl" id="tt">
+<thead><tr><th>項目</th><th>目標・基準</th><th>開始</th><th>3m</th><th>6m</th><th>12m</th><th>中止時</th><th>中止後3m</th><th>中止後6m</th><th>中止後12m</th><th>メモ</th></tr></thead>
+<tbody id="tb"></tbody></table></div>
+<p style="margin-top:14px"><button class="btn" id="cp" type="button">表をコピー（Excelに貼り付け）</button> <span class="mute" id="cpm" aria-live="polite"></span></p>
+</div></section>
+
+<div class="band rv"><div class="wrap"><h2 style="margin:0">ここから復習：診断と鑑別</h2><p class="mute" style="margin:.3em 0 0">知っていることの確認用。</p></div></div>
+
+<section class="band" id="crit"><div class="wrap">
+<h2>R1. 中枢性思春期早発症の診断の手引き（2023年版ガイドライン所収）</h2>
+<div class="crit">
+<div class="card"><h3>主症状：男児</h3>
+<ul><li>9歳未満で精巣・陰茎・陰嚢の明らかな発育</li><li>10歳未満で陰毛</li><li>11歳未満で腋毛・ひげ・声変わり</li></ul></div>
+<div class="card"><h3>主症状：女児</h3>
+<ul><li>7歳6か月未満で乳房発育</li><li>8歳未満で陰毛、小陰唇の色素沈着など外陰部の成熟、腋毛</li><li>10歳6か月未満で初経</li></ul></div>
+<div class="card"><h3>副症状・検査</h3>
+<ul><li>副症状：身長促進、骨成熟促進（骨年齢−暦年齢 ≧2歳6か月など）、骨年齢／身長年齢 ≧1.5</li><li>検査：<b>ゴナドトロピンと性ステロイドの分泌亢進がどちらも明らか</b></li><li>除外：下の鑑別にある末梢性の原因</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="ddx"><div class="wrap">
+<h2>R2. 除外すべきもの（末梢性と、間違えやすいもの）</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>疾患</th><th>LH（負荷後）</th><th>性ステロイド</th><th>決め手</th></tr></thead>
+<tbody id="ddxb"></tbody></table></div>
+<p class="mute">手引きの除外規定に挙がるのは副腎性アンドロゲン過剰、性腺腫瘍、McCune-Albright症候群、テストトキシコーシス、hCG産生腫瘍、性ステロイド・性腺刺激ホルモンの長期投与など。早発乳房と早発陰毛は進行しない正常変異として並べた。</p>
+</div></section>
+
+<section class="band" id="src"><div class="wrap">
+<h2>出典</h2>
+<ol class="src">
+<li>厚労科研 間脳下垂体機能障害に関する調査研究班・日本内分泌学会 編「間脳下垂体機能障害と先天性腎性尿崩症および関連疾患の診療ガイドライン2023年版」2023年7月（中枢性思春期早発症の診断と治療の手引き、CQ8-1〜8-3を所収）. <a href="https://minds.jcqhc.or.jp/summary/c00818/">Minds</a>。2026年12月時点でこれより新しい版は見つからなかった。</li>
+<li>リュープリン注射用1.88mg／3.75mg、注射用キット 添付文書（2026年9月改訂）. <a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/400256_2499407D1031_1_08">PMDA</a></li>
+<li>リュープリンSR注射用キット11.25mg 添付文書（2026年9月改訂）. <a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/400256_2499407G3030_1_09">PMDA</a></li>
+<li>プリモボラン錠5mg 添付文書（2020年8月改訂）. <a href="https://www.pmda.go.jp/PmdaSearch/bookSearch/01/04987341304997">PMDA</a></li>
+<li>エナルモンデポー筋注125mg／250mg 添付文書（2020年10月改訂）. <a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/470007_2461400A1079_1_04">PMDA</a></li>
+<li>Tanaka T, Naiki Y, Horikawa R. Combined Treatment with Gonadotropin-releasing Hormone Analog and Anabolic Steroid Hormone Increased Pubertal Height Gain and Adult Height in Boys with Early Puberty for Height. Clin Pediatr Endocrinol 2012;21:35–43. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3698904">PMC</a>／<a href="https://www.jstage.jst.go.jp/article/cpe/21/2/21_35/_article/-char/ja/">J-STAGE</a></li>
+<li>Bangalore Krishna K, Fuqua JS, Rogol AD, et al. Use of Gonadotropin-Releasing Hormone Analogs in Children: Update by an International Consortium. Horm Res Paediatr 2019;91:357–372. <a href="https://karger.com/hrp/article/91/6/357/162902/Use-of-Gonadotropin-Releasing-Hormone-Analogs-in">Karger</a></li>
+<li>Carel JC, Eugster EA, Rogol A, et al. Consensus statement on the use of gonadotropin-releasing hormone analogs in children. Pediatrics 2009;123:e752–762.</li>
+<li>BSPED. Testosterone Therapy in Infancy and Adolescence（2024年8月改訂）. <a href="https://bsped.org.uk/media/5awbxue3/revised-bsped-testosterone-guideline-v4-2024.pdf">PDF</a></li>
+<li>MSDマニュアル プロフェッショナル版「思春期遅発」. <a href="https://www.msdmanuals.com/ja-jp/professional/19-小児科/小児における内分泌疾患/思春期遅発">MSD</a></li>
+</ol>
+<p class="mute">2026年12月作成。教育用のまとめで、個々の患者の診療判断は最新の添付文書と施設の方針に従ってください。経過図の数値は想定に基づく模式です。プリモボランの併用・思春期遅発への使用、思春期遅発へのテストステロン低用量投与は添付文書の効能・用法の外にあります。</p>
+</div></section>
+<script>
+{
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+const U='<span class="hi">↑</span>',D='<span class="lo">↓</span>',N='→';
+const rows=[
+['中枢性思春期早発症',U+'（思春期反応）',U,'LH優位の反応、骨年齢促進。MRIで器質性を除外',1],
+['先天性副腎過形成（21-OHDなど）',D+'〜'+N,U+'（副腎アンドロゲン）','17-OHP・A4高値。男児は精巣が小さいのに男性化',0],
+['副腎腫瘍',D,U+'（DHEA-S著高）','急速な男性化、画像',0],
+['性腺腫瘍（精巣・卵巣）',D,U,'男児は片側の精巣腫大、女児は超音波で卵巣腫瘍・嚢腫',0],
+['McCune-Albright症候群',D,U+'（E2、変動）','カフェオレ斑、線維性骨異形成、卵巣嚢腫の反復',0],
+['テストトキシコーシス（LHCGR活性化変異）',D,U+'（テストステロン）','男児のみ、家族歴、精巣は軽度腫大',0],
+['hCG産生腫瘍',D+'（hCGは'+U+'）',U+'（テストステロン）','男児。血中hCG・AFP、頭部と縦隔の画像',0],
+['外因性の性ステロイド',D,U,'塗り薬・内服薬などの接触歴',0],
+['重症の原発性甲状腺機能低下症',N+'〜'+U+'（FSH優位）',U,'成長はむしろ遅く骨年齢も遅れる。TSH著高（Van Wyk-Grumbach）',0],
+['早発乳房・早発陰毛（正常変異）',N+'（前思春期〜FSH優位）',N,'成長加速なし、骨年齢は年齢相応、進行しない',0]];
+document.getElementById('ddxb').innerHTML=rows.map(r=>'<tr'+(r[4]?' class="key"':'')+'>'+r.slice(0,4).map((c,i)=>'<td>'+(i==0?'<b>'+c+'</b>':c)+'</td>').join('')+'</tr>').join('');
+
+const T=[['治療イベント（開始・増量・中止）',''],['リュープロレリン（mg・µg/kg）','30→最大180 µg/kg'],['メテノロン（mg/日）','適応外、5〜15'],['身長（cm）・SDS',''],['成長速度（cm/年）',''],['体重（kg）・肥満度',''],['Tanner・精巣容積（mL）',''],['LH（基礎／負荷後）','前思春期域'],['FSH',''],['E2（pg/mL）／テストステロン（ng/mL）','前思春期域'],['骨年齢（歳）・予測成人身長','6か月ごと'],['AST／ALT／γ-GTP','基準内'],['注射部位','']];
+document.getElementById('tb').innerHTML=T.map(r=>'<tr><td>'+r[0]+'</td><td class="mute">'+r[1]+'</td>'+'<td class="e"></td>'.repeat(8)+'<td></td></tr>').join('');
+document.getElementById('cp').addEventListener('click',async()=>{
+ const tsv=[...document.querySelectorAll('#tt tr')].map(tr=>[...tr.cells].map(c=>c.textContent).join('\t')).join('\n');
+ const m=document.getElementById('cpm');
+ try{await navigator.clipboard.writeText(tsv);m.textContent='コピーしました'}catch(e){m.textContent='コピーできませんでした。表を選択してコピーしてください'}});
+
+/* 用量計算 */
+const wt=document.getElementById('wt'),out=document.getElementById('calc');
+const f=(x,d)=>(Math.round(x*10**d)/10**d).toLocaleString('ja-JP');
+function calc(){const w=parseFloat(wt.value);
+ if(!(w>=10&&w<=100)){out.textContent='体重10〜100 kgで入れてください';return}
+ const R=[[30,'開始量'],[60,'1段階目の増量の例'],[90,'これを超えると注射部位反応が増える'],[180,'添付文書の上限']].map(([d,n])=>[d+' µg/kg',n,'<b>'+f(w*d/1000,2)+' mg</b>'+(w*d/1000>3.75?'（3.75 mgを超える）':w*d/1000>1.88?'（1.88 mg製剤では足りない）':'')]);
+ out.innerHTML='<div class="scroll"><table><thead><tr><th>リュープロレリン</th><th></th><th>1回量（4週ごと）</th></tr></thead><tbody>'+R.map(r=>'<tr><td>'+r[0]+'</td><td class="mute" style="text-align:left">'+r[1]+'</td><td style="text-align:left">'+r[2]+'</td></tr>').join('')+'</tbody></table></div><p class="mute">キット製剤は体重から決めた量を超えないように使う（添付文書7.5）。メテノロンは体重換算でなく5 mg錠単位（5→10→15 mg/日）。</p>';}
+wt.addEventListener('input',calc);calc();
+
+/* 経過図（共通） */
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()||'#333';
+function fig(CS,C){
+ const W=CS.clientWidth;if(!W)return;const sm=W<560;
+ const ink=css('--ink'),mu=css('--mute'),ln=css('--line'),pn=css('--panel'),bg=css('--bg');
+ const L=sm?62:150,R=sm?14:24,top=34,bh=40,ph=sm?70:80,gap=14;
+ const by=top,py0=by+C.drugs.length*bh+26,H=py0+C.labs.length*(ph+gap)+34;
+ CS.setAttribute('viewBox','0 0 '+W+' '+H);CS.setAttribute('height',H);
+ const X=t=>L+(W-L-R)*(t-C.x0)/(C.x1-C.x0);
+ const tw=t=>[...t].reduce((a,c)=>a+(c.charCodeAt(0)>255?(sm?10.5:12):(sm?6:6.8)),0);let o='';
+ const tk=sm?C.tks:C.tk;
+ tk.forEach(([t,s],i)=>{o+='<line x1="'+X(t)+'" x2="'+X(t)+'" y1="'+(top-6)+'" y2="'+(H-30)+'" stroke="'+ln+'"/><text x="'+X(t)+'" y="'+(H-12)+'" font-size="12" fill="'+mu+'" text-anchor="'+(i==0?'start':i==tk.length-1?'end':'middle')+'">'+s+'</text>'});
+ C.ev.forEach(([t,s,ss,a])=>{const lab=sm?ss:s;if(!lab)return;o+='<line x1="'+X(t)+'" x2="'+X(t)+'" y1="18" y2="'+(H-30)+'" stroke="'+ink+'" stroke-width="1.2" stroke-dasharray="2 3" opacity=".55"/><text x="'+X(t)+'" y="14" font-size="11.5" fill="'+ink+'" text-anchor="'+a+'">'+lab+'</text>'});
+ C.drugs.forEach(([n,ns,c,seg],i)=>{const y=by+i*bh,col=css(c);
+  o+='<text x="'+(L-8)+'" y="'+(y+29)+'" font-size="'+(sm?11:13)+'" fill="'+ink+'" text-anchor="end" font-weight="600">'+(sm?ns:n)+'</text>';
+  seg.forEach(([a,b,t0,op,ts])=>{const x1=X(a),x2=X(b),t=sm&&ts!=null?ts:t0;
+   o+='<rect x="'+(x1+1)+'" y="'+(y+16)+'" width="'+Math.max(2,x2-x1-2)+'" height="20" rx="4" fill="'+col+'" opacity="'+(op||1)+'"/>';
+   if(tw(t)<x2-x1-10)o+='<text x="'+(x1+6)+'" y="'+(y+30)+'" font-size="'+(sm?10:11.5)+'" fill="#fff">'+t+'</text>';
+   else o+='<text x="'+(x1+2)+'" y="'+(y+12)+'" font-size="'+(sm?10:11)+'" fill="'+ink+'">'+t+'</text>'})});
+ C.labs.forEach(([n,u,v,ref,rg,lg,c,v2],i)=>{const y0=py0+i*(ph+gap),tr=x=>lg?Math.log10(x):x,Y=x=>y0+ph-(tr(Math.min(Math.max(x,rg[0]),rg[1]))-tr(rg[0]))/(tr(rg[1])-tr(rg[0]))*ph,col=css(c);
+  o+='<rect x="'+L+'" y="'+y0+'" width="'+(W-L-R)+'" height="'+ph+'" fill="none" stroke="'+ln+'"/>';
+  if(ref){const[x1,x2]=ref[2]||[C.x0,C.x1];o+='<rect x="'+X(x1)+'" y="'+Y(ref[1])+'" width="'+(X(x2)-X(x1))+'" height="'+(Y(ref[0])-Y(ref[1]))+'" fill="'+pn+'"/>'}
+  o+='<text x="'+(L-8)+'" y="'+(y0+ph/2)+'" font-size="'+(sm?11:13)+'" fill="'+ink+'" text-anchor="end" font-weight="600">'+(sm?n.split('|').pop():n.split('|')[0])+'</text><text x="'+(L-8)+'" y="'+(y0+ph/2+15)+'" font-size="11" fill="'+mu+'" text-anchor="end">'+u+(lg&&!sm?'（対数）':'')+'</text>';
+  if(v2)o+='<polyline points="'+v2.map(([t,q])=>X(t)+','+Y(q)).join(' ')+'" fill="none" stroke="'+mu+'" stroke-width="1.4" stroke-dasharray="4 4"/><text x="'+X(14)+'" y="'+(Y(14)+14)+'" font-size="11" fill="'+mu+'" text-anchor="end">暦年齢</text>';
+  o+='<polyline points="'+v.map(([t,q])=>X(t)+','+Y(q)).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2.4"/>';
+  v.forEach(([t,q],k)=>{const x=X(t),y=Y(q);o+='<circle cx="'+x+'" cy="'+y+'" r="3.4" fill="'+bg+'" stroke="'+col+'" stroke-width="2"/>';
+   if(!sm||k%2==0||k==v.length-1){const up=y-y0>16;o+='<text x="'+x+'" y="'+(up?y-8:y+16)+'" font-size="11" fill="'+ink+'" text-anchor="'+(k==0?'start':k==v.length-1?'end':'middle')+'">'+q+'</text>'}})});
+ CS.innerHTML=o}
+const A=[8.5,9,9.5,10,10.5,11,11.5,12,12.5,13,13.5,14,15,16],z=a=>A.map((t,i)=>[t,a[i]]);
+const C1={x0:8.5,x1:16,
+ tk:[[8.5,'8歳半'],[9,'9'],[10,'10'],[11,'11'],[12,'12'],[13,'13'],[14,'14'],[15,'15'],[16,'16歳']],
+ tks:[[8.5,'8.5'],[10,'10'],[12,'12'],[14,'14'],[16,'16歳']],
+ ev:[[10,'▼成長率低下→MT併用','▼MT併用','middle'],[12.5,'▼骨年齢13.5歳で両方中止','▼中止','middle']],
+ drugs:[['リュープロレリン','GnRHa','--lo',[[8.5,9,'30 µg/kg',1,''],[9,12.5,'60 µg/kg 4週ごと 皮下注',1,'30→60 µg/kg']]],
+        ['メテノロン（適応外）','MT','--hi',[[10,10.75,'5 mg',1,''],[10.75,12.5,'10 mg/日 就寝前',1,'5→10 mg']]]],
+ labs:[['LH','mIU/mL',z([2.1,0.8,0.3,0.2,0.2,0.2,0.2,0.3,0.3,1.8,2.5,3.0,3.5,4.0]),[0.05,0.5,[8.5,12.5]],[0.05,10],1,'--lo'],
+       ['テストステロン|T','ng/mL',z([1.2,0.4,0.08,0.05,0.05,0.06,0.05,0.07,0.08,1.5,2.8,3.5,4.5,5.0]),[0.03,0.5,[8.5,12.5]],[0.03,10],1,'--hi'],
+       ['成長速度','cm/年',z([9.5,8,6,4,5.5,6,5.8,5.5,5,8,8.5,7,4,1.2]),null,[0,12],0,'--ok'],
+       ['骨年齢','歳',z([11,11.3,11.6,11.9,12.2,12.5,12.8,13.1,13.5,14,14.6,15.2,16.3,17.2]),null,[8,18],0,'--ink',[[8.5,8.5],[16,16]]],
+       ['ALT','U/L',z([15,15,14,15,18,20,19,22,21,16,15,15,15,15]),[5,30],[0,60],0,'--mute']]};
+const M=[0,1,2,3,4,6,8,12,18],m=a=>M.map((t,i)=>[t,a[i]]);
+const C2={x0:0,x1:18,
+ tk:[[0,'開始'],[1,'1か月'],[2,'2'],[3,'3'],[4,'4'],[6,'6'],[8,'8'],[12,'12'],[18,'18か月']],
+ tks:[[0,'0'],[4,'4'],[6,'6'],[12,'12'],[18,'18か月']],
+ ev:[[4,'最終投与から4週で効果切れ▼','効果切れ▼','end'],[6,'▼中止2か月後に精巣容積を確認','','start']],
+ drugs:[['テストステロンエナント酸','TE','--hi',[[0,0.25,'50 mg 筋注 4週ごと×4回'],[1,1.25,''],[2,2.25,''],[3,3.25,'']]]],
+ labs:[['精巣容積|精巣','mL',m([3,3,3,3,3.5,6,8,10,12]),[1,4],[1,20],0,'--ok'],
+       ['テストステロン|T','ng/mL',m([0.05,2.5,2.4,2.6,1.0,1.2,1.8,2.6,3.5]),null,[0.03,10],1,'--hi'],
+       ['成長速度','cm/年',m([4,5,6,7,7,7,7.5,8,8]),null,[0,12],0,'--lo']]};
+const cs1=document.getElementById('cs'),cs2=document.getElementById('cs2'),draw=()=>{fig(cs1,C1);fig(cs2,C2)};
+new ResizeObserver(draw).observe(cs1);new ResizeObserver(draw).observe(cs2);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+<script data-mini-sw>(function(){if(!/\/tools\/[^/]*$/.test(location.pathname))return;var root=location.pathname.replace(/tools\/[^/]*$/,"");if("serviceWorker"in navigator)navigator.serviceWorker.register(root+"sw.js").catch(function(){});if(navigator.standalone===true&&window.top===window){addEventListener("DOMContentLoaded",function(){var a=document.createElement("a");a.href=root;a.textContent="\u2039 ミニ置き場";a.style.cssText="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;background:rgba(20,24,32,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;padding:10px 14px;border-radius:20px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.3)";document.body.appendChild(a)})}})()</script>
+</body>
+</html>
