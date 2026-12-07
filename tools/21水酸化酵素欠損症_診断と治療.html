@@ -15,7 +15,7 @@
    IDEA: 検査伝票と経過表。どこが詰まり、何が溜まり、何が足りないかを読む紙
    PICTURE: ステロイド合成経路の詰まり（上流が朱、下流が藍）と、治療薬×検査値の経過図
    COLOUR and TYPE: くる病版と同じ。白地・墨色、高値=朱、低値=藍の2色。Zen Kaku Gothic New + Noto Sans JP
-   LAYOUT: 結論→診断基準→スクリーニング陽性からの流れ→病型→鑑別表→治療→シックデイ→モニタリング→経過図→雛形→出典 */
+   LAYOUT: 治療の目安（数字）→経過図→用量表→計算→シックデイ→モニタリング→雛形→（復習）病態→診断→スクリーニング→病型→鑑別→出典 */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#12171b);--ink:light-dark(#14212b,#e6ebee);--mute:light-dark(#5b6872,#9aa7b0);--line:light-dark(#d9dfe3,#2c363d);--panel:light-dark(#f3f6f7,#1a2126);--hi:light-dark(#c4302b,#ff7a6e);--lo:light-dark(#1d58a6,#7fb0ff);--ok:light-dark(#3f5f4a,#9cc7a8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -82,17 +82,166 @@ section[id]{scroll-margin-top:12px}@media(min-width:900px){section[id]{scroll-ma
 #path .blkt{font:700 12.5px "Noto Sans JP",sans-serif;fill:var(--hi)}
 #path .col{font:700 13px "Zen Kaku Gothic New",sans-serif;fill:var(--ink)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+.top{padding-bottom:0}.top h1{font-size:clamp(26px,3.6vw,38px)}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:14px 0 6px}
+.glance>div{background:var(--panel);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.glance .k{font-size:13px;color:var(--mute)}.glance b{font-family:"Zen Kaku Gothic New",sans-serif;font-size:20px;line-height:1.3}
+.glance .u{font-size:13px;color:var(--mute)}@media(min-width:900px){.glance{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:600px){.glance b{font-size:17px}}
+.rv{background:var(--panel)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <nav class="scroll" aria-label="目次">
-<a href="#crit">病型と診断基準</a><a href="#nbs">スクリーニング陽性から</a><a href="#type">病型の見分け方</a><a href="#table">鑑別表</a><a href="#tx">治療と用量</a><a href="#calc-s">用量計算</a><a href="#stress">シックデイ</a><a href="#mon">モニタリング</a><a href="#case">治療経過図</a><a href="#tmpl">クリニカルコース雛形</a><a href="#src">出典</a>
+<a href="#case">経過図</a><a href="#glance">目安</a><a href="#tx">治療と用量</a><a href="#calc-s">用量計算</a><a href="#stress">シックデイ</a><a href="#mon">モニタリング</a><a href="#tmpl">雛形</a><a href="#patho">病態</a><a href="#crit">診断基準</a><a href="#nbs">スクリーニング陽性</a><a href="#type">病型</a><a href="#table">鑑別表</a><a href="#src">出典</a>
 </nav>
+<header class="band top"><div class="wrap">
+<h1>21-OHD 治療の目安と経過</h1>
+</div></header>
 
-<header class="band"><div class="wrap hero">
+<section class="band" id="case" style="padding-top:8px"><div class="wrap">
+<h2>クリニカルコース：塩喪失型、新生児期から2歳まで</h2>
+<p class="mute">上段が治療薬、下段が検査値。最初の4週は目盛を広げています。実際の症例は数値を差し替えて使えます。</p>
+<figure>
+<svg id="cs" role="img" aria-label="塩喪失型21-OHDの男児の模式症例。生後8日にスクリーニング陽性で受診、低Na・高Kあり。ヒドロコルチゾンを100 mg/m²/日で開始し、週ごとに50、25と減らして4週で15 mg/m²/日の維持量へ。フルドロコルチゾン0.1 mg/日と食塩を併用し、食塩は1歳で終了、フルドロコルチゾンは1歳以降0.05 mg/日。生後7か月の発熱時にヒドロコルチゾンを3倍に。Naは2週、Kは1〜2週で基準内、17-OHPは2週で目標範囲に入る" style="width:100%;display:block"></svg>
+<figcaption><b>模式症例（実在の患者データではありません）</b>：塩喪失型の男児。生後8日（day 0）、体重3.0 kg・体表面積約0.2 m²、Na 127、K 7.2 mEq/L、17-OHP 150 ng/mL。用量は<a href="#tx">1の表</a>の範囲内に置いた一例、検査値は治療反応を想定した値です。17-OHPとPRAは対数目盛。灰色の帯は目標範囲の目安（17-OHPは服用前の4〜12 ng/mL）で、新生児・乳児のPRAは生理的に高いため帯を置いていません。狭い画面ではヒドロコルチゾンをHC、フルドロコルチゾンをFCと略しています。</figcaption>
+</figure>
+</div></section>
+<section class="band" id="glance"><div class="wrap">
+<h2>治療の目安（数字だけ）</h2>
+<div class="glance">
+<div><span class="k">HC 維持量</span><b>乳児 10〜20</b><b>幼児以降 10〜15</b><span class="u">mg/m²/日 分3</span></div>
+<div><span class="k">HC 新生児初期</span><b>25〜100</b><span class="u">mg/m²/日 分3 → 5〜7日ごと減量、生後3〜4週で維持量</span></div>
+<div><span class="k">フロリネフ</span><b>0.025〜0.05 開始</b><span class="u">mg/日 分2（GL範囲 0.025〜0.2）</span></div>
+<div><span class="k">食塩（塩喪失型・乳児）</span><b>0.1〜0.2</b><span class="u">g/kg/日 分3〜8</span></div>
+<div><span class="k">シックデイ</span><b>3〜4倍</b><span class="u">または 50〜100 mg/m²/日</span></div>
+<div><span class="k">飲めない・クリーゼ</span><b>50 mg/m²</b><span class="u">静注・筋注（乳幼児25／学童50／成人100 mg）</span></div>
+<div><span class="k">17-OHP（服用前）</span><b>4〜12</b><span class="u">ng/mL。正常化は過量</span></div>
+<div><span class="k">PRA</span><b>正常上限〜軽度高値</b><span class="u">低値はFC・食塩過剰</span></div>
+</div>
+<p class="mute">日本の21-OHDガイドライン2021年改訂版の数値。根拠と年齢別の表は<a href="#tx">治療と用量</a>、体重から計算は<a href="#calc-s">用量計算</a>。</p>
+</div></section>
+<section class="band" id="tx"><div class="wrap">
+<h2>1. 治療と用量：年齢でどう変わるか</h2>
+<p>ガイドライン2021の要点は、<b>成長期の維持療法はヒドロコルチゾン（HC）を1日3回</b>（推奨3-2、3-3。プレドニゾロン・デキサメタゾンなど長時間作用型は成長期に使わない）、<b>塩喪失型の新生児・乳児にはフルドロコルチゾン（FC）と食塩</b>（推奨3-5）、<b>過少も過剰も避けて個別に調整</b>（推奨3-4）です。</p>
+<div class="scroll"><table class="stack l">
+<thead><tr><th>時期</th><th>ヒドロコルチゾン</th><th>フルドロコルチゾン</th><th>食塩（NaCl）</th></tr></thead>
+<tbody>
+<tr class="key"><td><b>新生児期の初期治療</b></td><td>25〜100 mg/m²/日 分3。アンドロゲンが抑えられたら5〜7日ごとを目安に減量し、<b>生後3〜4週までに維持量へ</b>（推奨3-1）</td><td>0.025〜0.2 mg/日 分2</td><td>塩喪失型で0.1〜0.2 g/kg/日 分3〜8</td></tr>
+<tr><td><b>新生児・乳児期の維持</b></td><td>10〜20 mg/m²/日 分3</td><td>0.025〜0.2 mg/日 分2</td><td>0.1〜0.2 g/kg/日 分3〜8</td></tr>
+<tr><td><b>幼児期・学童期・思春期</b></td><td>10〜15 mg/m²/日 分3</td><td>0.025〜0.2 mg/日 分2（年齢とともに必要量は減る）</td><td>乳児期を過ぎれば通常不要</td></tr>
+<tr><td><b>成人期</b>（表2）</td><td>15〜25 mg/日 分2〜3</td><td>0.05〜0.2 mg/日 分1〜2</td><td>—</td></tr>
+</tbody></table></div>
+<p class="mute">数値は日本のガイドライン2021の表1・表2。Endocrine Society 2018（表2）は成長期のHC 10〜15 mg/m²/日 分3、FC 0.05〜0.2 mg/日、乳児期の食塩1〜2 g/日（17〜34 mEq/日）を数回の哺乳に分けて、としている。</p>
+<div class="crit">
+<div class="card"><h3>用量で気をつけること</h3>
+<ul>
+<li>生理的なコルチゾール産生はHC換算で<b>5〜6 mg/m²/日</b>。維持量はその2倍前後で、ACTHを抑えてアンドロゲンを止めるための上乗せ分を含む。</li>
+<li><b>乳児期に20 mg/m²/日超、思春期に15〜17 mg/m²/日超</b>で成人身長が下がる（両ガイドライン）。</li>
+<li>17-OHPを<b>正常化させるのは過量</b>のサイン。目標は「やや高め」（<a href="#mon">4. モニタリング</a>）。</li>
+<li>FCの必要量は新生児・乳児で最も多く、腎の鉱質コルチコイド感受性が上がるにつれて減る。乳幼児でもFC過剰で収縮期血圧が上がりうる。</li>
+</ul></div>
+<div class="card"><h3>日本で使う製剤と適応</h3>
+<ul>
+<li><b>コートリル錠10mg</b>（ヒドロコルチゾン）：効能に「副腎性器症候群」「急性副腎皮質機能不全」があり、使い方は適応内。用法用量は<b>成人1日10〜120 mgのみで小児用量の記載はない</b>。乳児の数mg単位の投与には錠剤を粉砕した散剤を使うことが多い。新生児・乳児で一過性の肥大型心筋症の報告あり（添付文書9.7）。</li>
+<li><b>フロリネフ錠0.1mg</b>（フルドロコルチゾン酢酸エステル）：効能は<b>塩喪失型先天性副腎皮質過形成症</b>とアジソン病。通常1日0.02〜0.1 mgを2〜3回に分け、<b>新生児・乳児は0.025〜0.05 mgから開始</b>（添付文書）。ガイドラインの上限0.2 mg/日は添付文書の通常量を超える。添付文書は特に新生児・乳児期から電解質・レニン活性・血圧を定期的に測るよう求めている。</li>
+<li><b>食塩</b>：塩化ナトリウム（原末）をミルクや水に溶いて分割投与。1 gでNa 約17 mEq。</li>
+</ul></div>
+<div class="card"><h3>国内で使えない・使いにくいもの</h3>
+<ul>
+<li><b>小児用ヒドロコルチゾン顆粒（Alkindi）</b>：欧州などで承認されている乳幼児向けの低用量製剤。国内では承認されていない。</li>
+<li><b>クリネセルフォント</b>（CRENESSITY、CRF1受容体拮抗薬）：米国で2024年12月承認。HCに併用してアンドロゲンを抑え、HCを減らせる。<b>国内未承認</b>で、日本小児内分泌学会・日本内分泌学会が4歳以上の古典型について未承認薬の要望を出している（2026年）。</li>
+<li><b>出生前デキサメタゾン</b>：両ガイドラインとも研究段階の扱い。Endocrine Societyは倫理審査を経た臨床研究の中でのみとしている（推奨2.1〜2.2）。</li>
+</ul></div>
+</div>
+</div></section>
+<section class="band" id="calc-s"><div class="wrap">
+<h2>2. 体重・身長から用量を計算する</h2>
+<p>体表面積はMosteller式（√(身長cm×体重kg÷3600)）。結果は目安で、実際の処方は経過と検査で調整します。</p>
+<div class="crit">
+<div class="card"><h3>入力</h3>
+<p><label for="wt">体重（kg）</label><br><input class="inp" id="wt" type="number" min="1" max="100" step="0.1" value="3.2" inputmode="decimal"></p>
+<p><label for="ht">身長（cm）</label><br><input class="inp" id="ht" type="number" min="35" max="190" step="0.1" value="50" inputmode="decimal"></p>
+<p><label for="ag">時期</label><br><select class="inp" id="ag" style="width:auto"><option value="0" selected>新生児・乳児</option><option value="1">幼児〜思春期</option></select></p>
+</div>
+<div class="card"><h3>結果</h3><div id="calc" aria-live="polite"></div></div>
+</div>
+</div></section>
+<section class="band" id="stress"><div class="wrap">
+<h2>3. シックデイとストレス時の増量</h2>
+<p>副腎クリーゼは10歳未満、特に1歳未満に多く、胃腸炎がきっかけになることが多い（ガイドライン第6章）。<b>シックデイルールは一度で終わらせず、受診のたびに繰り返し指導</b>します。</p>
+<div class="stage">
+<div><div class="n">軽度：増量しない</div>予防接種、微熱の上気道炎、軽い運動や心理的ストレス。維持量のまま（ES推奨4.8も日常のストレスや軽症では増量しないとしている）。</div>
+<div><div class="n">中等度：内服を増やす</div>発熱&gt;38.5℃、胃腸炎、小手術、歯科治療など。<b>維持量の3〜4倍、または50〜100 mg/m²/日</b>を回数を分けて。</div>
+<div><div class="n">重度・飲めない：注射</div>嘔吐で内服できない、ぐったり、意識が悪い。<b>ヒドロコルチゾン50 mg/m²を静注か筋注</b>（目安：乳幼児25 mg、学童50 mg、成人100 mg）。その後50〜100 mg/m²/日を持続静注。敗血症・大手術では100 mg/m²/日。</div>
+</div>
+<div class="crit">
+<div class="card"><h3>家族に渡すもの（ガイドライン第6章）</h3>
+<ul>
+<li><b>医療識別票</b>（副腎機能低下症であることを示すカードやブレスレット）を常に携行。</li>
+<li><b>緊急用の自己注射</b>：ヒドロコルチゾンコハク酸エステル（ソル・コーテフ注射用100mgなど）を処方し、溶解・筋注の手技を練習。注射後は<b>そのまま医療機関を受診</b>。</li>
+<li>書面のシックデイ表：何度で何倍、何回吐いたら注射して受診、を家族の言葉で書く。</li>
+</ul></div>
+<div class="card"><h3>添付文書の扱い</h3>
+<ul>
+<li>ソル・コーテフ注射用100mgの添付文書（2025年11月改訂以降）は、<b>急性副腎皮質機能不全（副腎クリーゼ）に限って在宅自己注射</b>を記載。対象に先天性副腎皮質酵素欠損症が挙がり、患者・家族への教育訓練と、注射後すぐ受診する指導を求めている。</li>
+<li>同じ添付文書は小児への筋注を「なるべく避けること」とするが、クリーゼでラインが取れない場面では筋注がガイドラインの推奨。</li>
+<li>2024年秋にソル・コーテフ注射用100mgの出荷停止があり、学会が代替案を出した。現在の供給状況は院内の薬剤部で確認する。</li>
+</ul></div>
+<div class="card"><h3>周術期（ガイドライン第6章）</h3>
+<ul>
+<li>麻酔導入時にHC 50 mg/m²（成人100 mg）をボーラス。</li>
+<li>その後50〜100 mg/m²/日（成人200 mg/日）を持続静注し、術後は状態に応じて数日で維持量へ。</li>
+<li>Endocrine Society（表4）は初回の非経口量を乳幼児25 mg、学童50 mg、成人100 mgとし、以後は初回量の1/4を6時間ごととしている。</li>
+</ul></div>
+</div>
+</div></section>
+<section class="band" id="mon"><div class="wrap">
+<h2>4. モニタリング：いつ何を測り、何を見て増減するか</h2>
+<div class="scroll"><table class="stack l">
+<thead><tr><th>指標</th><th>測り方・頻度</th><th>目標</th><th>高いとき</th><th>低いとき</th></tr></thead>
+<tbody>
+<tr class="key"><td><b>17-OHP</b></td><td><b>早朝の服用前</b>など毎回同じタイミング（推奨4-3）</td><td>正常化させない。4〜12 ng/mLとする報告（思春期は5.9 ng/mL未満の報告も）</td><td>アンドロゲンと成長速度・骨年齢も高ければHCを増やす。内服を確認</td><td>過量。成長速度が落ちていればHCを減らす</td></tr>
+<tr><td><b>アンドロステンジオン・テストステロン</b></td><td>17-OHPと一緒に</td><td>年齢・性別の基準内〜やや高め</td><td>アンドロゲン作用が出ている。HC増量を考える</td><td>過量のサイン</td></tr>
+<tr><td><b>レニン活性（PRA）</b></td><td>電解質・血圧と一緒に</td><td>正常上限〜軽度高値。過度に抑えない</td><td>FC・食塩の不足（Na低下があればなおさら）</td><td>FC・食塩の過剰。血圧を確認して減らす</td></tr>
+<tr><td><b>Na・K・血圧</b></td><td>受診ごと</td><td>正常</td><td>血圧が高ければFC過剰を疑う</td><td>Na低・K高はFC・食塩不足</td></tr>
+<tr><td><b>身長・体重（成長速度）</b></td><td>受診ごと。肥満度・身長年齢で補正したBMIも（推奨4-1）</td><td>標準的な成長速度</td><td>成長加速はアンドロゲン過剰</td><td>成長速度低下・体重増加はHC過量（医原性クッシング）</td></tr>
+<tr><td><b>骨年齢</b></td><td><b>2歳以降</b>に年1回。成長が急に変わったときと思春期は6か月ごと（推奨4-2）</td><td>暦年齢に沿う</td><td>促進はアンドロゲン過剰</td><td>遅延はHC過量</td></tr>
+<tr><td><b>尿中プレグナントリオロン</b></td><td>24時間尿または早朝第1尿</td><td>1.2〜2.1 mg/m²/日、第1尿で2.2〜3.3 mg/gCr（日本人小児の報告）</td><td>コントロール不良</td><td>過量</td></tr>
+<tr><td><b>精巣超音波</b>（男児）</td><td>10歳以降、1〜2年ごと（推奨4-6）</td><td>精巣副腎遺残腫瘍（TART）がない</td><td colspan="2">TARTがあればコントロールを見直す</td></tr>
+</tbody></table></div>
+<div class="crit">
+<div class="card"><h3>受診間隔（Endocrine Society 推奨4.12）</h3>
+<ul><li>生後3か月までは密に</li><li>その後18か月までは<b>3か月ごと</b></li><li>18か月以降は<b>4か月ごと</b></li></ul>
+<p class="mute">日本のガイドラインは乳児期の具体的な採血間隔を定めていない。新生児期の減量中は電解質を頻回に確認する。</p></div>
+<div class="card"><h3>読み方のコツ</h3>
+<ul>
+<li>1回の17-OHPだけで増減しない。<b>成長速度・骨年齢・アンドロゲン</b>と合わせ、方向がそろったときに動く。</li>
+<li>新生児・乳児のPRAは生理的に高く、参考にとどめる（ガイドライン）。</li>
+<li>Endocrine Societyは具体的な目標値を示さず、「よく治療された患者は17-OHP・A4が正常上限〜軽度高値」としている。</li>
+</ul></div>
+</div>
+<div class="note">「数値を正常に戻す」のではなく、「成長と思春期を年齢どおりに進める最小量」を探すのが維持療法の目標です。過少はアンドロゲン過剰と骨年齢の進行、過量は成長抑制と肥満で、どちらも成人身長を下げます。</div>
+</div></section>
+<section class="band" id="tmpl"><div class="wrap">
+<h2>5. 自分の症例用クリニカルコースの雛形</h2>
+<p>くる病版と同じ雛形を、21-OHDの項目に入れ替えました。<b>横軸を時間、縦軸を検査値と治療</b>にして、冒頭に「診断の根拠・除外した疾患・治療反応」の3行を書いておきます。</p>
+<div class="crit">
+<div class="card"><h3>冒頭の要約（3行）</h3>
+<ul><li><b>診断の根拠</b>：例）スクリーニング17-OHP ○ ng/mL、Na ○/K ○、Prader ○度、CYP21A2 ○/○</li><li><b>除外した疾患と理由</b>：例）尿ステロイドプロフィルで11β・3βHSD・PORを否定</li><li><b>治療と反応</b>：例）○日で電解質正常化、○週で維持量へ、シックデイ○回</li></ul></div>
+<div class="card"><h3>時間軸のルール</h3>
+<ul><li>列は「治療開始からの日数」で固定（day0, 7, 14, 28, 3m, 6m, 12m…）</li><li>HCはmg/日とmg/m²/日を両方書く（体表面積が変わるため）</li><li>17-OHPは服用前か後かを必ず記録</li><li>シックデイ・入院・注射は日付と量を1行で</li></ul></div>
+</div>
+<div class="scroll"><table class="tmpl" id="tt">
+<thead><tr><th>項目</th><th>目標・基準</th><th>day 0</th><th>day 7</th><th>day 14</th><th>day 28</th><th>3m</th><th>6m</th><th>12m</th><th>メモ</th></tr></thead>
+<tbody id="tb"></tbody></table></div>
+<p style="margin-top:14px"><button class="btn" id="cp" type="button">表をコピー（Excelに貼り付け）</button> <span class="mute" id="cpm" aria-live="polite"></span></p>
+</div></section>
+<div class="band rv"><div class="wrap"><h2 style="margin:0">ここから復習：病態・診断・鑑別</h2><p class="mute" style="margin:.3em 0 0">知っていることの確認用。</p></div></div>
+
+<section class="band" id="patho"><div class="wrap hero">
 <div>
-<h1>21-OHDは「どこで詰まり、何が溜まるか」で読む</h1>
+<h2>R1. 病態：どこで詰まり、何が溜まるか</h2>
 <p class="lead">21水酸化酵素（CYP21A2）が働かないと、<b>コルチゾールとアルドステロン</b>が作れません。コルチゾール不足でACTHが上がり、詰まった手前の<b>17-OHP</b>が溜まって、行き場のない前駆体が<b>副腎アンドロゲン</b>へ流れます。所見も治療もこの3つで説明できます。</p>
 <ul class="keys">
 <li><b>コルチゾール不足</b>：ACTH高値、皮膚色素沈着、低血糖、ストレス時の副腎クリーゼ。治療はヒドロコルチゾン（補充と、ACTHを下げてアンドロゲンを抑える役割の両方）。</li>
@@ -132,10 +281,9 @@ section[id]{scroll-margin-top:12px}@media(min-width:900px){section[id]{scroll-ma
 </svg>
 <figcaption>朱＝溜まる（上流・アンドロゲン側）、藍の点線＝足りない（下流）。横の矢印は17α水酸化（CYP17A1）と17,20リアーゼ。17-OHP→A4の点線はヒトでは弱い経路だが、溜まると流れる。21-DOF（21-デオキシコルチゾール）は溜まった17-OHPから作られ、21-OHDに特異性が高い。</figcaption>
 </figure>
-</div></header>
-
+</div></section>
 <section class="band" id="crit"><div class="wrap">
-<h2>1. 病型と診断基準</h2>
+<h2>R2. 病型と診断基準</h2>
 <p>日本のガイドライン（2021年改訂版）は、21-OHDを<b>古典型（塩喪失型・単純男性化型）</b>と<b>非古典型</b>に分けます。塩喪失型が全体の約75%です。</p>
 <div class="crit">
 <div class="card"><h3>3つの病型（ガイドライン2021）</h3>
@@ -159,9 +307,8 @@ section[id]{scroll-margin-top:12px}@media(min-width:900px){section[id]{scroll-ma
 </ul></div>
 </div>
 </div></section>
-
 <section class="band" id="nbs"><div class="wrap">
-<h2>2. 新生児マススクリーニング陽性からの流れ</h2>
+<h2>R3. 新生児マススクリーニング陽性からの流れ</h2>
 <p>スクリーニングは17-OHPの濾紙血測定です。カットオフは自治体・測定法ごとに違うので、<b>自分の地域の「即精密検査」と「再採血」の基準</b>を確認しておきます。</p>
 <div class="tree">
 <div class="node"><div class="q">① 結果の区分（ガイドライン推奨1-2、2-1、2-2）</div>
@@ -198,9 +345,8 @@ section[id]{scroll-margin-top:12px}@media(min-width:900px){section[id]{scroll-ma
 <p class="mute">一施設の報告値。実際の判定は各自治体のスクリーニング機関の基準に従う。</p></div>
 </div>
 </div></section>
-
 <section class="band" id="type"><div class="wrap">
-<h2>3. 病型の見分け方</h2>
+<h2>R4. 病型の見分け方</h2>
 <div class="scroll"><table class="stack l">
 <thead><tr><th>病型</th><th>見つかる時期</th><th>46,XX外性器</th><th>46,XY外性器</th><th>電解質・レニン</th><th>17-OHP</th><th>治療</th></tr></thead>
 <tbody>
@@ -210,146 +356,14 @@ section[id]{scroll-margin-top:12px}@media(min-width:900px){section[id]{scroll-ma
 </tbody></table></div>
 <p class="mute">塩喪失型と単純男性化型の区別は新生児期には難しいことがあり、実際には「新生児期に塩喪失があったか」と経過で決まる。PRA高値・Na低下傾向があればFCを入れて様子をみる。非古典型の成人女性のスクリーニングでは17-OHP 1.7 ng/mLをカットオフにすると感度100%だった報告がガイドラインに引用されている。</p>
 </div></section>
-
 <section class="band" id="table"><div class="wrap">
-<h2>4. 鑑別表：17-OHP・塩喪失・血圧・外性器を同じ列で並べる</h2>
+<h2>R5. 鑑別表：17-OHP・塩喪失・血圧・外性器を同じ列で並べる</h2>
 <p class="mute"><span class="hi">↑</span>高値、<span class="lo">↓</span>低値、→正常。典型パターンであり、重症度や時期で変わります。</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>疾患</th><th>17-OHP</th><th>Na / K</th><th>血圧</th><th>PRA</th><th>アルドステロン</th><th>46,XX外性器</th><th>46,XY外性器</th><th>決め手</th></tr></thead>
 <tbody id="ddx"></tbody></table></div>
 <p class="mute">ガイドラインの診断基準で除外が必須とされるのは3βHSD欠損症・POR欠損症・11β水酸化酵素欠損症。そのほかの行（リポイド過形成、先天性副腎低形成、偽性低アルドステロン症1型、早産児の偽陽性）は、新生児期の塩喪失やスクリーニング陽性で並ぶ疾患として病態生理から典型像を並べたもの。偽性低アルドステロン症は「アルドステロンが高いのに効かない」病態で、アルドステロンが低い21-OHDとはここで分かれる。</p>
 </div></section>
-
-<section class="band" id="tx"><div class="wrap">
-<h2>5. 治療：何をどれだけ、年齢でどう変わるか</h2>
-<p>ガイドライン2021の要点は、<b>成長期の維持療法はヒドロコルチゾン（HC）を1日3回</b>（推奨3-2、3-3。プレドニゾロン・デキサメタゾンなど長時間作用型は成長期に使わない）、<b>塩喪失型の新生児・乳児にはフルドロコルチゾン（FC）と食塩</b>（推奨3-5）、<b>過少も過剰も避けて個別に調整</b>（推奨3-4）です。</p>
-<div class="scroll"><table class="stack l">
-<thead><tr><th>時期</th><th>ヒドロコルチゾン</th><th>フルドロコルチゾン</th><th>食塩（NaCl）</th></tr></thead>
-<tbody>
-<tr class="key"><td><b>新生児期の初期治療</b></td><td>25〜100 mg/m²/日 分3。アンドロゲンが抑えられたら5〜7日ごとを目安に減量し、<b>生後3〜4週までに維持量へ</b>（推奨3-1）</td><td>0.025〜0.2 mg/日 分2</td><td>塩喪失型で0.1〜0.2 g/kg/日 分3〜8</td></tr>
-<tr><td><b>新生児・乳児期の維持</b></td><td>10〜20 mg/m²/日 分3</td><td>0.025〜0.2 mg/日 分2</td><td>0.1〜0.2 g/kg/日 分3〜8</td></tr>
-<tr><td><b>幼児期・学童期・思春期</b></td><td>10〜15 mg/m²/日 分3</td><td>0.025〜0.2 mg/日 分2（年齢とともに必要量は減る）</td><td>乳児期を過ぎれば通常不要</td></tr>
-<tr><td><b>成人期</b>（表2）</td><td>15〜25 mg/日 分2〜3</td><td>0.05〜0.2 mg/日 分1〜2</td><td>—</td></tr>
-</tbody></table></div>
-<p class="mute">数値は日本のガイドライン2021の表1・表2。Endocrine Society 2018（表2）は成長期のHC 10〜15 mg/m²/日 分3、FC 0.05〜0.2 mg/日、乳児期の食塩1〜2 g/日（17〜34 mEq/日）を数回の哺乳に分けて、としている。</p>
-<div class="crit">
-<div class="card"><h3>用量で気をつけること</h3>
-<ul>
-<li>生理的なコルチゾール産生はHC換算で<b>5〜6 mg/m²/日</b>。維持量はその2倍前後で、ACTHを抑えてアンドロゲンを止めるための上乗せ分を含む。</li>
-<li><b>乳児期に20 mg/m²/日超、思春期に15〜17 mg/m²/日超</b>で成人身長が下がる（両ガイドライン）。</li>
-<li>17-OHPを<b>正常化させるのは過量</b>のサイン。目標は「やや高め」（<a href="#mon">6. モニタリング</a>）。</li>
-<li>FCの必要量は新生児・乳児で最も多く、腎の鉱質コルチコイド感受性が上がるにつれて減る。乳幼児でもFC過剰で収縮期血圧が上がりうる。</li>
-</ul></div>
-<div class="card"><h3>日本で使う製剤と適応</h3>
-<ul>
-<li><b>コートリル錠10mg</b>（ヒドロコルチゾン）：効能に「副腎性器症候群」「急性副腎皮質機能不全」があり、使い方は適応内。用法用量は<b>成人1日10〜120 mgのみで小児用量の記載はない</b>。乳児の数mg単位の投与には錠剤を粉砕した散剤を使うことが多い。新生児・乳児で一過性の肥大型心筋症の報告あり（添付文書9.7）。</li>
-<li><b>フロリネフ錠0.1mg</b>（フルドロコルチゾン酢酸エステル）：効能は<b>塩喪失型先天性副腎皮質過形成症</b>とアジソン病。通常1日0.02〜0.1 mgを2〜3回に分け、<b>新生児・乳児は0.025〜0.05 mgから開始</b>（添付文書）。ガイドラインの上限0.2 mg/日は添付文書の通常量を超える。添付文書は特に新生児・乳児期から電解質・レニン活性・血圧を定期的に測るよう求めている。</li>
-<li><b>食塩</b>：塩化ナトリウム（原末）をミルクや水に溶いて分割投与。1 gでNa 約17 mEq。</li>
-</ul></div>
-<div class="card"><h3>国内で使えない・使いにくいもの</h3>
-<ul>
-<li><b>小児用ヒドロコルチゾン顆粒（Alkindi）</b>：欧州などで承認されている乳幼児向けの低用量製剤。国内では承認されていない。</li>
-<li><b>クリネセルフォント</b>（CRENESSITY、CRF1受容体拮抗薬）：米国で2024年12月承認。HCに併用してアンドロゲンを抑え、HCを減らせる。<b>国内未承認</b>で、日本小児内分泌学会・日本内分泌学会が4歳以上の古典型について未承認薬の要望を出している（2026年）。</li>
-<li><b>出生前デキサメタゾン</b>：両ガイドラインとも研究段階の扱い。Endocrine Societyは倫理審査を経た臨床研究の中でのみとしている（推奨2.1〜2.2）。</li>
-</ul></div>
-</div>
-</div></section>
-
-<section class="band" id="calc-s"><div class="wrap">
-<h2>5-2. 体重・身長から用量を計算する</h2>
-<p>体表面積はMosteller式（√(身長cm×体重kg÷3600)）。結果は目安で、実際の処方は経過と検査で調整します。</p>
-<div class="crit">
-<div class="card"><h3>入力</h3>
-<p><label for="wt">体重（kg）</label><br><input class="inp" id="wt" type="number" min="1" max="100" step="0.1" value="3.2" inputmode="decimal"></p>
-<p><label for="ht">身長（cm）</label><br><input class="inp" id="ht" type="number" min="35" max="190" step="0.1" value="50" inputmode="decimal"></p>
-<p><label for="ag">時期</label><br><select class="inp" id="ag" style="width:auto"><option value="0" selected>新生児・乳児</option><option value="1">幼児〜思春期</option></select></p>
-</div>
-<div class="card"><h3>結果</h3><div id="calc" aria-live="polite"></div></div>
-</div>
-</div></section>
-
-<section class="band" id="stress"><div class="wrap">
-<h2>5-3. シックデイとストレス時の増量</h2>
-<p>副腎クリーゼは10歳未満、特に1歳未満に多く、胃腸炎がきっかけになることが多い（ガイドライン第6章）。<b>シックデイルールは一度で終わらせず、受診のたびに繰り返し指導</b>します。</p>
-<div class="stage">
-<div><div class="n">軽度：増量しない</div>予防接種、微熱の上気道炎、軽い運動や心理的ストレス。維持量のまま（ES推奨4.8も日常のストレスや軽症では増量しないとしている）。</div>
-<div><div class="n">中等度：内服を増やす</div>発熱&gt;38.5℃、胃腸炎、小手術、歯科治療など。<b>維持量の3〜4倍、または50〜100 mg/m²/日</b>を回数を分けて。</div>
-<div><div class="n">重度・飲めない：注射</div>嘔吐で内服できない、ぐったり、意識が悪い。<b>ヒドロコルチゾン50 mg/m²を静注か筋注</b>（目安：乳幼児25 mg、学童50 mg、成人100 mg）。その後50〜100 mg/m²/日を持続静注。敗血症・大手術では100 mg/m²/日。</div>
-</div>
-<div class="crit">
-<div class="card"><h3>家族に渡すもの（ガイドライン第6章）</h3>
-<ul>
-<li><b>医療識別票</b>（副腎機能低下症であることを示すカードやブレスレット）を常に携行。</li>
-<li><b>緊急用の自己注射</b>：ヒドロコルチゾンコハク酸エステル（ソル・コーテフ注射用100mgなど）を処方し、溶解・筋注の手技を練習。注射後は<b>そのまま医療機関を受診</b>。</li>
-<li>書面のシックデイ表：何度で何倍、何回吐いたら注射して受診、を家族の言葉で書く。</li>
-</ul></div>
-<div class="card"><h3>添付文書の扱い</h3>
-<ul>
-<li>ソル・コーテフ注射用100mgの添付文書（2025年11月改訂以降）は、<b>急性副腎皮質機能不全（副腎クリーゼ）に限って在宅自己注射</b>を記載。対象に先天性副腎皮質酵素欠損症が挙がり、患者・家族への教育訓練と、注射後すぐ受診する指導を求めている。</li>
-<li>同じ添付文書は小児への筋注を「なるべく避けること」とするが、クリーゼでラインが取れない場面では筋注がガイドラインの推奨。</li>
-<li>2024年秋にソル・コーテフ注射用100mgの出荷停止があり、学会が代替案を出した。現在の供給状況は院内の薬剤部で確認する。</li>
-</ul></div>
-<div class="card"><h3>周術期（ガイドライン第6章）</h3>
-<ul>
-<li>麻酔導入時にHC 50 mg/m²（成人100 mg）をボーラス。</li>
-<li>その後50〜100 mg/m²/日（成人200 mg/日）を持続静注し、術後は状態に応じて数日で維持量へ。</li>
-<li>Endocrine Society（表4）は初回の非経口量を乳幼児25 mg、学童50 mg、成人100 mgとし、以後は初回量の1/4を6時間ごととしている。</li>
-</ul></div>
-</div>
-</div></section>
-
-<section class="band" id="mon"><div class="wrap">
-<h2>6. モニタリング：いつ何を測り、何を見て増減するか</h2>
-<div class="scroll"><table class="stack l">
-<thead><tr><th>指標</th><th>測り方・頻度</th><th>目標</th><th>高いとき</th><th>低いとき</th></tr></thead>
-<tbody>
-<tr class="key"><td><b>17-OHP</b></td><td><b>早朝の服用前</b>など毎回同じタイミング（推奨4-3）</td><td>正常化させない。4〜12 ng/mLとする報告（思春期は5.9 ng/mL未満の報告も）</td><td>アンドロゲンと成長速度・骨年齢も高ければHCを増やす。内服を確認</td><td>過量。成長速度が落ちていればHCを減らす</td></tr>
-<tr><td><b>アンドロステンジオン・テストステロン</b></td><td>17-OHPと一緒に</td><td>年齢・性別の基準内〜やや高め</td><td>アンドロゲン作用が出ている。HC増量を考える</td><td>過量のサイン</td></tr>
-<tr><td><b>レニン活性（PRA）</b></td><td>電解質・血圧と一緒に</td><td>正常上限〜軽度高値。過度に抑えない</td><td>FC・食塩の不足（Na低下があればなおさら）</td><td>FC・食塩の過剰。血圧を確認して減らす</td></tr>
-<tr><td><b>Na・K・血圧</b></td><td>受診ごと</td><td>正常</td><td>血圧が高ければFC過剰を疑う</td><td>Na低・K高はFC・食塩不足</td></tr>
-<tr><td><b>身長・体重（成長速度）</b></td><td>受診ごと。肥満度・身長年齢で補正したBMIも（推奨4-1）</td><td>標準的な成長速度</td><td>成長加速はアンドロゲン過剰</td><td>成長速度低下・体重増加はHC過量（医原性クッシング）</td></tr>
-<tr><td><b>骨年齢</b></td><td><b>2歳以降</b>に年1回。成長が急に変わったときと思春期は6か月ごと（推奨4-2）</td><td>暦年齢に沿う</td><td>促進はアンドロゲン過剰</td><td>遅延はHC過量</td></tr>
-<tr><td><b>尿中プレグナントリオロン</b></td><td>24時間尿または早朝第1尿</td><td>1.2〜2.1 mg/m²/日、第1尿で2.2〜3.3 mg/gCr（日本人小児の報告）</td><td>コントロール不良</td><td>過量</td></tr>
-<tr><td><b>精巣超音波</b>（男児）</td><td>10歳以降、1〜2年ごと（推奨4-6）</td><td>精巣副腎遺残腫瘍（TART）がない</td><td colspan="2">TARTがあればコントロールを見直す</td></tr>
-</tbody></table></div>
-<div class="crit">
-<div class="card"><h3>受診間隔（Endocrine Society 推奨4.12）</h3>
-<ul><li>生後3か月までは密に</li><li>その後18か月までは<b>3か月ごと</b></li><li>18か月以降は<b>4か月ごと</b></li></ul>
-<p class="mute">日本のガイドラインは乳児期の具体的な採血間隔を定めていない。新生児期の減量中は電解質を頻回に確認する。</p></div>
-<div class="card"><h3>読み方のコツ</h3>
-<ul>
-<li>1回の17-OHPだけで増減しない。<b>成長速度・骨年齢・アンドロゲン</b>と合わせ、方向がそろったときに動く。</li>
-<li>新生児・乳児のPRAは生理的に高く、参考にとどめる（ガイドライン）。</li>
-<li>Endocrine Societyは具体的な目標値を示さず、「よく治療された患者は17-OHP・A4が正常上限〜軽度高値」としている。</li>
-</ul></div>
-</div>
-<div class="note">「数値を正常に戻す」のではなく、「成長と思春期を年齢どおりに進める最小量」を探すのが維持療法の目標です。過少はアンドロゲン過剰と骨年齢の進行、過量は成長抑制と肥満で、どちらも成人身長を下げます。</div>
-</div></section>
-
-<section class="band" id="case"><div class="wrap">
-<h2>7. 症例報告型の経過図：新生児期の急性期から維持期まで</h2>
-<p>上段に治療薬の投与期間と用量、下段に検査値を同じ時間軸で並べた図です。変化の大きい最初の4週は目盛を広げています。くる病版と同じ形なので、実際の症例ではこの数値を差し替えれば使えます。</p>
-<figure>
-<svg id="cs" role="img" aria-label="塩喪失型21-OHDの男児の模式症例。生後8日にスクリーニング陽性で受診、低Na・高Kあり。ヒドロコルチゾンを100 mg/m²/日で開始し、週ごとに50、25と減らして4週で15 mg/m²/日の維持量へ。フルドロコルチゾン0.1 mg/日と食塩を併用し、食塩は1歳で終了、フルドロコルチゾンは1歳以降0.05 mg/日。生後7か月の発熱時にヒドロコルチゾンを3倍に。Naは2週、Kは1〜2週で基準内、17-OHPは2週で目標範囲に入る" style="width:100%;display:block"></svg>
-<figcaption><b>模式症例（実在の患者データではありません）</b>：塩喪失型の男児。生後8日（day 0）、体重3.0 kg・体表面積約0.2 m²、Na 127、K 7.2 mEq/L、17-OHP 150 ng/mL。用量は<a href="#tx">5の表</a>の範囲内に置いた一例、検査値は治療反応を想定した値です。17-OHPとPRAは対数目盛。灰色の帯は目標範囲の目安（17-OHPは服用前の4〜12 ng/mL）で、新生児・乳児のPRAは生理的に高いため帯を置いていません。狭い画面ではヒドロコルチゾンをHC、フルドロコルチゾンをFCと略しています。</figcaption>
-</figure>
-</div></section>
-
-<section class="band" id="tmpl"><div class="wrap">
-<h2>8. 21-OHD用クリニカルコースの雛形</h2>
-<p>くる病版と同じ雛形を、21-OHDの項目に入れ替えました。<b>横軸を時間、縦軸を検査値と治療</b>にして、冒頭に「診断の根拠・除外した疾患・治療反応」の3行を書いておきます。</p>
-<div class="crit">
-<div class="card"><h3>冒頭の要約（3行）</h3>
-<ul><li><b>診断の根拠</b>：例）スクリーニング17-OHP ○ ng/mL、Na ○/K ○、Prader ○度、CYP21A2 ○/○</li><li><b>除外した疾患と理由</b>：例）尿ステロイドプロフィルで11β・3βHSD・PORを否定</li><li><b>治療と反応</b>：例）○日で電解質正常化、○週で維持量へ、シックデイ○回</li></ul></div>
-<div class="card"><h3>時間軸のルール</h3>
-<ul><li>列は「治療開始からの日数」で固定（day0, 7, 14, 28, 3m, 6m, 12m…）</li><li>HCはmg/日とmg/m²/日を両方書く（体表面積が変わるため）</li><li>17-OHPは服用前か後かを必ず記録</li><li>シックデイ・入院・注射は日付と量を1行で</li></ul></div>
-</div>
-<div class="scroll"><table class="tmpl" id="tt">
-<thead><tr><th>項目</th><th>目標・基準</th><th>day 0</th><th>day 7</th><th>day 14</th><th>day 28</th><th>3m</th><th>6m</th><th>12m</th><th>メモ</th></tr></thead>
-<tbody id="tb"></tbody></table></div>
-<p style="margin-top:14px"><button class="btn" id="cp" type="button">表をコピー（Excelに貼り付け）</button> <span class="mute" id="cpm" aria-live="polite"></span></p>
-</div></section>
-
 <section class="band" id="src"><div class="wrap">
 <h2>出典</h2>
 <ol class="src">
@@ -364,7 +378,6 @@ section[id]{scroll-margin-top:12px}@media(min-width:900px){section[id]{scroll-ma
 </ol>
 <p class="mute">2026年12月作成。教育用のまとめで、個々の患者の診療判断は最新の添付文書と施設の方針に従ってください。鑑別表の一部と経過図の数値は病態生理と想定に基づく模式です。</p>
 </div></section>
-
 <script>
 {
 /* 目次などのページ内リンク：ミニ置き場の中（srcdoc）で開いても置き場の最初の画面に飛ばないよう、スクロールだけで動かす */
@@ -431,7 +444,7 @@ function caseFig(){
  const tk=sm?[[0,'0'],[2,'2週'],[4,'4週'],[26,'6か月'],[52,'1歳'],[104,'2歳']]:[[0,'0'],[1,'1週'],[2,'2週'],[3,'3週'],[4,'4週'],[13,'3か月'],[26,'6か月'],[52,'1歳'],[78,'1歳半'],[104,'2歳']];
  tk.forEach(([w,t],i)=>{o+='<line x1="'+X(w)+'" x2="'+X(w)+'" y1="'+(top-6)+'" y2="'+(H-30)+'" stroke="'+ln+'"/><text x="'+X(w)+'" y="'+(H-12)+'" font-size="12" fill="'+mu+'" text-anchor="'+(i==tk.length-1?'end':'middle')+'">'+t+'</text>'});
  o+='<line x1="'+X(4)+'" x2="'+X(4)+'" y1="'+(top-6)+'" y2="'+(H-30)+'" stroke="'+mu+'" stroke-dasharray="2 3"/><text x="'+(X(4)+4)+'" y="'+(H-30-4)+'" font-size="11" fill="'+mu+'">ここから目盛を圧縮</text>';
- [[0,'▼生後8日 受診・治療開始','start'],[30,'▼発熱：HC 3倍×2日','middle'],[104,'▼骨年齢','end']].forEach(([w,t,a])=>{if(sm&&w==104)return;o+='<text x="'+X(w)+'" y="14" font-size="11.5" fill="'+ink+'" text-anchor="'+a+'">'+t+'</text>'});
+ [[0,sm?'▼day0':'▼生後8日 受診・治療開始','start'],[30,sm?'▼発熱 HC3倍':'▼発熱：HC 3倍×2日','middle'],[104,'▼骨年齢','end']].forEach(([w,t,a])=>{if(sm&&w==104)return;o+='<text x="'+X(w)+'" y="14" font-size="11.5" fill="'+ink+'" text-anchor="'+a+'">'+t+'</text>'});
  o+='<line x1="'+X(30)+'" x2="'+X(30)+'" y1="18" y2="'+(by+40)+'" stroke="'+ink+'" stroke-width="1.5" stroke-dasharray="2 2"/><rect x="'+(X(30)-4)+'" y="'+(by+12)+'" width="8" height="28" rx="2" fill="'+ink+'"/>';
  DR.forEach(([n,c,seg],i)=>{const y=by+i*bh,col=css(c);
   o+='<text x="'+(L-8)+'" y="'+(y+25+4)+'" font-size="'+(sm?11:13)+'" fill="'+ink+'" text-anchor="end" font-weight="600">'+(sm?['HC','FC','食塩'][i]:n)+'</text>';
@@ -444,7 +457,7 @@ function caseFig(){
  LB.forEach(([n,u,v,ref,rg,lg],i)=>{const y0=py0+i*(ph+gap),tr=x=>lg?Math.log10(x):x,Y=x=>y0+ph-(tr(x)-tr(rg[0]))/(tr(rg[1])-tr(rg[0]))*ph;
   o+='<rect x="'+L+'" y="'+y0+'" width="'+(W-L-R)+'" height="'+ph+'" fill="none" stroke="'+ln+'"/>';
   if(ref)o+='<rect x="'+L+'" y="'+Y(Math.min(ref[1],rg[1]))+'" width="'+(W-L-R)+'" height="'+(Y(Math.max(ref[0],rg[0]))-Y(Math.min(ref[1],rg[1])))+'" fill="'+pn+'"/>';
-  o+='<text x="'+(L-8)+'" y="'+(y0+ph/2)+'" font-size="'+(sm?11:13)+'" fill="'+ink+'" text-anchor="end" font-weight="600">'+n+'</text><text x="'+(L-8)+'" y="'+(y0+ph/2+15)+'" font-size="11" fill="'+mu+'" text-anchor="end">'+u+(lg?'（対数）':'')+'</text>';
+  o+='<text x="'+(L-8)+'" y="'+(y0+ph/2)+'" font-size="'+(sm?11:13)+'" fill="'+ink+'" text-anchor="end" font-weight="600">'+n+'</text><text x="'+(L-8)+'" y="'+(y0+ph/2+15)+'" font-size="11" fill="'+mu+'" text-anchor="end">'+(sm?u.replace('ng/mL/h','/h'):u+(lg?'（対数）':''))+'</text>';
   const col=i==0?css('--lo'):i==1||i==2?css('--hi'):css('--ok');
   o+='<polyline points="'+v.map((q,k)=>X(WK[k])+','+Y(q)).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2.4"/>';
   v.forEach((q,k)=>{const x=X(WK[k]),y=Y(q);o+='<circle cx="'+x+'" cy="'+y+'" r="3.6" fill="'+css('--bg')+'" stroke="'+col+'" stroke-width="2"/>';
