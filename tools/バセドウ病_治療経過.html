@@ -103,7 +103,7 @@ section[id]{scroll-margin-top:12px}@media(min-width:900px){section[id]{scroll-ma
 <p class="mute">上段が治療薬、下段が検査値。横軸は治療開始からの月数（後半は間隔が広い）。灰色の帯は基準域の目安。実際の症例は数値を差し替えて使えます。</p>
 <figure>
 <svg data-c="g1" role="img" aria-label="バセドウ病の12歳女児の模式症例。FT4 5.8 ng/dLでMMI 15 mg/日とプロプラノロールを開始。1か月半でFT4が正常域に入り、10、7.5、5 mg/日と減量。TSHは4〜5か月遅れて回復。5 mg/日を1年あまり続けたのち5 mg隔日に減らし、TRAb陰性で機能正常が1年続いた30か月で中止。中止後も1年は3か月ごとに確認。" style="width:100%;display:block"></svg>
-<figcaption><b>模式症例（実在の患者データではありません）</b>：12歳女児、体重40 kg。動悸・手指振戦・びまん性甲状腺腫。FT4 5.8 ng/dL、TSH 測定感度未満、TRAb 18 IU/L。開始量は0.375 mg/kg/日（下の表の「軽度〜中等度 0.2〜0.5 mg/kg/日」の中で、成人量上限15 mg/日に収まる量）。<b>同じ体重・重症度でも 10〜20 mg/日の幅で始めることがある</b>ので、開始量は<a href="#tx">1の表</a>の幅から選んでください。</figcaption>
+<figcaption><b>模式症例（実在の患者データではありません）</b>：12歳女児、体重40 kg。動悸・手指振戦・びまん性甲状腺腫。FT4 5.8 ng/dL、TSH 測定感度未満、TRAb 18 IU/L。MMIのバーの数字は mg/kg/日。開始量は0.375 mg/kg/日＝15 mg/日 分2（下の表の「軽度〜中等度 0.2〜0.5 mg/kg/日」の中で、成人量上限15 mg/日に収まる量）。<b>同じ体重・重症度でも 10〜20 mg/日の幅で始めることがある</b>ので、開始量は<a href="#tx">1の表</a>の幅から選んでください。</figcaption>
 </figure>
 </div></section>
 
@@ -112,11 +112,11 @@ section[id]{scroll-margin-top:12px}@media(min-width:900px){section[id]{scroll-ma
 <div class="glance">
 <div><span class="k">MMI 開始（軽度〜中等度）</span><b class="rng">0.2〜0.5 mg/kg/日</b><span class="u">分1〜2。成人量（15 mg/日）を超えない（GL2016）</span></div>
 <div><span class="k">MMI 開始（重症）</span><b class="rng">〜1.0 mg/kg/日</b><span class="u">最大30 mg/日。20 mg/日以上は無顆粒球症が増える</span></div>
-<div><span class="k">添付文書の小児量</span><b class="rng">10〜20／20〜30 mg/日</b><span class="u">5〜10歳／10〜15歳、分2〜4</span></div>
+<div><span class="k">添付文書の小児量（年齢で固定量）</span><b class="rng">≈0.3〜1.1 mg/kg/日</b><span class="u">5〜10歳 10〜20 mg/日、10〜15歳 20〜30 mg/日を体重に直すと。体重換算より多め</span></div>
 <div><span class="k">βブロッカー（脈が速い間）</span><b class="rng">0.5〜2 mg/kg/日</b><span class="u">プロプラノロール分3。喘息ではβ1選択性へ</span></div>
 <div><span class="k">FT4が正常化するまで</span><b class="rng">1〜3か月</b><span class="u">7歳未満は平均6か月かかるという報告</span></div>
 <div><span class="k">TSHが戻るまで</span><b class="rng">FT4から数か月遅れ</b><span class="u">減量はFT4を指標に。TSH抑制だけで増量しない</span></div>
-<div><span class="k">維持量</span><b class="rng">5 mg隔日〜5〜10 mg/日</b><span class="u">開始量のおよそ1/4（GL2016）</span></div>
+<div><span class="k">維持量</span><b class="rng">開始量の約1/4</b><span class="u">例 0.4→0.1 mg/kg/日。実際は5 mg隔日〜5〜10 mg/日（錠剤の刻み）</span></div>
 <div><span class="k">中止を考える</span><b class="rng">18〜24か月以上</b><span class="u">最少量で6か月以上正常＋TRAb陰性などを総合判断</span></div>
 </div>
 <p class="mute">「この量で始める」という単一の値はありません。重症度（FT4・甲状腺腫・症状）、体重、年齢、副作用の心配で幅の中から選びます。数値は小児期発症バセドウ病診療のガイドライン2016（<a href="#src">R1</a>）とメルカゾール添付文書（<a href="#src">R2</a>）による。</p>
@@ -136,21 +136,21 @@ section[id]{scroll-margin-top:12px}@media(min-width:900px){section[id]{scroll-ma
 <p class="mute">FT4の区切りは測定キットで変わる参考値（GL2016）。甲状腺腫の大きさ、症状、超音波の血流も合わせて重症度を決めます。</p>
 <h3>年齢で見当をつける（体重換算との照合用）</h3>
 <div class="scroll"><table class="stack l">
-<thead><tr><th>年齢</th><th>米国GLの目安</th><th>国内の報告</th><th>添付文書（メルカゾール）</th></tr></thead>
+<thead><tr><th>年齢（目安体重）</th><th>米国GLの目安</th><th>国内の報告</th><th>添付文書（メルカゾール）</th><th>体重あたりに直すと</th></tr></thead>
 <tbody>
-<tr><td>乳児</td><td>1.25 mg/日</td><td rowspan="1">—</td><td>記載なし</td></tr>
-<tr><td>1〜5歳</td><td>2.5〜5 mg/日</td><td>4歳未満 2.5〜10 mg/日</td><td>記載なし</td></tr>
-<tr><td>5〜10歳</td><td>5〜10 mg/日</td><td>4〜10歳 10〜20 mg/日</td><td><b>10〜20 mg/日</b> 分2〜4</td></tr>
-<tr><td>10〜18歳</td><td>10〜20 mg/日</td><td>10歳以上 15〜30 mg/日</td><td>10〜15歳 <b>20〜30 mg/日</b> 分2〜4</td></tr>
+<tr><td>乳児（5〜10 kg）</td><td>1.25 mg/日</td><td>—</td><td>記載なし</td><td>米国 0.13〜0.25 mg/kg</td></tr>
+<tr><td>1〜5歳（10〜18 kg）</td><td>2.5〜5 mg/日</td><td>4歳未満 2.5〜10 mg/日</td><td>記載なし</td><td>米国 0.15〜0.5、国内 0.15〜1.0 mg/kg</td></tr>
+<tr><td>5〜10歳（18〜32 kg）</td><td>5〜10 mg/日</td><td>4〜10歳 10〜20 mg/日</td><td><b>10〜20 mg/日</b> 分2〜4</td><td>米国 0.15〜0.55、添付文書 0.3〜1.1 mg/kg</td></tr>
+<tr><td>10〜18歳（32〜60 kg）</td><td>10〜20 mg/日</td><td>10歳以上 15〜30 mg/日</td><td>10〜15歳 <b>20〜30 mg/日</b> 分2〜4</td><td>米国 0.17〜0.6、添付文書 0.35〜0.95 mg/kg</td></tr>
 </tbody></table></div>
-<p class="why">物差しによって同じ年齢でも2倍ほど違います。GL2016は「大量でも効果は変わらず副作用だけ増える」「低用量で始めて足りなければ増量でよい」という立場なので、迷ったら幅の下〜中ほどから始めて2週後に見直すのが無難です。7歳未満は体重あたり多め（平均0.7 mg/kg/日）を要することが多いという報告もあります。</p>
+<p class="why">年齢の表は固定量なので、右端で体重あたりに直して体重換算（0.2〜1.0 mg/kg/日）と見比べてください。物差しによって同じ年齢でも2倍ほど違い、添付文書がいちばん多めです。GL2016は「大量でも効果は変わらず副作用だけ増える」「低用量で始めて足りなければ増量でよい」という立場なので、迷ったら幅の下〜中ほどから始めて2週後に見直すのが無難です。7歳未満は体重あたり多め（平均0.7 mg/kg/日）を要することが多いという報告もあります。</p>
 <h3>併用する薬</h3>
 <div class="scroll"><table class="stack l">
 <thead><tr><th>薬</th><th>量（幅）</th><th>いつまで</th><th>注意</th></tr></thead>
 <tbody>
 <tr class="key"><td><b>プロプラノロール</b></td><td>0.5〜2 mg/kg/日 分3</td><td>脈が落ち着くまで（多くは数週）。FT4が下がってきたら漸減して中止</td><td>喘息には使わない</td></tr>
 <tr><td><b>アテノロール</b>（β1選択性）</td><td>1〜2 mg/kg/日 分1</td><td>同上</td><td>喘息合併ならこちら</td></tr>
-<tr><td><b>ヨウ化カリウム</b></td><td>幼児〜学童 10〜20 mg/日、中学生 38.2〜76.4 mg/日（1〜2丸）</td><td>MMIが使えない間、術前</td><td>エスケープと中止後の急な再燃に注意。専門医と相談</td></tr>
+<tr><td><b>ヨウ化カリウム</b></td><td>幼児〜学童 10〜20 mg/日（液12.5 mg/mLなら0.8〜1.6 mL/日）、中学生 38.2〜76.4 mg/日（1〜2丸）。<span class="mute">体重あたりの決まった量はない</span></td><td>MMIが使えない間、術前</td><td>エスケープと中止後の急な再燃に注意。専門医と相談</td></tr>
 </tbody></table></div>
 </div></section>
 
@@ -158,8 +158,8 @@ section[id]{scroll-margin-top:12px}@media(min-width:900px){section[id]{scroll-ma
 <h2>2. 減量の進め方と維持量</h2>
 <div class="stage">
 <div><div class="n">開始〜正常化</div>2週ごとにFT4・FT3・TSH・血算・肝機能。FT4が下がりきらなければ増量。FT3はFT4より遅れて下がる。</div>
-<div><div class="n">減量期</div><b>FT4が正常域に入ったら</b>、1〜4週ごとに段階的に減らす（添付文書）。目安は1回に現量の1/4〜1/3ずつ（例：15→10→7.5→5 mg/日）。TSHが測れるようになったら、TSHを正常に保つことを目標に。</div>
-<div><div class="n">維持期</div>維持量 <b>5 mg隔日〜5〜10 mg/日</b>（開始量のおよそ1/4）。3〜4か月ごとに機能とTRAb。減量で不安定なら、少量MMIに少量LT4を足して安定させる方法もある（GL2016で容認）。</div>
+<div><div class="n">減量期</div><b>FT4が正常域に入ったら</b>、1〜4週ごとに段階的に減らす（添付文書）。目安は1回に現量の1/4〜1/3ずつ（40 kgの例：0.38→0.25→0.19→0.13 mg/kg/日＝15→10→7.5→5 mg/日）。TSHが測れるようになったら、TSHを正常に保つことを目標に。</div>
+<div><div class="n">維持期</div>維持量は<b>開始量のおよそ1/4</b>（0.05〜0.15 mg/kg/日前後、錠剤では5 mg隔日〜5〜10 mg/日）。3〜4か月ごとに機能とTRAb。減量で不安定なら、少量MMIに少量LT4を足して安定させる方法もある（GL2016で容認）。</div>
 </div>
 <div class="note">TSHは数か月抑制されたまま残ることがあります。<b>FT4が正常〜低めなのにTSHが低いだけ</b>なら、増量ではなく減量を続けます。逆にFT4が下がりすぎたら減量を早めます（甲状腺腫が大きくなる、TSHが上がるのは効きすぎのサイン）。</div>
 </div></section>
@@ -200,7 +200,7 @@ section[id]{scroll-margin-top:12px}@media(min-width:900px){section[id]{scroll-ma
 
 <section class="band" id="calc-s"><div class="wrap">
 <h2>5. 体重から量の幅を出す</h2>
-<p>体重を入れると、重症度ごとのMMIの幅とβブロッカーの幅を出します。5 mg錠（2.5 mg錠もある）で飲める量に丸めています。</p>
+<p>体重を入れると、重症度ごとのMMI（mg/kg/日→mg/日）とβブロッカーの幅を出します。5 mg錠（2.5 mg錠もある）で飲める量に丸めています。</p>
 <div class="crit">
 <div class="card"><h3>入力</h3>
 <p><label for="wt">体重（kg）</label><br><input class="inp" id="wt" type="number" min="5" max="120" step="0.1" value="40" inputmode="decimal"></p>
@@ -234,9 +234,9 @@ section[id]{scroll-margin-top:12px}@media(min-width:900px){section[id]{scroll-ma
 <p>くる病版・21-OHD版・思春期早発症版と同じ形です。冒頭の3行を書いてから表を埋めると、あとで見返したときに経過が追えます。</p>
 <div class="crit">
 <div class="card"><h3>冒頭の要約（3行）</h3>
-<ul><li><b>診断と重症度</b>：例）FT4 ◯、TRAb ◯、甲状腺腫 ◯度。開始量 ◯ mg/日（◯ mg/kg/日）</li><li><b>やめる条件</b>：例）5 mg隔日で6か月正常、TRAb陰性、受験期を外す</li><li><b>中止後の経過</b>：例）中止◯か月で再発／寛解継続◯年</li></ul></div>
+<ul><li><b>診断と重症度</b>：例）FT4 ◯、TRAb ◯、甲状腺腫 ◯度。開始量 ◯ mg/kg/日（◯ mg/日）</li><li><b>やめる条件</b>：例）5 mg隔日で6か月正常、TRAb陰性、受験期を外す</li><li><b>中止後の経過</b>：例）中止◯か月で再発／寛解継続◯年</li></ul></div>
 <div class="card"><h3>時間軸のルール</h3>
-<ul><li>列は「開始からの月数」：0, 2週, 1, 2, 3, 6, 12か月…中止、中止後3, 6, 12か月</li><li>MMIは mg/日 と mg/kg/日 を両方書く</li><li>減量・増量・中止の日は、理由（FT4値、副作用など）を1行で</li></ul></div>
+<ul><li>列は「開始からの月数」：0, 2週, 1, 2, 3, 6, 12か月…中止、中止後3, 6, 12か月</li><li>MMIは mg/kg/日 を先に、mg/日 を括弧で（体重が変わるため）</li><li>減量・増量・中止の日は、理由（FT4値、副作用など）を1行で</li></ul></div>
 </div>
 <div class="scroll"><table class="tmpl" id="tt">
 <thead><tr><th>項目</th><th>目標・基準</th><th>開始</th><th>2週</th><th>1m</th><th>2m</th><th>3m</th><th>6m</th><th>12m</th><th>中止時</th><th>中止後3m</th><th>中止後12m</th><th>メモ</th></tr></thead>
@@ -266,7 +266,7 @@ section[id]{scroll-margin-top:12px}@media(min-width:900px){section[id]{scroll-ma
 {
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
 
-const T=[['治療イベント（開始・増減・中止）',''],['MMI（mg/日・mg/kg/日）','開始0.2〜1.0、維持5 mg隔日〜10'],['βブロッカー（mg/日）','0.5〜2 mg/kg/日'],['脈拍・症状',''],['甲状腺腫（大きさ）',''],['FT4（ng/dL）','基準域'],['FT3（pg/mL）','基準域'],['TSH（µIU/mL）','基準域'],['TRAb（IU/L）','陰性化'],['白血球／好中球（/µL）','好中球≥1500'],['AST／ALT／T-Bil',''],['体重（kg）・身長',''],['副作用・服薬状況','']];
+const T=[['治療イベント（開始・増減・中止）',''],['MMI（mg/kg/日・mg/日）','開始0.2〜1.0 mg/kg、維持は開始の1/4'],['βブロッカー（mg/kg/日・mg/日）','0.5〜2 mg/kg/日'],['脈拍・症状',''],['甲状腺腫（大きさ）',''],['FT4（ng/dL）','基準域'],['FT3（pg/mL）','基準域'],['TSH（µIU/mL）','基準域'],['TRAb（IU/L）','陰性化'],['白血球／好中球（/µL）','好中球≥1500'],['AST／ALT／T-Bil',''],['体重（kg）・身長',''],['副作用・服薬状況','']];
 const NCOL=10;
 document.getElementById('tb').innerHTML=T.map(r=>'<tr><td>'+r[0]+'</td><td class="mute">'+r[1]+'</td>'+'<td class="e"></td>'.repeat(NCOL)+'<td></td></tr>').join('');
 document.getElementById('cp').addEventListener('click',async()=>{
@@ -277,18 +277,18 @@ const wt=document.getElementById('wt'),out=document.getElementById('calc');
 const r25=x=>Math.max(1.25,Math.round(x/2.5)*2.5),fx=x=>(Math.round(x*10)/10).toLocaleString('ja-JP');
 function calc(){const w=parseFloat(wt.value);
  if(!(w>=5&&w<=120)){out.textContent='体重5〜120 kgで入れてください';return}
- const R=[['軽度',0.2,0.5,15],['中等度',0.3,0.7,30],['重度',0.7,1.0,30]].map(([n,a,b,cap])=>{const lo=Math.min(r25(w*a),cap),hi=Math.min(r25(w*b),cap);return '<tr><td>'+n+'</td><td style="text-align:left">'+a+'〜'+b+' mg/kg</td><td style="text-align:left"><b>'+(lo===hi?lo:lo+'〜'+hi)+' mg/日</b>'+((w*b>cap)?'（上限'+cap+' mg/日で頭打ち）':'')+'</td></tr>'}).join('');
+ const R=[['軽度',0.2,0.5,15],['中等度',0.3,0.7,30],['重度',0.7,1.0,30]].map(([n,a,b,cap])=>{const lo=Math.min(r25(w*a),cap),hi=Math.min(r25(w*b),cap);return '<tr><td>'+n+'</td><td style="text-align:left"><b>'+a+'〜'+b+' mg/kg/日</b></td><td style="text-align:left"><b>'+(lo===hi?lo:lo+'〜'+hi)+' mg/日</b>'+((w*b>cap)?'（上限'+cap+' mg/日で頭打ち）':'')+'</td></tr>'}).join('');
  out.innerHTML='<div class="scroll"><table><thead><tr><th>重症度</th><th>体重換算</th><th>MMI 1日量</th></tr></thead><tbody>'+R+'</tbody></table></div>'+
  '<p style="margin:.6em 0 0">プロプラノロール：<b>'+fx(w*0.5)+'〜'+fx(w*2)+' mg/日</b> 分3（0.5〜2 mg/kg/日）</p>'+
- '<p class="mute">維持量の目安：5 mg隔日〜5〜10 mg/日。年齢の目安（<a href="#tx">1の表</a>）と大きく違うときは低い方から始めて2週後に見直す。</p>';}
+ '<p style="margin:.4em 0 0">維持量の目安（開始の1/4、0.05〜0.15 mg/kg/日）：<b>'+fx(w*0.05)+'〜'+fx(w*0.15)+' mg/日</b>（錠剤では5 mg隔日〜10 mg/日に丸める）</p><p class="mute">年齢の目安（<a href="#tx">1の表</a>）と大きく違うときは低い方から始めて2週後に見直す。</p>';}
 wt.addEventListener('input',calc);calc();
 const M=[0,1,2,3,4,6,9,12,18,24,30,36,42],m=a=>M.map((t,i)=>[t,a[i]]);
 const CS_DATA={g1:{x0:0,x1:42,
  tk:[[0,'開始'],[3,'3か月'],[6,'6'],[12,'12'],[18,'18'],[24,'24'],[30,'30'],[36,'36'],[42,'42か月']],
  tks:[[0,'0'],[6,'6'],[12,'12'],[24,'24'],[30,'30'],[42,'42か月']],
- ev:[[1.5,'▼FT4正常化→減量開始','▼減量','start'],[18,'▼5 mg隔日へ','','middle'],[30,'▼中止（隔日で12か月正常・TRAb陰性）','▼中止','end']],
- drugs:[['チアマゾール（MMI）','MMI','--lo',[[0,1.5,'15 mg 分2',1,'15'],[1.5,3,'10',1,''],[3,5,'7.5',1,''],[5,18,'5 mg/日 分1',1,'5 mg'],[18,30,'5 mg 隔日',.55,'隔日']]],
-        ['プロプラノロール','βB','--hi',[[0,1,'20〜30 mg/日',1,'']]]],
+ ev:[[1.5,'▼FT4正常化→減量開始','▼減量','start'],[18,'▼5 mg隔日へ','','end'],[30,'▼中止（隔日で12か月正常・TRAb陰性）','▼中止','start']],
+ drugs:[['チアマゾール（MMI）','MMI','--lo',[[0,1.5,'0.38',1,''],[1.5,3,'0.25',1,''],[3,5,'0.19',1,''],[5,18,'0.13 mg/kg/日（5 mg 分1）',1,'0.13'],[18,30,'5 mg 隔日（≈0.06 mg/kg/日）',.55,'隔日']]],
+        ['プロプラノロール','βB','--hi',[[0,1,'0.5〜0.75 mg/kg/日（20〜30 mg）',1,'']]]],
  labs:[['FT4','ng/dL',m([5.8,2.6,1.4,1.2,1.1,1.3,1.2,1.3,1.2,1.3,1.2,1.4,1.3]),[0.9,1.6],[0,7],0,'--hi'],
        ['TSH','µIU/mL',m([0.005,0.005,0.006,0.02,0.15,1.6,2.1,1.8,2.2,2.6,2.0,2.3,2.1]),[0.5,4.5],[0.003,10],1,'--lo'],
        ['TRAb','IU/L',m([18,16,14,12,10,8,6,4.5,2.8,1.6,1.2,1.1,1.0]),[0,2],[0,20],0,'--ok'],
