@@ -384,11 +384,12 @@ document.getElementById('cp').addEventListener('click',async()=>{
 /* 用量計算 */
 const wt=document.getElementById('wt'),out=document.getElementById('calc');
 const f=(x,d)=>(Math.round(x*10**d)/10**d).toLocaleString('ja-JP');
-const vol=m=>m<=1.88?'1.88 mgバイアルを1 mLで懸濁し約'+f(m/1.88,2)+' mL':m<=3.75?'3.75 mgバイアルを1 mLで懸濁し約'+f(m/3.75,2)+' mL':'3.75 mgバイアル1本（全量）＋残り'+f(m-3.75,2)+' mgを別バイアルから（2か所）';
+const vol=m=>Math.abs(m-1.88)<=0.19?'当院：1.88 mgキット全量でよい（ほぼ同量）':m<=3.75?'当院：3.75 mgバイアルを1 mLで懸濁し約'+f(m/3.75,2)+' mL':'当院：3.75 mgバイアル1本（全量）＋2本目から約'+f((m-3.75)/3.75,2)+' mL（2か所）';
 function calc(){const w=parseFloat(wt.value);
  if(!(w>=10&&w<=100)){out.textContent='体重10〜100 kgで入れてください';return}
  const R=[[30,'開始量'],[60,'1段階目の増量の例'],[90,'これを超えると注射部位反応が増える'],[180,'添付文書の上限']].map(([d,n])=>[d+' µg/kg',n,'<b>'+f(w*d/1000,2)+' mg</b><br><span class="mute">'+vol(w*d/1000)+'</span>']);
- out.innerHTML='<div class="scroll"><table><thead><tr><th>リュープロレリン</th><th></th><th>1回量（4週ごと）</th></tr></thead><tbody>'+R.map(r=>'<tr><td>'+r[0]+'</td><td class="mute" style="text-align:left">'+r[1]+'</td><td style="text-align:left">'+r[2]+'</td></tr>').join('')+'</tbody></table></div><p class="mute">体重で量を合わせるときは<b>バイアル品</b>を添付の懸濁用液1 mLで懸濁し、必要量だけ吸って残りは捨てる（mLは「1 mL＝表示量」とした目安）。<b>キット品は量を調節できないので、全量投与でよい患者だけ</b>に使い（添付文書6）、体重から決めた量を超えないようにする（7.5）。1.88 mgキットを2本足すと3.76 mgになり、決めた量を超えやすい。メテノロンは体重換算でなく5 mg錠単位（5→10→15 mg/日）。</p>';}
+ const kit=w>0?'<p><b>1.88 mgキット全量</b>は体重'+f(w,1)+' kgで <b>'+f(1880/w,0)+' µg/kg</b>、3.75 mgバイアル全量なら '+f(3750/w,0)+' µg/kg。</p>':'';
+ out.innerHTML=kit+'<div class="scroll"><table><thead><tr><th>リュープロレリン</th><th></th><th>1回量（4週ごと）</th></tr></thead><tbody>'+R.map(r=>'<tr><td>'+r[0]+'</td><td class="mute" style="text-align:left">'+r[1]+'</td><td style="text-align:left">'+r[2]+'</td></tr>').join('')+'</tbody></table></div><p class="mute">当院採用は1.88 mgキットと3.75 mgバイアル（2026年12月確認）。キットの量から外れる量は<b>バイアル品</b>を添付の懸濁用液1 mLで懸濁し、必要量だけ吸って残りは捨てる（mLは「1 mL＝表示量」とした目安）。<b>キット品は量を調節できないので、全量投与でよい患者だけ</b>に使い（添付文書6）、体重から決めた量を超えないようにする（7.5）。1.88 mgキットを2本足すと3.76 mgになり、決めた量を超えやすい。メテノロンは体重換算でなく5 mg錠単位（5→10→15 mg/日）。</p>';}
 wt.addEventListener('input',calc);calc();
 
 /* 経過図（共通） */
