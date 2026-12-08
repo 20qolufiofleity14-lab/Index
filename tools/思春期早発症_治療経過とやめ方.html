@@ -7,7 +7,7 @@
 <title>思春期早発症の治療経過：GnRHアナログ、プリモボラン併用、やめ方</title>
 <meta name="mini-category" content="puberty">
 <meta name="mini-title" content="思春期早発症 治療経過とやめ方（経過図つき）">
-<meta name="mini-desc" content="リュープロレリンの開始量と増量、男児のプリモボラン併用（適応外）、中止の判断と中止後の経過、思春期遅発のテストステロン、開始から中止後までの経過図">
+<meta name="mini-desc" content="男児・女児の経過図、リュープロレリンの開始量と増量、男児のプリモボラン併用（適応外）、中止の判断と中止後の経過、思春期遅発のテストステロン、開始から中止後までの経過図">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -85,6 +85,7 @@ section[id]{scroll-margin-top:12px}@media(min-width:900px){section[id]{scroll-ma
 .glance .k{font-size:13px;color:var(--mute)}.glance b{font-family:"Zen Kaku Gothic New",sans-serif;font-size:20px;line-height:1.3}
 .glance .u{font-size:13px;color:var(--mute)}@media(min-width:900px){.glance{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:600px){.glance b{font-size:17px}}
 .rv{background:var(--panel)}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}.sw button{font:inherit;font-size:15px;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.sw button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.sw button:focus-visible{outline:3px solid var(--lo);outline-offset:2px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -97,11 +98,16 @@ section[id]{scroll-margin-top:12px}@media(min-width:900px){section[id]{scroll-ma
 </div></header>
 
 <section class="band" id="case" style="padding-top:8px"><div class="wrap">
-<h2>クリニカルコース：男児の中枢性思春期早発症、開始からプリモボラン併用、中止後まで</h2>
+<h2>クリニカルコース：開始から中止後まで</h2>
+<div class="sw" role="group" aria-label="経過図の切り替え"><button type="button" id="b-m" aria-pressed="true">男児（プリモボラン併用あり）</button><button type="button" id="b-f" aria-pressed="false">女児</button></div>
 <p class="mute">上段が治療薬、下段が検査値と成長。横軸は暦年齢。灰色の帯は治療中の目標域の目安。実際の症例は数値を差し替えて使えます。</p>
-<figure>
+<figure id="f-m">
 <svg id="cs" role="img" aria-label="中枢性思春期早発症の男児の模式症例。8歳6か月で精巣腫大と成長加速があり診断、リュープロレリン30 µg/kgを4週ごとに開始し、LHが下がりきらず9歳で60 µg/kgに増量。LHとテストステロンは前思春期域まで抑えられた。10歳で成長速度が年4 cmまで落ちたためメテノロン5 mg/日を併用し、10歳9か月で10 mg/日に増量、成長速度は年5〜6 cmに戻った。12歳6か月、骨年齢13.5歳で両方を中止。中止後3〜6か月でLHとテストステロンが思春期域に戻り、成長速度が再び上がって、16歳で年1 cm前後まで落ち着いた。ALTは治療中に軽く上がったが基準内" style="width:100%;display:block"></svg>
 <figcaption><b>模式症例（実在の患者データではありません）</b>：8歳6か月の男児。精巣容積6 mL、身長128 cm、骨年齢11.0歳（骨年齢−暦年齢 2.5年）。用量は<a href="#tx">1の表</a>と文献の範囲に置いた一例、検査値は治療反応を想定した値です。LHとテストステロンは対数目盛。<b>メテノロン（プリモボラン）の併用は適応外使用</b>です。狭い画面ではリュープロレリンをGnRHa、メテノロンをMT、テストステロンをTと略しています。</figcaption>
+</figure>
+<figure id="f-f" hidden>
+<svg id="cs3" role="img" aria-label="中枢性思春期早発症の女児の模式症例。6歳6か月で乳房発育があり診断、リュープロレリン30 µg/kgを4週ごとに開始。初回投与のあとに消退出血が1回あった。LHとエストラジオールは前思春期域まで下がり、成長速度は年4〜5 cmに落ち着き、骨年齢の進みも緩んだ。10歳9か月、骨年齢12.3歳で中止。中止後3〜6か月でLHとエストラジオールが上がり、成長速度が年7.5 cmまで戻ってから下がり、中止の15か月後、12歳で初経。14歳で年1 cm前後まで落ち着いた" style="width:100%;display:block"></svg>
+<figcaption><b>模式症例（実在の患者データではありません）</b>：6歳6か月の女児。乳房Tanner 3、身長125 cm、骨年齢9.5歳（骨年齢−暦年齢 3.0年）。治療前に性器出血はなし。用量は<a href="#tx">1の表</a>の範囲、検査値は治療反応を想定した値です。LHとエストラジオールは対数目盛。<b>女児にプリモボランは使いません</b>（<a href="#girl">女児で違うこと</a>）。狭い画面ではリュープロレリンをGnRHa、エストラジオールをE2と略しています。</figcaption>
 </figure>
 </div></section>
 
@@ -149,6 +155,13 @@ section[id]{scroll-margin-top:12px}@media(min-width:900px){section[id]{scroll-ma
 <li>プリモボランは<b>この目的では保険適応外</b>であること、肝機能を採血で追うこと。</li>
 <li>同化ステロイドは弱い男性化作用もあり、骨年齢を進めうる。<b>骨年齢が速く進んだら減量・中止</b>する前提で始める。</li>
 <li>報告では男児の陰毛・変声が早めに出た例があった（21人中4人）。外性器の発育は保たれ、心理社会的な問題は出なかったとされる。</li>
+</ul></div>
+<div class="card" id="girl"><h3>女児で違うこと</h3>
+<ul>
+<li><b>プリモボランは使わない</b>。添付文書は女性で嗄声（進むと回復困難）・多毛・ざ瘡・陰核肥大・月経異常を挙げ、変声の可能性を事前に伝えるよう求めている。成長率が落ちても足す薬はない（GH併用は標準治療ではない：国際コンセンサス2019）。</li>
+<li>乳房発育の開始が<b>6歳以降、または進行がゆっくり</b>なら成人身長の上乗せははっきりしないことが多い（手引き）。目的が月経への準備や心理社会面になる。</li>
+<li>初回投与の後に<b>消退出血</b>が出ることがある。治療中の出血が続くなら抑制不十分を疑う。</li>
+<li>中止後の初経は、<b>治療前に性器出血があれば3〜6か月以内、なければ2年以内</b>（手引き）。中止前に家族と時期の目安を共有しておく。</li>
 </ul></div>
 </div>
 </div></section>
@@ -372,7 +385,7 @@ function fig(CS,C){
   o+='<rect x="'+L+'" y="'+y0+'" width="'+(W-L-R)+'" height="'+ph+'" fill="none" stroke="'+ln+'"/>';
   if(ref){const[x1,x2]=ref[2]||[C.x0,C.x1];o+='<rect x="'+X(x1)+'" y="'+Y(ref[1])+'" width="'+(X(x2)-X(x1))+'" height="'+(Y(ref[0])-Y(ref[1]))+'" fill="'+pn+'"/>'}
   o+='<text x="'+(L-8)+'" y="'+(y0+ph/2)+'" font-size="'+(sm?11:13)+'" fill="'+ink+'" text-anchor="end" font-weight="600">'+(sm?n.split('|').pop():n.split('|')[0])+'</text><text x="'+(L-8)+'" y="'+(y0+ph/2+15)+'" font-size="11" fill="'+mu+'" text-anchor="end">'+u+(lg&&!sm?'（対数）':'')+'</text>';
-  if(v2)o+='<polyline points="'+v2.map(([t,q])=>X(t)+','+Y(q)).join(' ')+'" fill="none" stroke="'+mu+'" stroke-width="1.4" stroke-dasharray="4 4"/><text x="'+X(14)+'" y="'+(Y(14)+14)+'" font-size="11" fill="'+mu+'" text-anchor="end">暦年齢</text>';
+  if(v2)o+='<polyline points="'+v2.map(([t,q])=>X(t)+','+Y(q)).join(' ')+'" fill="none" stroke="'+mu+'" stroke-width="1.4" stroke-dasharray="4 4"/><text x="'+X(C.x0+(C.x1-C.x0)*.73)+'" y="'+(Y(C.x0+(C.x1-C.x0)*.73)+14)+'" font-size="11" fill="'+mu+'" text-anchor="end">暦年齢</text>';
   o+='<polyline points="'+v.map(([t,q])=>X(t)+','+Y(q)).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2.4"/>';
   v.forEach(([t,q],k)=>{const x=X(t),y=Y(q);o+='<circle cx="'+x+'" cy="'+y+'" r="3.4" fill="'+bg+'" stroke="'+col+'" stroke-width="2"/>';
    if(!sm||k%2==0||k==v.length-1){const up=y-y0>16;o+='<text x="'+x+'" y="'+(up?y-8:y+16)+'" font-size="11" fill="'+ink+'" text-anchor="'+(k==0?'start':k==v.length-1?'end':'middle')+'">'+q+'</text>'}})});
@@ -398,8 +411,21 @@ const C2={x0:0,x1:18,
  labs:[['精巣容積|精巣','mL',m([3,3,3,3,3.5,6,8,10,12]),[1,4],[1,20],0,'--ok'],
        ['テストステロン|T','ng/mL',m([0.05,2.5,2.4,2.6,1.0,1.2,1.8,2.6,3.5]),null,[0.03,10],1,'--hi'],
        ['成長速度','cm/年',m([4,5,6,7,7,7,7.5,8,8]),null,[0,12],0,'--lo']]};
-const cs1=document.getElementById('cs'),cs2=document.getElementById('cs2'),draw=()=>{fig(cs1,C1);fig(cs2,C2)};
-new ResizeObserver(draw).observe(cs1);new ResizeObserver(draw).observe(cs2);
+const P=[6.5,7,7.5,8,8.5,9,9.5,10,10.5,10.75,11,11.5,12,13,14],g=a=>P.map((t,i)=>[t,a[i]]);
+const C3={x0:6.5,x1:14,
+ tk:[[6.5,'6歳半'],[7,'7'],[8,'8'],[9,'9'],[10,'10'],[11,'11'],[12,'12'],[13,'13'],[14,'14歳']],
+ tks:[[6.5,'6.5'],[8,'8'],[10,'10'],[12,'12'],[14,'14歳']],
+ ev:[[6.6,'▼初回後に消退出血','▼消退出血','start'],[10.75,'骨年齢12.3歳で中止▼','中止▼','end'],[12,'▼初経（中止15か月後）','▼初経','start']],
+ drugs:[['リュープロレリン','GnRHa','--lo',[[6.5,10.75,'30 µg/kg 4週ごと 皮下注',1,'30 µg/kg']]]],
+ labs:[['LH','mIU/mL',g([1.5,0.2,0.1,0.1,0.1,0.1,0.1,0.15,0.2,0.2,1.2,2.5,4,5,5.5]),[0.05,0.5,[6.5,10.75]],[0.05,10],1,'--lo'],
+       ['エストラジオール|E2','pg/mL',g([25,8,6,6,6,6,6,7,8,8,20,35,55,70,80]),[5,10,[6.5,10.75]],[5,200],1,'--hi'],
+       ['成長速度','cm/年',g([9,6,5,4.8,4.5,4.5,4.3,4.2,4,4,6,7.5,6,2.5,1]),null,[0,12],0,'--ok'],
+       ['骨年齢','歳',g([9.5,9.8,10.1,10.4,10.7,11,11.3,11.6,12,12.3,12.6,13.1,13.6,14.5,15.5]),null,[6,16],0,'--ink',[[6.5,6.5],[14,14]]]]};
+const cs1=document.getElementById('cs'),cs2=document.getElementById('cs2'),cs3=document.getElementById('cs3'),draw=()=>{fig(cs1,C1);fig(cs2,C2);fig(cs3,C3)};
+const ro1=new ResizeObserver(draw);[cs1,cs2,cs3].forEach(x=>ro1.observe(x));
+const bm=document.getElementById('b-m'),bf=document.getElementById('b-f'),fm=document.getElementById('f-m'),ff=document.getElementById('f-f');
+const sel=f=>{bm.setAttribute('aria-pressed',!f);bf.setAttribute('aria-pressed',f);fm.hidden=f;ff.hidden=!f;draw()};
+bm.addEventListener('click',()=>sel(false));bf.addEventListener('click',()=>sel(true));
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 }
 </script>
