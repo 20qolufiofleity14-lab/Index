@@ -8,7 +8,7 @@
 <meta name="mini-category" content="adrenal">
 <meta name="mini-tags" content="course">
 <meta name="mini-title" content="21水酸化酵素欠損症（経過図つき）">
-<meta name="mini-desc" content="長期管理の薬の調整（HC×17-OHP・成長、FC×レニン・血圧、年齢別FC量）、マススクリーニング陽性からの精査、病型と鑑別表、ヒドロコルチゾン・フロリネフ・食塩の用量計算、シックデイ、モニタリング、新生児期から維持期までの治療経過図">
+<meta name="mini-desc" content="管理目標の数値（17-OHP・A4・レニン・血圧ほか）、長期管理の薬の調整（HC×17-OHP・成長、FC×レニン・血圧、年齢別FC量）、マススクリーニング陽性からの精査、病型と鑑別表、ヒドロコルチゾン・フロリネフ・食塩の用量計算、シックデイ、モニタリング、新生児期から維持期までの治療経過図">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -16,7 +16,7 @@
    IDEA: 検査伝票と経過表。どこが詰まり、何が溜まり、何が足りないかを読む紙
    PICTURE: ステロイド合成経路の詰まり（上流が朱、下流が藍）と、治療薬×検査値の経過図
    COLOUR and TYPE: くる病版と同じ。白地・墨色、高値=朱、低値=藍の2色。Zen Kaku Gothic New + Noto Sans JP
-   LAYOUT: 長期管理の調整表→治療の目安（数字）→経過図→用量表→計算→シックデイ→モニタリング→雛形→（復習）病態→診断→スクリーニング→病型→鑑別→出典 */
+   LAYOUT: 管理目標の数値→長期管理の調整表→治療の目安（数字）→経過図→用量表→計算→シックデイ→モニタリング→雛形→（復習）病態→診断→スクリーニング→病型→鑑別→出典 */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#12171b);--ink:light-dark(#14212b,#e6ebee);--mute:light-dark(#5b6872,#9aa7b0);--line:light-dark(#d9dfe3,#2c363d);--panel:light-dark(#f3f6f7,#1a2126);--hi:light-dark(#c4302b,#ff7a6e);--lo:light-dark(#1d58a6,#7fb0ff);--ok:light-dark(#3f5f4a,#9cc7a8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -90,19 +90,40 @@ section[id]{scroll-margin-top:12px}@media(min-width:900px){section[id]{scroll-ma
 .glance .u{font-size:13px;color:var(--mute)}@media(min-width:900px){.glance{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:600px){.glance b{font-size:17px}}
 .rv{background:var(--panel)}
 .adj tr.up td:first-child{border-left:4px solid var(--hi)}.adj tr.dn td:first-child{border-left:4px solid var(--lo)}.adj td:first-child{padding-left:10px;min-width:12em}.adj td:nth-child(3){min-width:18em}
-.fc td,.fc th{white-space:nowrap}
+.fc td,.fc th{white-space:nowrap}.tg td:first-child{min-width:10em}.tg td:nth-child(2){min-width:14em}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <nav class="scroll" aria-label="目次">
-<a href="#adjust">薬の調整</a><a href="#glance">目安</a><a href="#case">経過図</a><a href="#tx">治療と用量</a><a href="#calc-s">用量計算</a><a href="#stress">シックデイ</a><a href="#mon">モニタリング</a><a href="#tmpl">雛形</a><a href="#patho">病態</a><a href="#crit">診断基準</a><a href="#nbs">スクリーニング陽性</a><a href="#type">病型</a><a href="#table">鑑別表</a><a href="#src">出典</a>
+<a href="#target">管理目標</a><a href="#adjust">薬の調整</a><a href="#glance">目安</a><a href="#case">経過図</a><a href="#tx">治療と用量</a><a href="#calc-s">用量計算</a><a href="#stress">シックデイ</a><a href="#mon">モニタリング</a><a href="#tmpl">雛形</a><a href="#patho">病態</a><a href="#crit">診断基準</a><a href="#nbs">スクリーニング陽性</a><a href="#type">病型</a><a href="#table">鑑別表</a><a href="#src">出典</a>
 </nav>
 <header class="band top"><div class="wrap">
-<h1>21-OHD 長期管理と薬の調整</h1>
+<h1>21-OHD 管理目標と薬の調整</h1>
 </div></header>
 
-<section class="band" id="adjust" style="padding-top:8px"><div class="wrap">
+<section class="band" id="target" style="padding-top:8px"><div class="wrap">
+<h2>管理目標の数値</h2>
+<p class="mute">17-OHPなどは<b>早朝・服用前</b>に毎回同じ条件で測る（日本GL推奨4-3、ES 4.16）。基準値は測定法（免疫測定かLC-MS/MSか）と施設で違うので、自施設の基準で読み、同じ検査室で追う。換算：17-OHP 1 ng/mL ≒ 3.03 nmol/L、A4 1 ng/mL ≒ 3.49 nmol/L。</p>
+<div class="scroll"><table class="stack l tg">
+<thead><tr><th>指標</th><th>目標</th><th>外れたとき</th><th>根拠</th></tr></thead>
+<tbody>
+<tr class="key"><td><b>17-OHP</b><br><span class="mute">早朝・服用前</span></td><td><b>4〜12 ng/mL</b>（約12〜36 nmol/L）。思春期は5.9 ng/mL未満とする報告もある。<b>基準内まで下げない</b></td><td>高い：アンドロゲン・成長と合わせて過少か判断。正常化：過量のサイン</td><td>日本GL（4〜12は小児・成人の報告値）。ES表5「正常値は過量」。Langは従来目標を36 nmol/L未満と紹介</td></tr>
+<tr><td><b>アンドロステンジオン（A4）</b></td><td>年齢・性別の基準内〜やや高め（基準付近）</td><td>高い＋成長加速・骨年齢進行ならHC不足</td><td>ES表5「基準内かその近く」。日本では保険適用外で小児の基準範囲が未設定（日本GL）</td></tr>
+<tr><td><b>テストステロン</b>（女性・思春期前の男児）</td><td>年齢・性別の基準内かその近く</td><td>高いとアンドロゲン過剰</td><td>ES表5</td></tr>
+<tr><td><b>A4／テストステロン比</b>（成人男性）</td><td><b>0.5未満</b></td><td>2を超えるとテストステロンの多くが副腎由来でコントロール不良</td><td>ES表5・本文</td></tr>
+<tr class="key"><td><b>レニン活性（PRA）</b></td><td><b>正常上限〜軽度高値</b>（年齢の基準上限付近）。抑制しない</td><td>高い＋Na低・K高：FC不足。抑制＋血圧高：FC過剰</td><td>日本GL、Lang。ESは「年齢相応のPRA」で調整し、表5では「高血圧がなければ低〜正常」と表現。成人の活性レニン濃度12 mU/L未満は抑制とみなす（Lang）。<b>新生児・乳児は生理的に高いので参考程度</b>（日本GL）</td></tr>
+<tr><td><b>Na・K</b></td><td>基準内</td><td>Na低・K高はFC・食塩不足</td><td>ES表5、Lang</td></tr>
+<tr><td><b>血圧</b></td><td>年齢・性別・身長の基準内（成人は立位でも確認）</td><td>高ければまずFCを減量（中止しない）</td><td>Lang、ES</td></tr>
+<tr><td><b>成長速度・骨年齢</b></td><td>年齢相応の成長速度、骨年齢は暦年齢に沿う</td><td>加速・進行：過少。成長速度低下・体重増加：過量</td><td>日本GL推奨4-1・4-2、ES 4.13〜4.14</td></tr>
+<tr><td><b>尿中プレグナントリオロン</b></td><td>1.2〜2.1 mg/m²/日（早朝第1尿なら2.2〜3.3 mg/gCr）</td><td>高い：コントロール不良、低い：過量</td><td>日本GL（日本人小児の報告）</td></tr>
+<tr><td><b>卵胞期プロゲステロン</b>（妊娠を望む女性）</td><td><b>0.6 ng/mL未満</b>（2 nmol/L未満）</td><td>妊娠を望まない時期より厳しい管理が要る。就寝前にプレドニゾロンを足すことが多い（ES）</td><td>ES表5・本文、日本GL</td></tr>
+<tr><td><b>HC量の上限</b></td><td>乳児20、思春期15〜17 mg/m²/日を超えない。思春期開始時は20 mg/m²/日未満</td><td>超えると成人身長が下がる</td><td>ES、日本GL</td></tr>
+</tbody></table></div>
+<p class="mute">ESは「検査室の基準・採血時刻がまちまちなので、副腎ステロイドの具体的な目標値は示さない。1回の値でなく臨床像全体で調整する」としています。数値の目標を示しているのは日本GL（17-OHP 4〜12 ng/mL、尿中プレグナントリオロン）と、妊娠を望む女性のプロゲステロン、成人男性のA4/T比です。</p>
+</div></section>
+
+<section class="band" id="adjust"><div class="wrap">
 <h2>長期管理：薬の増減をどう決めるか</h2>
 <p class="mute">ヒドロコルチゾン（HC）は「アンドロゲン抑制と成長」、フルドロコルチゾン（FC）・食塩は「レニン・電解質・血圧」で調整します。両者は独立ではなく、17-OHPが高いとFCが効きにくくなる点がつながりです（Lang 2023）。1回の検査値ではなく、臨床像と合わせて動かします（ES 2018）。</p>
 
@@ -127,7 +148,7 @@ section[id]{scroll-margin-top:12px}@media(min-width:900px){section[id]{scroll-ma
 <tr><td><b>乳児期でレニン高値</b>だけ</td><td>新生児・乳児はレニンが生理的に高い（日本GL）</td><td>レニン単独で増量しない。Na/K・体重増加・血圧で判断</td></tr>
 <tr><td><b>年齢が上がって</b>同じ量のまま</td><td>腎のMR感受性が上がり、必要量は1歳までに急に減る（Lang・ES）</td><td><b>生後6〜12か月ごろにFCを減らし、レニンを年齢の上限付近に保つことが高血圧予防の鍵</b>（Lang）。血圧はFC量と8歳まで相関した（Lang）</td></tr>
 </tbody></table></div>
-<p class="mute">目標：レニン（PRA）は年齢の基準上限付近、Na・Kは正常（Lang・ES・日本GL「正常上限〜軽度高値」）。成人では活性レニン濃度12 mU/L未満は抑制とみなし避ける、とLangは提案するが、レニン濃度での管理の信頼性は議論中。成人のFCは立位血圧・年齢相応のPRA・Kで調整（ES）。</p>
+<p class="mute">目標値は<a href="#target">管理目標の数値</a>の表。レニン濃度（PRC）での管理は信頼性が議論中で、PRCの正常化だけを目標にしない（Lang）。成人のFCは立位血圧・年齢相応のPRA・Kで調整（ES）。</p>
 
 <h3>C. FCの年齢別目安（Lang 2023 表1）</h3>
 <div class="scroll"><table class="fc">
