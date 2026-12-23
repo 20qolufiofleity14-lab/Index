@@ -60,11 +60,32 @@ const CATS=[
  {id:'nutr',n:'栄養',k:3},
  {id:'general',n:'一般小児・皮膚',k:2},
  {id:'talk',n:'学会・講演動画',k:4},
+ {id:'english',n:'英会話',k:6},
  {id:'other',n:'その他',k:7}
 ];
 /* ===== リンク（新しいものを上に足す）=====
  t:名前 / url / cat:分野id / tags:種類（動画・症例・資料など）/ d:ひとこと / add:追加日 / hcp:医療者向けなら true */
 const LINKS=[
+ {t:'自己紹介30（英会話フレーズ集）',url:'https://bootcamp-gift.pages.dev/self-intro-30/',cat:'english',tags:['フレーズ集'],add:'2026-12-23',
+  d:'学会の懇親会でまず使う自己紹介と相手への質問30。一覧・聞き流し・片方を隠す練習モード。ローテ1週目'},
+ {t:'リアクション30（英会話フレーズ集）',url:'https://bootcamp-gift.pages.dev/reactions-30/',cat:'english',tags:['フレーズ集'],add:'2026-12-23',
+  d:'相づち・驚き・共感のひとこと30。聞き流しと練習モードつき。ローテ2週目'},
+ {t:'雑談30（英会話フレーズ集）',url:'https://bootcamp-gift.pages.dev/small-talk-30/',cat:'english',tags:['フレーズ集'],add:'2026-12-23',
+  d:'天気・週末・仕事の軽い話題30。聞き流しと練習モードつき。ローテ3週目'},
+ {t:'レストラン30（英会話フレーズ集）',url:'https://bootcamp-gift.pages.dev/restaurant-30/',cat:'english',tags:['フレーズ集'],add:'2026-12-23',
+  d:'予約・注文・会計のフレーズ30。聞き流しと練習モードつき。ローテ4週目'},
+ {t:'旅行30（英会話フレーズ集）',url:'https://bootcamp-gift.pages.dev/travel-30/',cat:'english',tags:['フレーズ集'],add:'2026-12-23',
+  d:'空港・ホテル・道をたずねるフレーズ30。聞き流しと練習モードつき。ローテ5週目'},
+ {t:'日常100（英会話）',url:'https://bootcamp-gift.pages.dev/daily-100/',cat:'english',tags:['フレーズ集'],add:'2026-12-23',
+  d:'毎日使う短いフレーズ100。ローテ6週目'},
+ {t:'カタカナ英語100（英会話）',url:'https://bootcamp-gift.pages.dev/katakana-100/',cat:'english',tags:['フレーズ集'],add:'2026-12-23',
+  d:'通じないカタカナ英語と本当の言い方100。ローテ7週目'},
+ {t:'映画のセリフ50（英会話）',url:'https://bootcamp-gift.pages.dev/movie-50/',cat:'english',tags:['フレーズ集'],add:'2026-12-23',
+  d:'映画の名セリフで覚える日常表現50。ローテ8週目'},
+ {t:'Speaking Booster',url:'https://speaking-booster.pages.dev/',cat:'english',tags:['練習アプリ'],add:'2026-12-23',
+  d:'日本語を見て英語で言う瞬間英作文の練習。12月23日時点では問題がまだ入っていない'},
+ {t:'Notion単語帳（初級〜TOEIC 各100語）',url:'https://vocabank.eigonod.com/freebies-10/',cat:'english',tags:['単語帳'],add:'2026-12-23',
+  d:'Notionに複製して使う単語帳。フレーズ集を一周してから'},
  {t:'セピエンス発売記念講演会（PKU）',url:'https://hcp.sephience.jp/launch-event/',cat:'metab',tags:['講演動画','新薬'],hcp:true,add:'2026-12-23',
   d:'PKUの新薬セピエンス（セピアプテリン）の発売記念講演会、2026年5月17日。国内PKU治療の現状と課題（石毛先生）、海外第Ⅲ相試験APHENITY・AMPLIPHY（Giżewska先生）、APHENITY長期試験の日本人サブ解析（濱崎先生）の3講演の動画と資料。入口で「医療関係者ですか」に「はい」'},
  {t:'じんましんの皮膚描記症（たんぽぽこどもクリニック）',url:'https://www.tanpopokodomo-clinic.com/wp/case/c2240/',cat:'general',tags:['症例写真'],add:'2026-12-06',
