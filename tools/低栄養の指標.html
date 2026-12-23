@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>低栄養の指標</title>
+<meta name="mini-category" content="metab">
+<meta name="mini-desc" content="マラスムス／クワシオルコル、Alb・RTP（PA・Tf・RBP）の半減期と基準値、TLCなど免疫指標、欠乏栄養素ごとの血算・要因・随伴症状。逆引きと暗記カードつき">
+<style>
+:root{--bg:#eef2f7;--card:#fff;--border:#dde3ec;--text:#1a202c;--muted:#64748b;--primary:#1e3a5f;--mid:#254d80;--light:#3468a8;
+--red:#b91c1c;--red-bg:#fef2f2;--red-bd:#fca5a5;--amber:#92400e;--amber-bg:#fffbeb;--amber-bd:#fcd34d;--blue:#1d4ed8;--blue-bg:#eff6ff;--blue-bd:#93c5fd;
+--green:#166534;--green-bg:#f0fdf4;--green-bd:#86efac;--purple:#5b21b6;--purple-bg:#f5f3ff;--purple-bd:#c4b5fd;--shadow:0 1px 4px rgba(0,0,0,.07)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP','Meiryo',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;padding-bottom:env(safe-area-inset-bottom)}
+.header{background:linear-gradient(135deg,#1e3a5f 0%,#2d5a9e 60%,#1e4e9e 100%);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;box-shadow:0 3px 12px rgba(0,0,0,.2)}
+.header h1{font-size:18px;font-weight:800}
+.header .sub{font-size:11px;opacity:.75}
+.tab-nav{position:sticky;top:0;z-index:5;background:var(--mid);display:flex;overflow-x:auto;scrollbar-width:none}
+.tab-nav::-webkit-scrollbar{display:none}
+.tab-btn{padding:10px 13px;color:rgba(255,255,255,.65);background:none;border:none;border-bottom:3px solid transparent;white-space:nowrap;font:inherit;font-size:13px;cursor:pointer;flex-shrink:0}
+.tab-btn.active{color:#fff;border-bottom-color:#5ef07a;background:rgba(255,255,255,.12);font-weight:700}
+.tab{display:none;padding:12px 12px 28px;max-width:900px;margin:0 auto}
+.tab.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:11px}
+.hd{padding:7px 11px;font-weight:700;font-size:13px}
+.hd.red{background:var(--red-bg);color:var(--red);border-bottom:1px solid var(--red-bd)}
+.hd.amber{background:var(--amber-bg);color:var(--amber);border-bottom:1px solid var(--amber-bd)}
+.hd.blue{background:var(--blue-bg);color:var(--blue);border-bottom:1px solid var(--blue-bd)}
+.hd.green{background:var(--green-bg);color:var(--green);border-bottom:1px solid var(--green-bd)}
+.hd.purple{background:var(--purple-bg);color:var(--purple);border-bottom:1px solid var(--purple-bd)}
+.hd.dark{background:var(--primary);color:#fff}
+.bd{padding:9px 11px}
+.hl{padding:6px 9px;border-radius:4px;margin:5px 0;border-left:3px solid}
+.hl-red{background:var(--red-bg);border-color:#dc2626;color:#7f1d1d}
+.hl-amber{background:var(--amber-bg);border-color:#b45309;color:#78350f}
+.hl-blue{background:var(--blue-bg);border-color:#2563eb;color:#1e3a8a}
+.hl-green{background:var(--green-bg);border-color:#16a34a;color:#14532d}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.cl{list-style:none}
+.cl li{padding:4px 0 4px 15px;border-bottom:1px solid #f1f5f9;position:relative}
+.cl li:last-child{border-bottom:none}
+.cl li::before{content:'▸';position:absolute;left:0;color:var(--light);font-size:10px;top:7px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{background:var(--primary);color:#fff;padding:6px;font-weight:600;font-size:12px}
+.tbl td{padding:6px;border:1px solid var(--border);text-align:center;vertical-align:middle}
+.tbl tr:nth-child(even) td{background:#f8fafc}
+.tbl td.l{text-align:left;font-weight:600;background:#f1f5f9}
+.big{font-size:20px;font-weight:900;color:var(--red)}
+.small{font-size:12px;color:var(--muted)}
+.vs{display:grid;grid-template-columns:auto 1fr 1fr;gap:0;border:1px solid var(--border);border-radius:6px;overflow:hidden;font-size:13px}
+.vs div{padding:6px 8px;border-bottom:1px solid var(--border)}
+.vs .h{background:var(--primary);color:#fff;font-weight:700;text-align:center}
+.vs .k{background:#f1f5f9;font-weight:700;color:var(--primary)}
+.bar{height:16px;border-radius:3px;background:linear-gradient(90deg,#3468a8,#93c5fd);margin-top:3px}
+.memo{font-size:12px;color:var(--purple);background:var(--purple-bg);border:1px dashed var(--purple-bd);border-radius:4px;padding:3px 7px;margin-top:5px}
+/* 逆引き */
+.search{width:100%;padding:10px 12px;font:inherit;font-size:15px;border:1px solid var(--border);border-radius:8px;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.chip{border:1px solid var(--blue-bd);background:var(--blue-bg);color:var(--blue);border-radius:16px;padding:4px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+.chip.on{background:var(--blue);color:#fff}
+.nu{background:#fff;border:1px solid var(--border);border-left:5px solid var(--c,#3468a8);border-radius:8px;margin-bottom:9px;box-shadow:var(--shadow);padding:8px 11px}
+.nu h3{font-size:16px;color:var(--c,#1e3a5f);margin-bottom:3px}
+.nu .row{display:grid;grid-template-columns:4.2em 1fr;gap:6px;padding:3px 0;border-top:1px dashed #e5e9f0;font-size:13.5px}
+.nu .row b.lab{font-size:11.5px;color:var(--muted);font-weight:700;padding-top:2px}
+.nu em{font-style:normal;font-weight:800;color:var(--red)}
+mark{background:#fde68a;border-radius:2px;padding:0 1px}
+.empty{text-align:center;color:var(--muted);padding:20px}
+/* 暗記カード */
+.fc{background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);min-height:190px;padding:16px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer;user-select:none}
+.fc .q{font-size:13px;color:var(--muted);margin-bottom:6px}
+.fc .t{font-size:20px;font-weight:800;color:var(--primary)}
+.fc .a{font-size:15px;margin-top:10px;display:none;text-align:left;line-height:1.7}
+.fc.open .a{display:block}
+.btns{display:flex;gap:8px;margin-top:10px}
+.btn{flex:1;padding:11px;border-radius:8px;border:1px solid var(--border);background:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.btn.pri{background:var(--primary);color:#fff;border-color:var(--primary)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{padding:6px 11px;border-radius:16px;border:1px solid var(--border);background:#fff;font:inherit;font-size:12.5px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--mid);color:#fff;border-color:var(--mid)}
+.footer{background:var(--primary);color:rgba(255,255,255,.6);text-align:center;padding:10px;font-size:11px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>🍙 低栄養の指標</h1>
+  <div class="sub">病態・蛋白代謝・免疫・欠乏栄養素（血算／生化学／微量元素／ビタミン）</div>
+</div>
+<div class="tab-nav" id="nav">
+  <button class="tab-btn active" data-t="0">① 2つの病態</button>
+  <button class="tab-btn" data-t="1">② 蛋白・免疫</button>
+  <button class="tab-btn" data-t="2">③ 欠乏栄養素</button>
+  <button class="tab-btn" data-t="3">④ 診かた・注意点</button>
+  <button class="tab-btn" data-t="4">⑤ 暗記カード</button>
+</div>
+
+<!-- ① 2つの病態 -->
+<div class="tab active" id="t0">
+  <div class="card">
+    <div class="hd dark">低栄養の2つの典型的病態</div>
+    <div class="bd">
+      <div class="vs">
+        <div class="h"></div><div class="h">マラスムス</div><div class="h">クワシオルコル</div>
+        <div class="k">足りない</div><div>エネルギー<b>と</b>タンパク質の<b>両方</b>が枯渇</div><div>エネルギーに比べて<b>タンパク質</b>の不足が目立つ</div>
+        <div class="k">体の反応</div><div>代償として<b>骨格筋からアミノ酸を放出</b></div><div>エネルギーはある程度あるので<b>筋・脂肪の異化が進まない</b> → 血中アミノ酸↓</div>
+        <div class="k">血液</div><div>低蛋白血症は<b>目立たない</b></div><div>血漿蛋白とリポ蛋白の<b>合成が抑えられる</b></div>
+        <div class="k">見た目</div><div><b>痩せ</b>が目立つ（骨と皮）</div><div><b>浮腫</b>・<b>脂肪肝</b>（腹が張って丸く見える）</div>
+      </div>
+      <div class="hl hl-amber">覚え方：マラスムスは「全部足りない → 筋肉を崩して血の蛋白は保つ → 痩せ」。クワシオルコルは「カロリーはあるのに蛋白だけ足りない → 筋肉を崩さない → 血の蛋白が作れない → むくみ・脂肪肝」。</div>
+      <div class="small">リポ蛋白は脂質を肝臓から運び出す係。作れないと肝臓に脂肪がたまる。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ② 蛋白・免疫 -->
+<div class="tab" id="t1">
+  <div class="card">
+    <div class="hd blue">蛋白代謝の指標</div>
+    <div class="bd">
+      <ul class="cl">
+        <li><b>アルブミン</b>：血漿蛋白の約60%。<b>内臓蛋白量をいちばんよく反映</b>する。ただし血管外プールが大きく半減期も長いので、<b>見かけの低下や治療への反応が遅れて出る</b>。</li>
+        <li><b>Rapid turnover protein（RTP：PA・Tf・RBP）</b>：半減期が短く血管外プールも小さいので、血清濃度が栄養状態をよく反映。<b>短期間の栄養状態</b>を見るのに向く。</li>
+        <li><b>RBP</b>は血漿アルブミン製剤を入れてもほとんど影響を受けない。</li>
+      </ul>
+      <table class="tbl" style="margin-top:8px">
+        <tr><th>蛋白</th><th>略号</th><th>半減期</th><th>基準値</th></tr>
+        <tr><td class="l">アルブミン</td><td>Alb</td><td><span class="big" style="color:#334155">20</span> 日</td><td>4.0〜5.0 g/dL</td></tr>
+        <tr><td class="l">プレアルブミン</td><td>PA</td><td><span class="big">2</span> 日</td><td>20〜42 mg/dL</td></tr>
+        <tr><td class="l">トランスフェリン</td><td>Tf</td><td><span class="big">7</span> 日</td><td>200〜400 mg/dL</td></tr>
+        <tr><td class="l">レチノール結合蛋白</td><td>RBP</td><td><span class="big">0.5</span> 日</td><td>2.4〜7.0 mg/dL</td></tr>
+      </table>
+      <div style="margin-top:10px;font-size:12px">
+        <div>半減期の長さ（目で見る）</div>
+        <div>RBP 0.5日<div class="bar" style="width:2.5%"></div></div>
+        <div>PA 2日<div class="bar" style="width:10%"></div></div>
+        <div>Tf 7日<div class="bar" style="width:35%"></div></div>
+        <div>Alb 20日<div class="bar" style="width:100%"></div></div>
+      </div>
+      <div class="hl hl-blue">並び順で覚える：RBP 半日 → PA 2日 → Tf 1週 → Alb 3週。短いほど「ここ数日の栄養」を映す。</div>
+      <div class="hl hl-amber">どの蛋白も<b>炎症</b>で下がる。炎症があるときは低値でも栄養不良と言い切れない。</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hd purple">免疫学的指標</div>
+    <div class="bd">
+      <p>低栄養では細胞性免疫・液性免疫ともに落ちる。中でも<b>末梢血総リンパ球数（TLC）</b>はスクリーニングに簡便で、栄養状態を鋭敏に映すとされる。ツベルクリン反応やリンパ球サブセットは、詳しく調べる必要があるときに行う。</p>
+      <table class="tbl" style="margin-top:8px">
+        <tr><th>項目</th><th>低栄養時</th><th>特徴</th></tr>
+        <tr><td class="l">末梢血総リンパ球数（TLC）</td><td><b style="color:var(--red)">減少（&lt;800/mm³）</b></td><td>ふだんの血算ですぐ出せる</td></tr>
+        <tr><td class="l">ツベルクリン反応</td><td>縮小（&lt;5mm）</td><td>測る人による差が大きい</td></tr>
+        <tr><td class="l">リンパ球幼若化反応</td><td>低下</td><td>刺激物質による差がある</td></tr>
+        <tr><td class="l">リンパ球サブセット</td><td>CD4/CD8比↓</td><td>CD8よりCD4のほうが目立って下がる</td></tr>
+      </table>
+      <div class="small" style="margin-top:6px">TLC＝白血球数 × リンパ球％ ÷ 100</div>
+      <div class="hl hl-amber">免疫の指標は、免疫状態そのものやステロイド・化学療法・放射線療法などで動く。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ③ 欠乏栄養素 -->
+<div class="tab" id="t2">
+  <input class="search" id="q" type="search" placeholder="逆引き：貧血、特殊ミルク、皮膚炎、VPA など">
+  <div class="chips" id="chips"></div>
+  <div id="list"></div>
+  <div class="small" style="margin-top:4px">このほか、Vit.A、ほかのVit.B群、Mn・Mo・Co・I・Crの欠乏症もある。</div>
+</div>
+
+<!-- ④ 診かた・注意点 -->
+<div class="tab" id="t3">
+  <div class="card">
+    <div class="hd green">診察と問診で見るところ</div>
+    <div class="bd">
+      <ul class="cl">
+        <li>皮膚（爪）・頭髪</li>
+        <li>身長・体重</li>
+        <li>消化器症状</li>
+        <li>口腔粘膜（口内炎・舌炎）</li>
+        <li>神経症状</li>
+        <li>易感染の病歴</li>
+        <li>運動発達遅滞</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hd red">指標ごとの注意点</div>
+    <div class="bd">
+      <div class="hl hl-red"><b>蛋白</b>：炎症の影響を受ける。</div>
+      <div class="hl hl-red"><b>免疫</b>：患者の免疫状態、ステロイド、化学療法、放射線療法などで左右される。</div>
+      <div class="hl hl-red"><b>血算・ビタミン・微量元素</b>：随伴症状と要因（食事・栄養経路・薬）を合わせて推し量るのが大事。補充するときは<b>入れすぎの副作用</b>に注意。</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hd amber">リスクの高い場面（表から拾い直し）</div>
+    <div class="bd">
+      <ul class="cl">
+        <li><b>経管栄養</b>：亜鉛・銅・セレン・カルニチン</li>
+        <li><b>特殊ミルク長期投与</b>：セレン・カルニチン・ビオチン</li>
+        <li><b>完全母乳栄養児</b>：Vit.D・Vit.K</li>
+        <li><b>未熟児</b>：Vit.D・Vit.E</li>
+        <li><b>抗てんかん薬</b>：葉酸・ビオチン（カルニチンはVPA）</li>
+        <li><b>鉄剤不応性の貧血</b>：亜鉛・銅・セレンを疑う</li>
+        <li><b>亜鉛の入れすぎ</b>は銅欠乏の原因になる</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ⑤ 暗記カード -->
+<div class="tab" id="t4">
+  <div class="seg" id="mode">
+    <button data-m="sx" aria-pressed="true">栄養素 → 症状</button>
+    <button data-m="cause" aria-pressed="false">栄養素 → 要因</button>
+    <button data-m="rev" aria-pressed="false">症状 → 栄養素</button>
+    <button data-m="hl" aria-pressed="false">半減期</button>
+  </div>
+  <div class="fc" id="fc"><div class="q" id="fq"></div><div class="t" id="ft"></div><div class="a" id="fa"></div></div>
+  <div class="btns"><button class="btn" id="bShow">答え</button><button class="btn pri" id="bNext">次へ</button></div>
+  <div class="small" id="fcount" style="margin-top:8px;text-align:center"></div>
+</div>
+
+<div class="footer">参考文献：yearnote／重症心身障害児マニュアル／小児臨床栄養マニュアル／内科雑誌 Vol.126(No.4) 低栄養における血算の異常／小児内科 Vol.41(No.9) やせ栄養不良の生化学的評価</div>
+
+<script>
+const N=[
+ {n:'鉄',c:'#b91c1c',blood:'小球性低色素性貧血',cause:'摂取不足、偏食、成長期の女性',sx:'<em>スプーン爪</em>、Plummer-Vinson症候群、異食症'},
+ {n:'亜鉛',c:'#7c3aed',blood:'<em>貧血（鉄剤不応性）</em>、ALP↓',cause:'摂取不足、<em>経管栄養</em>、銅の過剰摂取、キレート作用のある薬（利尿薬、アスピリンなど）',sx:'<em>味覚異常</em>、（アトピー性）<em>皮膚炎</em>、脱毛、低身長、<em>易感染性</em>、体重増加不良、性腺発育不全'},
+ {n:'銅',c:'#b45309',blood:'<em>貧血（鉄剤不応性）</em>、汎血球減少（<em>好中球</em>・PLT）、乳酸・ピルビン酸↑',cause:'<em>亜鉛の過剰摂取</em>、<em>経管栄養</em>、小腸切除',sx:'<em>kinky hair</em>、<em>色白</em>、<em>赤毛</em>、<em>易感染性</em>、痙攣、発達遅滞、低体温、結合織異常、哺乳力低下、筋緊張低下',memo:'手書きメモ（銅〜セレン欄の余白、カルニチン欄から矢印）：「〜ミキサー」と読める部分あり。前の行は読み取れず'},
+ {n:'セレン',c:'#0f766e',blood:'<em>大球性貧血（鉄剤不応性）</em>、CPK↑、T3↓',cause:'<em>特殊ミルク長期投与</em>、神経性食思不振症、<em>経管栄養</em>',sx:'<em>爪白色変化</em>、<em>脱毛</em>、<em>毛髪の変色</em>、<em>皮膚炎</em>、筋肉痛、<em>心筋炎（症）</em>'},
+ {n:'カルニチン',c:'#be185d',blood:'低ケトン性低血糖、高NH3血症',cause:'<em>特殊ミルク長期投与</em>、VPA、<em>経管栄養</em>、<em>ピボキシル基含有抗菌薬</em>長期投与',sx:'痙攣、Reye様症候群、ミオパチー、心筋症、運動発達遅滞'},
+ {n:'Vit B1',c:'#1d4ed8',blood:'乳酸アシドーシス',cause:'<em>糖分（飲料）過剰摂取</em>、偏食、利尿薬',sx:'Wernicke-Korsakoff症候群、<em>脚気</em>'},
+ {n:'葉酸',c:'#15803d',blood:'巨赤芽球性<em>貧血</em>',cause:'摂取不足、薬剤（<em>抗てんかん薬</em>、制酸薬）',sx:'食欲不振、<em>下痢</em>、口内炎、舌炎'},
+ {n:'Vit B6',c:'#2563eb',blood:'小球性低色素性<em>貧血</em>',cause:'イソニアジド（INH）投与',sx:'皮膚炎、痙攣、多発性末梢神経炎'},
+ {n:'ビオチン（Vit B7）',c:'#9333ea',blood:'代謝性アシドーシス、高NH3血症',cause:'<em>特殊ミルク長期投与</em>、抗てんかん薬、ビオチニダーゼ欠損症',sx:'<em>皮膚炎</em>、<em>脱毛</em>、<em>発達遅滞</em>、<em>筋緊張低下</em>、痙攣'},
+ {n:'Vit B12',c:'#dc2626',blood:'巨赤芽球性<em>貧血</em>',cause:'摂取不足、Crohn病',sx:'亜急性脊髄連合変性症、Hunter舌炎'},
+ {n:'Vit C',c:'#ea580c',blood:'低色素性<em>貧血</em>',cause:'野菜・果物の摂取不足',sx:'<em>壊血病</em>、創傷治癒遅延、骨形成不全'},
+ {n:'Vit D',c:'#ca8a04',blood:'ALP↑、P↓、Ca↓',cause:'未熟児、<em>完全母乳栄養児</em>',sx:'くる病（O脚、X脚）'},
+ {n:'Vit K',c:'#0891b2',blood:'<em>PIVKA-II</em>、PT・APTT↑',cause:'新生児、<em>完全母乳栄養児</em>、抗菌薬使用',sx:'出血傾向'},
+ {n:'Vit E',c:'#4d7c0f',blood:'溶血性<em>貧血</em>',cause:'未熟児、脂肪吸収障害',sx:'<em>運動失調</em>、筋力低下、網膜色素変性症'}
+];
+const CHIPS=['鉄剤不応性','貧血','経管栄養','特殊ミルク','母乳','未熟児','抗てんかん','VPA','皮膚炎','脱毛','痙攣','易感染','高NH3','アシドーシス','発達遅滞'];
+const strip=s=>s.replace(/<[^>]+>/g,'');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const markIn=(h,q)=>{if(!q)return h;const re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','g');return h.split(/(<[^>]+>)/).map(p=>p.startsWith('<')?p:p.replace(re,'<mark>$1</mark>')).join('')};
+let qv='',chip='';
+function render(){
+  const k=(qv||chip).trim();
+  const hits=N.filter(x=>!k||(x.n+strip(x.blood)+strip(x.cause)+strip(x.sx)+(x.memo||'')).includes(k));
+  document.getElementById('list').innerHTML=hits.length?hits.map(x=>`<div class="nu" style="--c:${x.c}"><h3>${markIn(x.n,k)}</h3>
+   <div class="row"><b class="lab">血算など</b><span>${markIn(x.blood,k)}</span></div>
+   <div class="row"><b class="lab">要因</b><span>${markIn(x.cause,k)}</span></div>
+   <div class="row"><b class="lab">随伴症状</b><span>${markIn(x.sx,k)}</span></div>${x.memo?`<div class="memo">✎ ${esc(x.memo)}</div>`:''}</div>`).join(''):'<div class="empty">該当なし</div>';
+}
+document.getElementById('chips').innerHTML=CHIPS.map(c=>`<button class="chip" data-c="${c}">${c}</button>`).join('');
+document.getElementById('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;chip=chip===b.dataset.c?'':b.dataset.c;qv='';document.getElementById('q').value='';document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.c===chip));render()};
+document.getElementById('q').oninput=e=>{qv=e.target.value;chip='';document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));render()};
+render();
+// タブ
+document.getElementById('nav').onclick=e=>{const b=e.target.closest('.tab-btn');if(!b)return;document.querySelectorAll('.tab-btn').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i==b.dataset.t));scrollTo(0,0);try{localStorage.setItem('teieiyo.tab',b.dataset.t)}catch(_){}};
+try{const t=localStorage.getItem('teieiyo.tab');if(t)document.querySelector(`.tab-btn[data-t="${t}"]`)?.click()}catch(_){}
+// 暗記カード
+const HL=[['アルブミン（Alb）','半減期 20日／基準 4.0〜5.0 g/dL'],['プレアルブミン（PA）','半減期 2日／基準 20〜42 mg/dL'],['トランスフェリン（Tf）','半減期 7日／基準 200〜400 mg/dL'],['レチノール結合蛋白（RBP）','半減期 0.5日／基準 2.4〜7.0 mg/dL。Alb製剤の影響をほとんど受けない'],['末梢血総リンパ球数（TLC）','低栄養で <800/mm³'],['ツベルクリン反応','低栄養で縮小（<5mm）']];
+const REV=[['スプーン爪','鉄'],['味覚異常','亜鉛'],['kinky hair・色白・赤毛','銅'],['爪白色変化・心筋炎（症）','セレン'],['低ケトン性低血糖・高NH3血症','カルニチン'],['脚気・Wernicke-Korsakoff','Vit B1'],['巨赤芽球性貧血＋抗てんかん薬','葉酸'],['INH投与＋痙攣・末梢神経炎','Vit B6'],['代謝性アシドーシス＋皮膚炎・脱毛','ビオチン'],['亜急性脊髄連合変性症・Hunter舌炎','Vit B12'],['壊血病','Vit C'],['くる病（O脚・X脚）','Vit D'],['PIVKA-II上昇・出血傾向','Vit K'],['溶血性貧血＋運動失調・網膜色素変性','Vit E'],['大球性で鉄剤不応性の貧血','セレン'],['汎血球減少（好中球↓）＋鉄剤不応性貧血','銅'],['鉄剤不応性貧血＋ALP↓','亜鉛']];
+let mode='sx',deck=[],i=0;
+function build(){
+  if(mode==='hl')deck=HL.map(([t,a])=>({q:'半減期と基準値は？',t,a}));
+  else if(mode==='rev')deck=REV.map(([t,a])=>({q:'足りない栄養素は？',t,a:`<b>${a}</b>`}));
+  else deck=N.map(x=>({q:mode==='sx'?'随伴症状と血算は？':'欠乏の要因は？',t:x.n,a:mode==='sx'?`${x.sx}<br><span class="small">血算など：${strip(x.blood)}</span>`:x.cause}));
+  for(let j=deck.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[deck[j],deck[r]]=[deck[r],deck[j]]}
+  i=0;show();
+}
+function show(){const d=deck[i];const fc=document.getElementById('fc');fc.classList.remove('open');document.getElementById('fq').textContent=d.q;document.getElementById('ft').textContent=d.t;document.getElementById('fa').innerHTML=d.a;document.getElementById('fcount').textContent=`${i+1} / ${deck.length}`}
+document.getElementById('fc').onclick=()=>document.getElementById('fc').classList.toggle('open');
+document.getElementById('bShow').onclick=()=>document.getElementById('fc').classList.add('open');
+document.getElementById('bNext').onclick=()=>{i=(i+1)%deck.length;if(i===0)build();else show()};
+document.getElementById('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;document.querySelectorAll('#mode button').forEach(x=>x.setAttribute('aria-pressed',x===b));build()};
+build();
+</script>
+<script data-mini-sw>(function(){if(!/\/tools\/[^/]*$/.test(location.pathname))return;var root=location.pathname.replace(/tools\/[^/]*$/,"");if("serviceWorker"in navigator)navigator.serviceWorker.register(root+"sw.js").catch(function(){});if(navigator.standalone===true&&window.top===window){addEventListener("DOMContentLoaded",function(){var a=document.createElement("a");a.href=root;a.textContent="\u2039 ミニ置き場";a.style.cssText="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;background:rgba(20,24,32,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;padding:10px 14px;border-radius:20px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.3)";document.body.appendChild(a)})}})()</script>
+</body>
+</html>
