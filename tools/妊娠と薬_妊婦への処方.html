@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>妊娠と薬（妊婦への処方）</title>
+<meta name="mini-category" content="other">
+<meta name="mini-desc" content="救急外来で「妊娠しているんですが…」と言われたとき用。妊娠週数を入れると時期（全か無か・器官形成期・胎児毒性期）と注意する薬が出る。ベースラインリスク、薬効別のよく使う薬／避ける薬、Key Points">
+<style>
+:root{--bg:#eef2f7;--card:#fff;--border:#dde3ec;--text:#1a202c;--muted:#64748b;--primary:#1e3a5f;--mid:#254d80;--light:#3468a8;
+--red:#b91c1c;--red-bg:#fef2f2;--red-bd:#fca5a5;--amber:#92400e;--amber-bg:#fffbeb;--amber-bd:#fcd34d;--blue:#1d4ed8;--blue-bg:#eff6ff;--blue-bd:#93c5fd;
+--green:#166534;--green-bg:#f0fdf4;--green-bd:#86efac;--purple:#5b21b6;--purple-bg:#f5f3ff;--purple-bd:#c4b5fd;--shadow:0 1px 4px rgba(0,0,0,.07)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP','Meiryo',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;padding-bottom:env(safe-area-inset-bottom)}
+.header{background:linear-gradient(135deg,#1e3a5f 0%,#2d5a9e 60%,#1e4e9e 100%);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;box-shadow:0 3px 12px rgba(0,0,0,.2)}
+.header h1{font-size:18px;font-weight:800}
+.header .sub{font-size:11px;opacity:.8}
+.tab-nav{position:sticky;top:0;z-index:5;background:var(--mid);display:flex;overflow-x:auto;scrollbar-width:none}
+.tab-nav::-webkit-scrollbar{display:none}
+.tab-btn{padding:10px 13px;color:rgba(255,255,255,.65);background:none;border:none;border-bottom:3px solid transparent;white-space:nowrap;font:inherit;font-size:13px;cursor:pointer;flex-shrink:0}
+.tab-btn.active{color:#fff;border-bottom-color:#5ef07a;background:rgba(255,255,255,.12);font-weight:700}
+.tab{display:none;padding:12px 12px 28px;max-width:900px;margin:0 auto}
+.tab.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:11px}
+.hd{padding:7px 11px;font-weight:700;font-size:13px}
+.hd.red{background:var(--red-bg);color:var(--red);border-bottom:1px solid var(--red-bd)}
+.hd.amber{background:var(--amber-bg);color:var(--amber);border-bottom:1px solid var(--amber-bd)}
+.hd.blue{background:var(--blue-bg);color:var(--blue);border-bottom:1px solid var(--blue-bd)}
+.hd.green{background:var(--green-bg);color:var(--green);border-bottom:1px solid var(--green-bd)}
+.hd.purple{background:var(--purple-bg);color:var(--purple);border-bottom:1px solid var(--purple-bd)}
+.hd.dark{background:var(--primary);color:#fff}
+.bd{padding:9px 11px}
+.hl{padding:6px 9px;border-radius:4px;margin:5px 0;border-left:3px solid}
+.hl-red{background:var(--red-bg);border-color:#dc2626;color:#7f1d1d}
+.hl-amber{background:var(--amber-bg);border-color:#b45309;color:#78350f}
+.hl-blue{background:var(--blue-bg);border-color:#2563eb;color:#1e3a8a}
+.hl-green{background:var(--green-bg);border-color:#16a34a;color:#14532d}
+.cl{list-style:none}
+.cl li{padding:4px 0 4px 15px;border-bottom:1px solid #f1f5f9;position:relative}
+.cl li:last-child{border-bottom:none}
+.cl li::before{content:'▸';position:absolute;left:0;color:var(--light);font-size:10px;top:7px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{background:var(--primary);color:#fff;padding:6px;font-weight:600;font-size:12px}
+.tbl td{padding:6px;border:1px solid var(--border);vertical-align:middle}
+.tbl td.n{text-align:center;white-space:nowrap;font-weight:700}
+.tbl tr:nth-child(even) td{background:#f8fafc}
+.tbl tr.hit td{background:var(--red-bg);color:var(--red);font-weight:700}
+.big{font-size:26px;font-weight:900;color:var(--red)}
+.small{font-size:12px;color:var(--muted)}
+.disc{background:var(--amber-bg);border:1px solid var(--amber-bd);color:var(--amber);border-radius:8px;padding:8px 11px;font-size:12.5px;margin-bottom:11px}
+/* 週数 */
+.wk{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wk input[type=number]{width:5.2em;padding:8px;font:inherit;font-size:20px;font-weight:800;text-align:center;border:1px solid var(--border);border-radius:8px}
+.wk input[type=range]{flex:1;min-width:160px}
+.phase{border-radius:8px;padding:10px 12px;margin-top:10px;border:2px solid var(--c);background:#fff}
+.phase h3{font-size:17px;color:var(--c)}
+.phase .when{font-size:12px;color:var(--muted)}
+.tl{display:flex;height:30px;border-radius:6px;overflow:hidden;margin:10px 0 4px;font-size:11px;font-weight:700;color:#fff;position:relative}
+.tl div{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1}
+.tl .ptr{position:absolute;top:-4px;bottom:-4px;width:3px;background:#111;border-radius:2px;transition:left .15s}
+.tlx{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted)}
+.flag{display:flex;gap:7px;padding:6px 0;border-top:1px dashed #e5e9f0;font-size:13.5px}
+.flag:first-child{border-top:none}
+.flag b.k{flex-shrink:0;font-size:11px;border-radius:4px;padding:1px 6px;height:fit-content;margin-top:2px;color:#fff}
+.k-ng{background:#b91c1c}.k-ca{background:#b45309}.k-ok{background:#166534}
+/* 薬効別 */
+.search{width:100%;padding:10px 12px;font:inherit;font-size:15px;border:1px solid var(--border);border-radius:8px;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.chip{border:1px solid var(--blue-bd);background:var(--blue-bg);color:var(--blue);border-radius:16px;padding:4px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+.chip.on{background:var(--blue);color:#fff}
+.dg{background:#fff;border:1px solid var(--border);border-radius:8px;margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden}
+.dg>h3{background:var(--mid);color:#fff;font-size:15px;padding:7px 11px}
+.sec{padding:7px 11px;border-top:1px solid #eef1f5}
+.sec .lab{font-size:12px;font-weight:800;margin-bottom:2px}
+.sec.ok .lab{color:var(--green)}.sec.ng .lab{color:var(--red)}.sec.ca .lab{color:var(--amber)}.sec.nt .lab{color:var(--muted)}
+.sec.ng{background:#fffafa}
+.it{padding:3px 0}
+.it b{font-size:14px}
+.it .ex{font-size:12.5px;color:#334155}
+.it .why{font-size:12.5px;color:var(--red)}
+mark{background:#fde68a;border-radius:2px;padding:0 1px}
+.empty{text-align:center;color:var(--muted);padding:20px}
+.bars div{display:grid;grid-template-columns:9.5em 1fr 4.2em;gap:6px;align-items:center;font-size:12.5px;padding:2px 0}
+.bars i{display:block;height:12px;border-radius:3px;background:linear-gradient(90deg,#3468a8,#93c5fd)}
+.bars .rx i{background:linear-gradient(90deg,#b91c1c,#fca5a5)}
+.footer{background:var(--primary);color:rgba(255,255,255,.6);text-align:center;padding:10px;font-size:11px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>🤰 妊娠と薬（妊婦への処方）</h1>
+  <div class="sub">救急外来で「妊娠しているんですが…」と言われたとき：時期・ベースラインリスク・薬効別の選び方</div>
+</div>
+<div class="tab-nav" id="nav">
+  <button class="tab-btn active" data-t="0">① 週数で見る</button>
+  <button class="tab-btn" data-t="1">② 薬効別</button>
+  <button class="tab-btn" data-t="2">③ リスクの大きさ</button>
+  <button class="tab-btn" data-t="3">④ Key Points</button>
+  <button class="tab-btn" data-t="4">⑤ 調べ先</button>
+</div>
+
+<!-- ① 週数で見る -->
+<div class="tab active" id="t0">
+  <div class="disc">※実際の処方に際しては指導医や産婦人科医と協議の上、行ってください。</div>
+  <div class="card">
+    <div class="hd dark">妊娠週数を入れる</div>
+    <div class="bd">
+      <div class="wk">
+        <input type="number" id="wkN" min="0" max="41" value="5" inputmode="numeric" aria-label="妊娠週数"><span>週</span>
+        <input type="range" id="wkR" min="0" max="41" value="5" aria-label="妊娠週数スライダー">
+      </div>
+      <div class="tl" id="tl">
+        <div style="width:9.76%;background:#64748b">全か無</div>
+        <div style="width:9.76%;background:#b91c1c">器官形成</div>
+        <div style="width:9.76%;background:#d97706">形成後半</div>
+        <div style="width:70.72%;background:#2563eb">胎児毒性に注意する時期</div>
+        <span class="ptr" id="ptr"></span>
+      </div>
+      <div class="tlx"><span>0</span><span>4</span><span>8</span><span>12</span><span>15</span><span>28</span><span>40週</span></div>
+      <div id="phase"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hd blue">3つの時期（まとめ）</div>
+    <div class="bd">
+      <table class="tbl" id="phTbl">
+        <tr><th>時期</th><th>週数</th><th>影響</th></tr>
+        <tr data-a="0" data-b="3"><td class="n">全か無か<br>All or none</td><td class="n">受精前〜<br>妊娠3週末</td><td>影響が大きければ流産、小さければ修復。形態異常（奇形）や胎児機能障害は起きないと考えられる</td></tr>
+        <tr data-a="4" data-b="7"><td class="n">器官形成期<br>（催奇形性）</td><td class="n">妊娠4週〜<br>7週末</td><td>中枢神経・心臓・目・手足など重要な器官ができる。<b>薬剤や放射線の影響を最も敏感に受ける</b>。主要な形態異常</td></tr>
+        <tr data-a="8" data-b="11"><td class="n">器官形成期<br>（後半）</td><td class="n">妊娠8週〜<br>11週末</td><td>手足の指や性器など細かい部分ができる。大きな形態異常は起こさないが、小さな形態異常は起こりうる</td></tr>
+        <tr data-a="12" data-b="41"><td class="n">胎児毒性</td><td class="n">妊娠12週〜<br>出生前</td><td>胎盤を移行する低分子化合物やIgG製剤は高濃度で移行する。胎児機能障害と多少の形態異常</td></tr>
+      </table>
+      <div class="small" style="margin-top:6px">妊娠の成立（28日周期）：月経周期14日目に排卵 → 受精 → 桑実胚 → 胚盤胞 → 着床（受精後7日）。妊娠判定キット（尿中hCG）は<b>妊娠4週頃（月経予定日）</b>から陽性になる。つまり、妊娠に気づく頃にはもう器官形成期に入っている。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ② 薬効別 -->
+<div class="tab" id="t1">
+  <div class="disc">※実際の処方に際しては指導医や産婦人科医と協議の上、行ってください。添付文書の記載は資料作成時点のもの。処方前に最新の添付文書で確認。</div>
+  <input class="search" id="q" type="search" placeholder="薬の名前・症状で探す（例：ロキソ、便秘、花粉症）">
+  <div class="chips" id="chips"></div>
+  <div id="drugs"></div>
+</div>
+
+<!-- ③ リスクの大きさ -->
+<div class="tab" id="t2">
+  <div class="card">
+    <div class="hd red">先天性疾患の頻度（ベースラインリスク）</div>
+    <div class="bd">
+      <p>胎児の<span class="big">約5%</span>は、何らかの先天性疾患をもって生まれてくる。</p>
+      <p>うち生命や生活に支障が出うる重篤なものは<b style="color:var(--red)">約1〜2%</b>。</p>
+      <ul class="cl" style="margin-top:6px">
+        <li>成長にまったく影響しないもの</li>
+        <li>出生前に診断して早く治療すれば問題なく育つもの</li>
+        <li>現時点で治療法のないもの</li>
+        <li>長期生存が期待できない重篤なもの</li>
+      </ul>
+      <div class="hl hl-amber">「その薬の影響さえなければ、赤ちゃんは全く問題なく生まれてくるのか？」→ そうではない。薬を飲んでいなくても約5%に何らかの先天性疾患がある。</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hd blue">先天性疾患の原因（Brent 2004）</div>
+    <div class="bd">
+      <div class="bars">
+        <div><span>原因不明</span><i style="width:70%"></i><b>65-75%</b></div>
+        <div><span>遺伝性</span><i style="width:20%"></i><b>15-25%</b></div>
+        <div><span>母体要因<br><small class="small">飲酒・喫煙・糖尿病・内分泌障害など</small></span><i style="width:4%"></i><b>4%</b></div>
+        <div><span>感染<br><small class="small">風疹・トキソプラズマ・梅毒など</small></span><i style="width:3%"></i><b>3%</b></div>
+        <div><span>子宮内の機械的要因<br><small class="small">子宮内環境・臍帯の異常など</small></span><i style="width:1.5%"></i><b>1-2%</b></div>
+        <div class="rx"><span>化学物質・<b style="color:var(--red)">医薬品</b>・放射線・高温</span><i style="width:1%"></i><b style="color:var(--red)">&lt;1%</b></div>
+      </div>
+      <div class="hl hl-red">化学物質や薬剤が原因と考えられる先天性疾患は<b>1%未満</b>。全体でみると、薬剤は<b>0.03%程度</b>。</div>
+      <div class="small">Brent RL. Environmental causes of human congenital malformations. Pediatrics. 2004;113:957-968.</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hd amber">添付文書の「妊婦への投与」の読み方</div>
+    <div class="bd">
+      <p>ほとんどの添付文書の記載は次のどれか。</p>
+      <ul class="cl">
+        <li>投与しないこと</li>
+        <li>投与しないことが望ましい</li>
+        <li>治療上の有益性が上回る場合のみ（<b>有益性投与</b>）</li>
+        <li>妊婦・産婦・授乳婦についての記載なし</li>
+      </ul>
+      <div class="hl hl-amber">よくある文章「妊娠中の投与に関する安全性は確立していない」→ これだけで「薬はほとんど使えない」とはならない。記載からは投与してよいか悪いかの判断が難しく、<b>個別の判断が必要</b>。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ④ Key Points -->
+<div class="tab" id="t3">
+  <div class="card">
+    <div class="hd dark">Key Points</div>
+    <div class="bd">
+      <ul class="cl">
+        <li>受精後2週間（<b>妊娠3週6日まで</b>）は全か無かの時期。薬やX線の影響を受けた場合は流産になり、妊娠が続いていれば影響は完全に修復される。</li>
+        <li>先天異常は形態異常と胎児機能障害に分けられる。形態異常は<b>妊娠14週未満</b>に起きることがほとんど。</li>
+        <li><b>妊娠4〜7週</b>は薬の影響を最も受ける器官形成期だが、この時期にはまだ形態異常を超音波で確認できない。</li>
+        <li>妊娠15週以降の服薬では、<b>胎児毒性</b>や<b>新生児薬物離脱症候群</b>、<b>神経発達異常</b>などの胎児機能障害を考える。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hd green">説明するときの材料</div>
+    <div class="bd">
+      <ul class="cl">
+        <li>器官形成期に薬を飲んだり、X線検査を受けたりしたからといって、<b>必ず赤ちゃんに悪い影響が出るわけではない</b>。</li>
+        <li>薬を使っていなくても、約5%の赤ちゃんに何らかの先天性疾患がある。薬が原因のものは全体の0.03%程度。</li>
+        <li>喘息のように、病気そのものの管理がうまくいかないことが赤ちゃんのリスクになる場合がある（例：喘息合併妊娠では早産・周産期死亡・低出生体重児・妊娠高血圧症候群が増え、重症ほど高い）。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ⑤ 調べ先 -->
+<div class="tab" id="t4">
+  <div class="card">
+    <div class="hd blue">参考になる情報源</div>
+    <div class="bd">
+      <ul class="cl">
+        <li><b>メーカー情報</b>：医薬品添付文書</li>
+        <li><b>書籍</b>：『妊娠と授乳』</li>
+        <li><b>書籍</b>：『薬局』2015 Vol.66 No.1 特集 妊婦の薬物治療管理</li>
+        <li><b>書籍</b>：『母乳とくすりハンドブック』</li>
+        <li><b>書籍</b>：『Medications and Mothers' Milk』</li>
+        <li><b>書籍</b>：『Drugs in Pregnancy and Lactation』</li>
+        <li><b>インターネット</b>：妊娠と薬情報センター</li>
+        <li><b>インターネット</b>：LactMed（授乳中の薬）</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hd purple">元にした資料</div>
+    <div class="bd small">
+      講義スライド「妊娠と薬」の内容を、妊婦への処方の観点で並べ替えたもの。スライド内の出典：産婦人科研修の必修知識2016-2018（p128, p129, p343）、産婦人科診療ガイドライン産科編2017（CQ009, CQ104-1, CQ605）、Brent RL. Pediatrics 2004。数字や添付文書の記載は当時のもの。
+    </div>
+  </div>
+</div>
+
+<div class="footer">妊娠と薬（妊婦への処方）・ミニ置き場</div>
+
+<script>
+// タブ
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('.tab-btn');if(!b)return;
+  document.querySelectorAll('.tab-btn').forEach(x=>x.classList.toggle('active',x===b));
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',String(i)===b.dataset.t));scrollTo(0,0)});
+
+// ===== 週数 =====
+const PH=[
+ {a:0,b:3,c:'#475569',n:'全か無かの時期（All or none）',w:'受精前〜妊娠3週末（受精後2週間）',
+  t:'薬剤やX線の影響で、形態異常や胎児機能障害を起こすことはないと考えられる。影響が大きければ妊娠に至らないか流産、小さければ修復されて正常に発生が続く。'},
+ {a:4,b:7,c:'#b91c1c',n:'器官形成期（催奇形性に最も注意）',w:'妊娠4週〜7週末',
+  t:'中枢神経・心臓・目・手足など重要な器官ができる時期。薬剤や放射線の影響を最も敏感に受ける。ただし、この時期に薬を飲んだからといって必ず悪影響が出るわけではない。この時期の形態異常はまだ超音波で確認できない。'},
+ {a:8,b:11,c:'#d97706',n:'器官形成期の後半',w:'妊娠8週〜11週末',
+  t:'手足の指や性器など細かい部分ができる時期。大きな形態異常は起こさないが、小さな形態異常は起こりうる。'},
+ {a:12,b:14,c:'#2563eb',n:'胎児毒性に注意する時期（前半）',w:'妊娠12週〜14週',
+  t:'胎盤を移行する低分子化合物やIgG製剤は高濃度で移行する。形態異常は妊娠14週未満に起きることがほとんどなので、多少の形態異常の可能性はまだ残る。'},
+ {a:15,b:41,c:'#1d4ed8',n:'胎児毒性に注意する時期',w:'妊娠15週〜出生前',
+  t:'形態異常より、胎児毒性・新生児薬物離脱症候群・神経発達異常などの胎児機能障害を考える。'}
+];
+// 週数ごとに気をつける薬（スライドに週数の記載があるもの）
+const WF=[
+ {a:0,b:41,k:'ng',t:'<b>風疹ワクチン</b>（弱毒生ワクチン）：妊娠中の接種は不可。'},
+ {a:0,b:41,k:'ng',t:'<b>ミソプロストール</b>：強い子宮収縮作用があるため禁忌。'},
+ {a:0,b:41,k:'ng',t:'<b>ジクロフェナク・インドメタシン</b>：添付文書上、妊娠週数に関わらず禁忌。'},
+ {a:0,b:41,k:'ng',t:'<b>アミノグリコシド系</b>（胎児の聴覚障害・めまい）、<b>キノロン系</b>（胎児の軟骨形成不全）：原則投与禁忌。状況によっては有益性投与の可能性も。'},
+ {a:0,b:41,k:'ng',t:'<b>テトラサイクリン系</b>：胎児の骨格発育不全、歯牙の着色（妊娠中期〜末期）。原則投与禁忌。'},
+ {a:28,b:41,k:'ng',t:'<b>ロキソプロフェン</b>：添付文書上、妊娠28週0日以降は禁忌。<b>NSAIDsの外用薬</b>も妊娠28週0日以降は禁忌。'},
+ {a:0,b:27,k:'ca',t:'<b>NSAIDs</b>（ロキソプロフェンなど）：胎児の動脈管に影響（早期閉鎖・出生後の開存）、羊水過少などのリスク。使用には十分な検討が必要。'},
+ {a:28,b:41,k:'ca',t:'<b>アセトアミノフェン</b>：妊娠後期に投与すると、胎児に動脈管収縮を起こす可能性。大量の長期投与は避け、必要時のみ。'},
+ {a:0,b:27,k:'ok',t:'<b>アセトアミノフェン</b>：解熱鎮痛の第一選択。大量の長期投与は避け、必要時のみ。'},
+ {a:0,b:41,k:'ok',t:'<b>インフルエンザワクチン</b>（不活化）：妊婦にも投与可能、接種すべき。'}
+];
+const wkN=document.getElementById('wkN'),wkR=document.getElementById('wkR');
+function setWk(v){v=Math.max(0,Math.min(41,parseInt(v)||0));wkN.value=v;wkR.value=v;
+  const p=PH.find(x=>v>=x.a&&v<=x.b);
+  document.getElementById('ptr').style.left=`calc(${Math.min(v,40.5)/41*100}% - 1px)`;
+  const fl=WF.filter(f=>v>=f.a&&v<=f.b).sort((x,y)=>({ng:0,ca:1,ok:2}[x.k]-{ng:0,ca:1,ok:2}[y.k]));
+  const lab={ng:'避ける',ca:'注意',ok:'使える'};
+  document.getElementById('phase').innerHTML=`<div class="phase" style="--c:${p.c}"><h3>${v}週：${p.n}</h3><div class="when">${p.w}</div><p style="margin-top:4px">${p.t}</p></div>
+   <div class="card" style="margin-top:10px"><div class="hd amber">この週数で特に気をつける薬</div><div class="bd">${fl.map(f=>`<div class="flag"><b class="k k-${f.k}">${lab[f.k]}</b><span>${f.t}</span></div>`).join('')}
+   <div class="small" style="margin-top:4px">ここに出るのはスライドに週数の記載がある薬だけ。ほかは「② 薬効別」で。</div></div></div>`;
+  document.querySelectorAll('#phTbl tr[data-a]').forEach(r=>r.classList.toggle('hit',v>=+r.dataset.a&&v<=+r.dataset.b));
+}
+wkN.addEventListener('input',()=>setWk(wkN.value));wkR.addEventListener('input',()=>setWk(wkR.value));setWk(5);
+
+// ===== 薬効別 =====
+const D=[
+ {g:'解熱・鎮痛薬',kw:'熱 発熱 痛み 頭痛 腹痛 カロナール ロキソニン ボルタレン',
+  ok:[{n:'アセトアミノフェン',why:'大量の長期投与は避け、必要時のみ使う。妊娠後期に投与すると胎児に動脈管収縮を起こす可能性がある。'}],
+  ca:[{n:'NSAIDs',ex:'ロキソプロフェンナトリウム水和物、ジクロフェナクナトリウム、インドメタシンナトリウム など',why:'胎児の動脈管に影響（早期閉鎖・出生後の開存）。羊水過少などのリスク。'}],
+  note:['添付文書上：ロキソプロフェン → 妊娠28週0日以降は禁忌','添付文書上：ジクロフェナク、インドメタシン → 妊娠週数に関わらず禁忌','外用薬：使われることもあるが、妊娠28週0日以降は禁忌']},
+ {g:'抗菌薬',kw:'感染 抗生剤 抗生物質 膀胱炎 肺炎 サワシリン フロモックス クラリス ジスロマック ミノマイシン クラビット',
+  ok:[{n:'ペニシリン系',ex:'アンピシリンナトリウム、ピペラシリンナトリウム など'},{n:'セフェム系',ex:'セフカペンピボキシル塩酸塩水和物、セファゾリンナトリウム など'},{n:'マクロライド系',ex:'アジスロマイシン水和物、クラリスロマイシン など'},{n:'その他',ex:'クリンダマイシン塩酸塩、メロペネム水和物も禁忌ではない'}],
+  ng:[{n:'テトラサイクリン系',why:'胎児の骨格発育不全、歯牙の着色（妊娠中期〜末期）'},{n:'アミノグリコシド系',why:'胎児の聴覚障害、めまい（第8脳神経障害）'},{n:'キノロン・ニューキノロン系',why:'胎児の軟骨形成不全'}],
+  note:['避けるべき薬は原則投与禁忌。ただし状況によっては有益性投与の可能性もある']},
+ {g:'インフルエンザ（ワクチン・治療薬）',kw:'インフルエンザ タミフル イナビル リレンザ ラピアクタ 予防接種',
+  ok:[{n:'インフルエンザワクチン',ex:'不活化ワクチン（病原性なし）',why:'妊婦にも投与可能、接種すべき。添加物（チメロサール）は胎児に影響ないとの報告あり。'},
+      {n:'【内服】オセルタミビルリン酸塩',ex:'使用歴が多く、現時点で催奇形性の報告なし'},{n:'【吸入】ザナミビル水和物、ラニナミビルオクタン酸エステル水和物'},{n:'【点滴】ペラミビル水和物',ex:'治療時のみ'}],
+  note:['予防・治療薬はヒトでの催奇形性・胎児毒性の情報が少ない']},
+ {g:'風疹ワクチン',kw:'風疹 ワクチン 予防接種 生ワクチン MR',
+  ng:[{n:'風疹ワクチン',ex:'弱毒生ワクチン',why:'妊娠中の接種は不可'}],
+  note:['産褥期はいつでも接種可能','妊娠していない女性には、接種後2か月間の避妊を指導する','接種後に妊娠が分かったり避妊に失敗したりしても、これまで世界的に風疹ワクチンによる先天性風疹症候群の報告はない']},
+ {g:'整腸剤・止瀉剤・下剤',kw:'便秘 下痢 マグミット 酸化マグネシウム ラキソベロン アローゼン ロペミン',
+  ok:[{n:'酸化マグネシウム'},{n:'大腸刺激性下剤',ex:'ピコスルファートナトリウム水和物、ビサコジル など'},{n:'腸運動抑制薬',ex:'ロペラミド塩酸塩'}],
+  ca:[{n:'大腸刺激性下剤の大量投与',why:'子宮収縮を起こすため注意が必要'}],
+  note:['上記の薬は催奇形性がなく安全と考えられている','妊娠中に便秘になりやすい理由：妊娠初期は胎盤から出るプロゲステロンが腸の平滑筋に作用して蠕動を抑える。中期・後期は大きくなった子宮が腸を圧迫する']},
+ {g:'抗アレルギー薬',kw:'花粉症 鼻炎 じんましん 蕁麻疹 かゆみ アレルギー ジルテック ザイザル クラリチン アレグラ シングレア キプレス インタール',
+  ok:[{n:'第二世代ヒスタミンH1受容体拮抗薬'},{n:'メディエーター遊離抑制薬'},{n:'ロイコトリエン受容体拮抗薬'},{n:'トロンボキサンA2阻害薬'}],
+  note:['添付文書上は多くが有益性投与','セチリジン塩酸塩、レボセチリジン塩酸塩、ロラタジン、クロモグリク酸ナトリウムは、ヒトでの安全性情報がある','授乳中：上の4剤に加え、フェキソフェナジン塩酸塩、ザフィルルカスト、モンテルカストナトリウムも使用可能']},
+ {g:'気管支喘息治療薬',kw:'喘息 ぜんそく 吸入 フルタイド パルミコート オルベスコ アドエア シムビコート',
+  ok:[{n:'吸入ステロイド薬',ex:'フルチカゾンプロピオン酸エステル、ブデソニド、シクレソニド など'},{n:'吸入ステロイド薬・β2刺激薬配合剤',ex:'サルメテロールキシナホ酸塩／フルチカゾンプロピオン酸エステル、ブデソニド／ホルモテロールフマル酸塩水和物 など'}],
+  note:['喘息合併妊娠では早産・周産期死亡・低出生体重児・妊娠高血圧症候群などが増え、重症ほどリスクが高い','母体の喘息管理が適切なら周産期リスクを最小限にできる → 妊娠中も妊娠していない時と同じ管理が勧められる']},
+ {g:'消化性潰瘍治療薬',kw:'胃 胃痛 胃もたれ 胸やけ 潰瘍 ガスター タケプロン ネキシウム パリエット ムコスタ アルサルミン サイトテック',
+  ok:[{n:'H2受容体拮抗薬',ex:'ファモチジン、シメチジン など'},{n:'プロトンポンプ阻害薬（PPI）',ex:'オメプラゾール、ラベプラゾールナトリウム、ランソプラゾール など'},{n:'その他',ex:'テプレノン、レバミピド、スクラルファート水和物 など'}],
+  ng:[{n:'プロスタグランジンE1誘導体（ミソプロストール）',why:'強い子宮収縮作用があるため禁忌'}],
+  note:['まずは吸収されないスクラルファート水和物などを使い、症状が軽くならなければH2受容体拮抗薬やPPIを使う']}
+];
+const LAB={ok:['ok','よく使われる薬'],ca:['ca','使用に十分な検討を要する薬'],ng:['ng','避けるべき薬'],note:['nt','メモ']};
+let cur='すべて';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function hi(s,q){s=esc(s);if(!q)return s;const i=s.toLowerCase().indexOf(q.toLowerCase());return i<0?s:s.slice(0,i)+'<mark>'+s.slice(i,i+q.length)+'</mark>'+s.slice(i+q.length)}
+function txt(d){return [d.g,d.kw,...['ok','ca','ng'].flatMap(k=>(d[k]||[]).flatMap(x=>[x.n,x.ex||'',x.why||''])),...(d.note||[])].join(' ')}
+function renderDrugs(){const q=document.getElementById('q').value.trim();
+  const list=D.filter(d=>(cur==='すべて'||d.g===cur)&&(!q||txt(d).toLowerCase().includes(q.toLowerCase())));
+  document.getElementById('drugs').innerHTML=list.length?list.map(d=>`<div class="dg"><h3>${esc(d.g)}</h3>${['ok','ca','ng'].filter(k=>d[k]).map(k=>`<div class="sec ${LAB[k][0]}"><div class="lab">${LAB[k][1]}</div>${d[k].map(x=>`<div class="it"><b>${hi(x.n,q)}</b>${x.ex?`<div class="ex">${hi(x.ex,q)}</div>`:''}${x.why?`<div class="${k==='ok'?'ex':'why'}">${hi(x.why,q)}</div>`:''}</div>`).join('')}</div>`).join('')}${d.note?`<div class="sec nt"><div class="lab">${LAB.note[1]}</div><ul class="cl">${d.note.map(n=>`<li>${hi(n,q)}</li>`).join('')}</ul></div>`:''}</div>`).join(''):'<div class="empty">見つかりません。スライドにない薬は「⑤ 調べ先」で確認を。</div>';
+}
+document.getElementById('chips').innerHTML=['すべて',...D.map(d=>d.g)].map(g=>`<button class="chip${g===cur?' on':''}" data-g="${esc(g)}">${esc(g)}</button>`).join('');
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.g;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));renderDrugs()});
+document.getElementById('q').addEventListener('input',renderDrugs);
+renderDrugs();
+</script>
+<script data-mini-sw>(function(){if(!/\/tools\/[^/]*$/.test(location.pathname))return;var root=location.pathname.replace(/tools\/[^/]*$/,"");if("serviceWorker"in navigator)navigator.serviceWorker.register(root+"sw.js").catch(function(){});if(navigator.standalone===true&&window.top===window){addEventListener("DOMContentLoaded",function(){var a=document.createElement("a");a.href=root;a.textContent="\u2039 ミニ置き場";a.style.cssText="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;background:rgba(20,24,32,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;padding:10px 14px;border-radius:20px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.3)";document.body.appendChild(a)})}})()</script>
+</body>
+</html>
