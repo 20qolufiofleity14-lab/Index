@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="mini-category" content="blood">
+<meta name="mini-title" content="先天性メトヘモグロビン血症（HbM症候群）">
+<meta name="mini-desc" content="酸素で上がらないSpO₂低下の考え方、HbM・酵素欠乏・後天性の見分け、避ける薬（エムラ禁忌）、家族への説明、日児誌2026の2例の経過、メチレンブルーの用量">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>先天性メトヘモグロビン血症（HbM症候群）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12171b);--ink:light-dark(#14212b,#e6ebee);--mute:light-dark(#5b6872,#9aa7b0);--line:light-dark(#d9dfe3,#2c363d);--panel:light-dark(#f3f6f7,#1a2126);--hi:light-dark(#c4302b,#ff7a6e);--lo:light-dark(#1d58a6,#7fb0ff);--ok:light-dark(#3f5f4a,#9cc7a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;font-weight:700;line-height:1.25;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,4.6vw,46px)}h2{font-size:clamp(22px,2.6vw,28px);margin-top:.2em}h3{font-size:18px;margin-top:1.4em}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.band+.band{border-top:1px solid var(--line)}
+p{margin:.4em 0 .9em;max-width:72ch}.mute{color:var(--mute);font-size:14px}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{border-color:var(--ink)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:17px}
+.keys{display:grid;gap:10px;margin:16px 0 0;padding:0;list-style:none}
+.keys li{padding:12px 14px;background:var(--panel);border-radius:10px}
+.keys b{font-family:"Zen Kaku Gothic New",sans-serif}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+figure{margin:0}figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.hi{color:var(--hi);font-weight:600}.lo{color:var(--lo);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:center;vertical-align:top}
+th{font-weight:600;font-size:13.5px;color:var(--mute);background:var(--panel)}
+td:first-child,th:first-child{text-align:left}
+tr.key td{background:light-dark(#fff8f2,#211a16)}
+.scroll{overflow-x:auto}pre{overflow-x:auto}
+.crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin-top:0}
+.card ul{margin:.3em 0;padding-left:1.2em}
+.tree{display:grid;gap:12px;margin-top:16px}
+.node{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel)}
+.node .q{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:17px}
+.br{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:10px}
+.br>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.br .if{font-size:13.5px;color:var(--mute)}
+.br .then{font-weight:600;margin-top:4px}
+.stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(max-width:700px){.stage{grid-template-columns:minmax(0,1fr)}}
+.stage>div{border-top:4px solid var(--ink);padding:10px 2px}
+.stage .n{font-family:"Zen Kaku Gothic New";font-weight:700}
+.note{border-left:3px solid var(--hi);padding:6px 14px;margin:14px 0;background:var(--panel);border-radius:0 8px 8px 0}
+.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--lo);outline-offset:2px}
+.tmpl td,.tmpl th{text-align:left;white-space:nowrap}.tmpl td.e{min-width:64px}
+ol.src{padding-left:1.3em;font-size:14px}ol.src li{margin:.4em 0}
+a{color:var(--lo)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.draw path.ln{animation:d .9s ease-out}@keyframes d{from{opacity:0}}}
+
+details{border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin:10px 0}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+summary:focus-visible{outline:3px solid var(--lo);outline-offset:2px}
+.chart{max-width:560px}.chart svg{display:block;width:100%;height:auto}
+.chart text{font:12px "Noto Sans JP",system-ui,sans-serif;fill:var(--ink)}.chart .m{fill:var(--mute)}
+.stack td,.stack th{text-align:left}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:16px}
+.tag{font-size:12.5px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:1px 8px;white-space:nowrap}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="scroll" aria-label="目次">
+<a href="#find">気づき方</a><a href="#type">型の見分け</a><a href="#avoid">避ける薬</a><a href="#care">フォローと説明</a><a href="#cases">2例の経過</a><a href="#why">なぜSpO₂が下がるか</a><a href="#acq">後天性の治療</a><a href="#quiz">確認問題</a><a href="#src">出典</a>
+</nav>
+<header class="band"><div class="wrap hero">
+<div>
+<h1>酸素で上がらないSpO₂低下は、MetHbを測る</h1>
+<p class="lead">心臓にも肺にも異常がなく、本人は元気なのにSpO₂だけが低い。そのときは動脈血ガスで<b>PaO₂</b>と<b>MetHb</b>を確認し、<b>家族歴</b>を聞き直します。先天性メトヘモグロビン血症（HbM症候群）はここで見つかります。</p>
+<ul class="keys">
+<li><b>SpO₂は低いのにPaO₂は正常</b>：この解離が手がかり。SpO₂は呼吸状態の指標に使えない。</li>
+<li><b>HbM症候群にメチレンブルーは効かない</b>：ビタミンCも同じ。効くのは酵素欠乏型と後天性。</li>
+<li><b>エムラは禁忌</b>：リドカイン・プロピトカイン配合のクリームと貼付剤。親にも伝えておく。</li>
+</ul>
+</div>
+<figure class="chart"><svg viewBox="0 0 400 262" role="img" aria-label="2例の室内気SpO2の推移。症例1は生後1か月80%、4歳30から40%。症例2は1歳66%、8歳61%。症例1の4歳時のPaO2は105 mmHgで正常"><line x1="40" x2="392" y1="20" y2="20" style="stroke:var(--line)"/><text class="m" x="34" y="24" text-anchor="end">100</text><line x1="40" x2="392" y1="68" y2="68" style="stroke:var(--line)"/><text class="m" x="34" y="72" text-anchor="end">80</text><line x1="40" x2="392" y1="116" y2="116" style="stroke:var(--line)"/><text class="m" x="34" y="120" text-anchor="end">60</text><line x1="40" x2="392" y1="164" y2="164" style="stroke:var(--line)"/><text class="m" x="34" y="168" text-anchor="end">40</text><line x1="40" x2="392" y1="212" y2="212" style="stroke:var(--line)"/><text class="m" x="34" y="216" text-anchor="end">20</text><polyline points="80,68 180,176" style="fill:none;stroke:var(--hi);stroke-width:2.5"/><polyline points="250,102 350,114" style="fill:none;stroke:var(--lo);stroke-width:2.5"/><line x1="180" x2="180" y1="164" y2="188" style="stroke:var(--hi);stroke-width:7;stroke-linecap:round"/><circle cx="80" cy="68" r="5" style="fill:var(--hi)"/><circle cx="250" cy="102" r="5" style="fill:var(--lo)"/><circle cx="350" cy="114" r="5" style="fill:var(--lo)"/><text x="80" y="57" text-anchor="middle" font-weight="600">80%</text><text x="218" y="178" text-anchor="middle" font-weight="600">30〜40%</text><text x="250" y="91" text-anchor="middle" font-weight="600">66%</text><text x="350" y="103" text-anchor="middle" font-weight="600">61%</text><text x="194" y="197" text-anchor="start">PaO₂ 105 mmHg</text><text class="m" x="80" y="230" text-anchor="middle">1か月</text><text class="m" x="180" y="230" text-anchor="middle">4歳</text><text class="m" x="250" y="230" text-anchor="middle">1歳</text><text class="m" x="350" y="230" text-anchor="middle">8歳</text><text x="130" y="252" text-anchor="middle" font-weight="600">症例1（Kurume）</text><text x="300" y="252" text-anchor="middle" font-weight="600">症例2（Hyde Park）</text></svg>
+<figcaption>論文の2例の室内気SpO₂（%）。論文の表の値から作図。点は測定時期の順に並べたもので、間隔は実年齢に比例しない。</figcaption></figure>
+</div></header>
+
+<section class="band" id="find"><div class="wrap">
+<h2>1. 気づき方：原因不明のSpO₂低下・チアノーゼ</h2>
+<div class="tree">
+<div class="node"><div class="q">① 酸素を投与してSpO₂は上がるか</div><div class="br">
+<div><div class="if">上がる</div><div class="then">呼吸器疾患などをまず考える</div></div>
+<div><div class="if">上がらない・見た目の元気さと合わない</div><div class="then">先天性心疾患・呼吸器疾患の検索と並行して②へ</div></div></div></div>
+<div class="node"><div class="q">② 動脈血ガスでPaO₂とMetHbを見る</div><div class="br">
+<div><div class="if">PaO₂も低い</div><div class="then">心疾患・肺疾患・肺高血圧の精査</div></div>
+<div><div class="if">PaO₂正常、MetHb高値</div><div class="then">メトヘモグロビン血症。③へ</div></div>
+<div><div class="if">PaO₂正常、MetHbは軽度上昇または「測定不能」</div><div class="then">HbMは否定できない。③へ</div></div></div></div>
+<div class="node"><div class="q">③ 薬剤・曝露歴と、家族の「顔色が悪い」「SpO₂が低いと言われた」を聞く</div><div class="br">
+<div><div class="if">急に出た、曝露あり</div><div class="then">後天性（多くは薬剤性）</div></div>
+<div><div class="if">以前から、代々いる</div><div class="then">HbM症候群（顕性遺伝）→ グロビン遺伝子検査</div></div>
+<div><div class="if">以前から、両親は無症状</div><div class="then">酵素欠乏症（潜性遺伝）→ 酵素活性・<i>CYB5R3</i>。HbMの新生突然変異もある</div></div></div></div>
+</div>
+<div class="note"><b>MetHbの値だけで外さない。</b>症例1の新生児期のMetHbは2.2〜2.9%で、正常（1.0%以下）を少し超えただけでした。4歳時は血液ガス装置でもCO-oximetryでも測れていません。HbMは吸光スペクトルが普通のMetHbと違うことが知られており、装置の値が実際の量を反映しない可能性があります（この1文は下記出典6・7をもとにした補足）。</div>
+</div></section>
+
+<section class="band" id="type"><div class="wrap">
+<h2>2. 型の見分け：治療が効くかどうかが分かれる</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>項目</th><th>HbM症候群</th><th>酵素欠乏症</th><th>後天性</th></tr></thead><tbody>
+<tr><td><b>原因</b></td><td>グロビン鎖の構造異常。鉄が3価のまま固定される</td><td>3価を2価に戻す酵素（Cytb5還元酵素）の不足</td><td>薬剤・化学物質による酸化</td></tr>
+<tr><td><b>遺伝</b></td><td>常染色体顕性（優性）。新生突然変異もある</td><td>常染色体潜性（劣性）、<i>CYB5R3</i></td><td>なし</td></tr>
+<tr><td><b>頻度</b></td><td>国内55例（2001年まで）</td><td>国内で数十例、世界で約500例以上</td><td>最も多い</td></tr>
+<tr><td><b>症状</b></td><td>チアノーゼ以外は乏しい。型により溶血・軽い貧血</td><td>I型：チアノーゼが主。II型：重い神経症状</td><td>MetHb濃度と上がる速さによる。急に悪化しうる</td></tr>
+<tr><td><b>MetHbの目安</b></td><td>12〜25%。ただし測定値が低く出た例あり</td><td>I型 20〜30%、II型 8〜40%</td><td>さまざま</td></tr>
+<tr class="key"><td><b>メチレンブルー・ビタミンC</b></td><td><span class="hi">無効。使わない</span></td><td><span class="lo">有効</span>（主に見た目の改善が目的）</td><td><span class="lo">メチレンブルーが第一選択</span></td></tr>
+<tr><td><b>確定</b></td><td>グロビン遺伝子（<i>HBA1/2・HBB</i>など）</td><td>酵素活性、<i>CYB5R3</i></td><td>曝露歴と経過</td></tr>
+</tbody></table></div>
+<h3>今回の2つのHbM</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>名前</th><th>変異</th><th>別名</th><th>特徴</th></tr></thead><tbody>
+<tr><td><b>HbM Kurume</b><br>（症例1）</td><td>β鎖63番 His→Tyr（遠位His）</td><td>HbM Saskatoon</td><td>溶血を伴いうる。論文では患児の遺伝子検査はせず、祖父の診断歴と経過から診断</td></tr>
+<tr><td><b>HbM Hyde Park</b><br>（症例2）</td><td>β鎖92番 His→Tyr（近位His）、CAC→TAC</td><td>HbM Akita</td><td>溶血を伴いうる。本例も網赤血球増加とハプトグロビン低値</td></tr>
+</tbody></table></div>
+<p class="mute">一般にα鎖の異常は出生時から、β鎖の異常はHbFがHbAに置き換わる生後6〜9か月頃から目立つとされる。ただし症例1のように、β鎖の型でも出生直後のSpO₂低下で気づかれることがある。Kurumeの変異と別名は論文に記載がなく、HbVar関連データベース（出典6）で補った。</p>
+</div></section>
+
+<section class="band" id="avoid"><div class="wrap">
+<h2>3. 避ける薬と、場面ごとの注意</h2>
+<div class="crit">
+<div class="card"><h3>小児科で特に注意</h3><ul>
+<li><b class="hi">禁忌：リドカイン・プロピトカイン配合クリーム／貼付剤（エムラ）</b>。採血やワクチン前の塗布も不可。</li>
+<li><b>その他の局所麻酔薬</b>（リドカインなど）：使用前に相談。歯科・縫合・小手術で出会う。</li>
+<li><b>一酸化窒素（NO）吸入</b>：MetHbを上げる。新生児遷延性肺高血圧では、この病気に気づかないまま使うおそれがある。</li>
+<li>新生児は還元酵素の活性がもともと低く、どの薬でも上がりやすい。</li></ul></div>
+<div class="card"><h3>MetHbを上げる他の薬・物質</h3><ul>
+<li>ST合剤などのサルファ剤、ジアフェニルスルホン（ダプソン）</li>
+<li>ニトログリセリンなどの硝酸薬・亜硝酸薬</li>
+<li>メトクロプラミド、ラスブリカーゼ、プリマキン</li>
+<li>アニリン・ニトロベンゼン系の工業用品、農薬、染毛剤</li>
+<li>硝酸塩を多く含む井戸水</li></ul></div>
+<div class="card"><h3>悪化しやすい場面</h3><ul>
+<li><b>感染症</b>：MetHbが急に上がり、軽症例が初めて表に出ることもある。</li>
+<li><b>麻酔・手術</b>：事前に麻酔科へ。SpO₂に頼れない前提で計画する。</li>
+<li><b>妊娠・出産</b></li>
+<li><b>初めての医療機関・救急外来</b>：病名と避ける薬を本人・家族が言えるように。カードなどの携帯も役立つ。</li></ul></div>
+</div></div></section>
+
+<section class="band" id="care"><div class="wrap">
+<h2>4. フォローと家族への説明</h2>
+<div class="crit">
+<div class="card"><h3>外来で見るもの</h3><ul>
+<li>成長・発達、疲れやすさ、頭痛、頻脈</li>
+<li>Hb・網赤血球・ビリルビン・LDH（溶血と貧血）</li>
+<li>集団生活での困りごと（顔色を指摘される、疲れやすい）</li>
+<li>治療は貧血症状や見た目への対症療法が中心。2例とも無治療で経過観察</li></ul></div>
+<div class="card"><h3>具合が悪いときの呼吸評価</h3><ul>
+<li>SpO₂ではなく<b>PaO₂・呼吸数・努力呼吸・聴診</b>で判断する。</li>
+<li>元気なときのSpO₂とMetHbを記録しておき、ふだんとの差を見る。</li>
+<li>CO-oximetryは経時的に追える道具だが、HbMでは測れないことがある（症例1）。</li></ul></div>
+<div class="card"><h3>家族に伝えること</h3><ul>
+<li>病名と避ける薬、受診時に自分から伝えること。</li>
+<li>顕性遺伝なので<b>血縁者にも情報を共有</b>する。症例1の父は大学生のときにSpO₂低下を指摘されながら、祖父の病気を知らされていなかった。</li>
+<li>「体質」「個性」と受け止める家族もいる。一方、集団生活が始まると本人が周囲との違いに悩むこともあり、年齢に合わせて説明を重ねる。</li></ul></div>
+</div>
+<div class="note"><b>内分泌の視点（補足）</b>：溶血で赤血球寿命が短いとHbA1cは低く出ます。HbM Saskatoon（Kurumeと同じ変異）の成人でHbA1c低値の報告があり（出典8）、糖尿病の評価は血糖値で確かめるのが安全です。</div>
+</div></section>
+
+<section class="band" id="cases"><div class="wrap">
+<h2>5. 論文の2例を並べる</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>項目</th><th>症例1</th><th>症例2</th></tr></thead><tbody>
+<tr><td><b>型</b></td><td>HbM Kurume、女児</td><td>HbM Hyde Park、女児</td></tr>
+<tr><td><b>きっかけ</b></td><td>出生後のSpO₂低値。羊水混濁があり胎便吸引症候群を疑われ、日齢1に搬送</td><td>1歳頃、近医で顔色不良とSpO₂ 91%</td></tr>
+<tr><td><b>酸素への反応</b></td><td>改善なし。日齢3で漸減中止。以後80〜95%で全身状態は安定し、日齢12に退院</td><td>記載なし</td></tr>
+<tr><td><b>家族歴</b></td><td>祖父がHbM Kurume。入院中の問診と問い合わせで初めて判明</td><td>祖父・祖父の妹・父・叔父がHbM Hyde Park</td></tr>
+<tr><td><b>診断</b></td><td>家族歴と臨床経過（遺伝子検査なし）</td><td>βグロビン遺伝子検査</td></tr>
+<tr><td><b>MetHb</b></td><td>出生時2.2% → 退院時2.9% → 1か月3.4% → 4歳 測定不能</td><td>1歳 未測定 → 8歳 11.2%</td></tr>
+<tr><td><b>室内気SpO₂</b></td><td>1か月80%（前医）・72%（紹介先） → 4歳30〜40%</td><td>1歳66% → 8歳61%</td></tr>
+<tr><td><b>PaO₂</b></td><td>4歳 105 mmHg（SaO₂ 98%）</td><td>未測定</td></tr>
+<tr><td><b>Hb</b></td><td>1か月9.7 → 4歳11.5 g/dL</td><td>1歳11.3 → 8歳11.7 g/dL</td></tr>
+<tr><td><b>溶血</b></td><td>目立つ記載なし</td><td>網赤血球21万/µL、ハプトグロビン18 mg/dL未満</td></tr>
+<tr><td><b>チアノーゼ</b></td><td>1か月なし → 4歳あり。ばち指なし</td><td>1歳あり → 8歳なし。ばち指なし</td></tr>
+<tr><td><b>身長</b></td><td>4歳 104 cm（+1.0 SD）</td><td>8歳 104.4 cm（+2.0 SD）と記載*</td></tr>
+<tr><td><b>成長・発達</b></td><td>遅れなし、無治療</td><td>遅れなし、無治療</td></tr>
+</tbody></table></div>
+<p class="mute">*論文の表3のまま。8歳で104.4 cmは+2.0 SDと合わず、年齢か身長の誤記の可能性がある。体重16.6 kg（+1.3 SD）も同様。</p>
+<h3>この2例から持ち帰ること</h3>
+<ul>
+<li>症例1が診断に近づいた決め手は、検査の追加ではなく<b>詳しい家族歴の聴取</b>。早く気づけば画像や採血の繰り返しを減らせる。</li>
+<li>SpO₂が30〜40%でもPaO₂は正常で、日常生活に大きな支障はなかった。<b>数字だけを見て酸素を増やし続けない</b>。</li>
+<li>貧血があるとチアノーゼは目立たない。症例1の1か月時（Hb 9.7）は、SpO₂が低くてもチアノーゼがなかった。</li>
+</ul>
+</div></section>
+
+<section class="band" id="why"><div class="wrap">
+<h2>6. なぜSpO₂が下がるのか</h2>
+<div class="stage">
+<div><div class="n">鉄が3価になる</div>ヘムの鉄が2価から3価に酸化されたものがMetHb。酸素と結合できない。健康な人では約1%で、1.5%以上をメトヘモグロビン血症とする。</div>
+<div><div class="n">HbMでは戻せない</div>ヘムを挟むヒスチジンが別のアミノ酸に変わり、3価の鉄が安定してしまう。還元の仕組みは正常なので、還元を助ける薬は効かない。</div>
+<div><div class="n">光の測定がずれる</div>パルスオキシメータは660 nmと940 nmの吸光度の比で計算する。MetHbは両方をよく吸収するため、計算上のSpO₂が低くなり信頼できない。</div>
+</div>
+<h3>チアノーゼの出やすさは「割合」でなく「量」</h3>
+<p>還元ヘモグロビンなら5 g/dL以上で見えるのに対し、MetHbは約1.5 g/dLで見えます。同じMetHb 15%でも、Hb 14 g/dLなら2.1 g/dLで見え、Hb 9 g/dLなら1.35 g/dLで目立ちません（計算例）。</p>
+<h3>MetHb濃度と症状の目安</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>MetHb</th><th>主な症状</th></tr></thead><tbody>
+<tr><td>15〜20%</td><td>チアノーゼ</td></tr><tr><td>20%超</td><td>悪心、嘔吐</td></tr><tr><td>45%超</td><td>意識障害</td></tr><tr><td>60%</td><td>嗜眠、酩酊状態</td></tr><tr><td>70%超</td><td>致死的とされる（国際推奨）</td></tr>
+</tbody></table></div>
+<p class="mute">70%超以外は論文の記載。主に後天性の目安。先天性は慣れがあり、30〜40%でも無症状のことがある。</p>
+</div></section>
+
+<section class="band" id="acq"><div class="wrap">
+<h2>7. 後天性だったときの治療</h2>
+<p>HbM症候群には使いません。救急で薬剤性に出会ったときのための整理です。まず原因薬を止め、酸素投与と全身管理を始めます。</p>
+<div class="crit">
+<div class="card"><h3>治療を始める目安（国際推奨2021）</h3><ul>
+<li>症状あり：MetHb 20%以上</li><li>症状なし：30%以上</li><li>心疾患・肺疾患・強い貧血などがある、または症状が強い：10〜30%でも検討</li></ul></div>
+<div class="card"><h3>メチレンブルー静注（国内添付文書）</h3>
+<div class="scroll"><table><thead><tr><th>年齢</th><th>1回量</th><th>追加</th></tr></thead><tbody>
+<tr><td>3か月以下</td><td>0.3〜0.5 mg/kg</td><td>必要に応じ同量</td></tr>
+<tr><td>3か月超</td><td>1〜2 mg/kg</td><td>1時間以内に改善しなければ同量。累積7 mg/kgまで</td></tr></tbody></table></div>
+<p>どちらも5分以上かけて静注。アニリン・ジアフェニルスルホンが原因なら累積4 mg/kgまで。</p></div>
+<div class="card"><h3>使う前に確認</h3><ul>
+<li><b class="hi">禁忌</b>：G6PD欠損症（溶血・悪化）、NADPH還元酵素欠損症、塩素酸塩による中毒など</li>
+<li>SSRI・SNRIなどとの併用でセロトニン症候群</li>
+<li><b>効かないときはHbM・酵素欠乏・スルフヘモグロビン血症を見直す</b>。重症なら交換輸血も検討</li></ul></div>
+</div>
+<div class="note">用量は最新の添付文書と施設の方針を必ず確認してください。</div>
+</div></section>
+
+<section class="band" id="quiz"><div class="wrap">
+<h2>8. 確認問題</h2>
+<details><summary>Q1. SpO₂ 75%、PaO₂ 100 mmHg、酸素で変化なし。次に見るものは？</summary><p>MetHbと家族歴・薬剤歴。MetHbが軽度上昇や測定不能でも、HbMは否定できない。</p></details>
+<details><summary>Q2. HbM症候群の児のチアノーゼに、メチレンブルーを使うか？</summary><p>使わない。グロビンの構造異常で3価の鉄が安定しているため効かず、副作用だけが残る。</p></details>
+<details><summary>Q3. HbM症候群の児の採血前に、エムラを塗ってよいか？</summary><p>禁忌。代謝物のo-トルイジンがMetHbを増やすおそれがある。</p></details>
+<details><summary>Q4. HbM症候群の児が肺炎で受診。酸素の要否を何で決めるか？</summary><p>動脈血のPaO₂、呼吸数、努力呼吸、聴診所見。SpO₂は指標にならない。</p></details>
+</div></section>
+
+<section class="band" id="src"><div class="wrap">
+<h2>出典</h2>
+<p class="mute">1が本ページのもとになった論文。型の比較、避ける薬の一部、後天性の治療は2〜4で補った。自分の勉強用のまとめで、原文の図表は転載していない。</p>
+<ol class="src">
+<li>廣田恵璃, 他. 先天性メトヘモグロビン血症（ヘモグロビンM症候群）の2例. 日本小児科学会雑誌 2026;130(5):729-734. DOI: 10.82602/jpeds.25-0045</li>
+<li>Iolascon A, et al. Recommendations for diagnosis and treatment of methemoglobinemia. Am J Hematol 2021;96:1666-1678. <a href="https://doi.org/10.1002/ajh.26340">DOI</a>（PubMed）</li>
+<li>メチレンブルー静注50mg「第一三共」添付文書情報（<a href="https://clinicalsup.jp/jpoc/drugdetails.aspx?code=65140">今日の臨床サポート</a>）</li>
+<li>エムラ 添付文書情報（<a href="https://clinicalsup.jp/jpoc/drugdetails.aspx?code=60243">今日の臨床サポート</a>）</li>
+<li>Loong TY, et al. Haemoglobin-M Hyde Park in a Malay family. EXCLI J 2016;15:630-635. <a href="https://doi.org/10.17179/excli2016-613">DOI</a>（PubMed）</li>
+<li>Globin Gene Server：<a href="https://globin.bx.psu.edu/html/huisman/variants/beta/M-Saskatoon.html">Hb M-Saskatoon（別名 M-Kurume）</a>、<a href="https://globin.bx.psu.edu/html/huisman/variants/beta/M-Hyde.Park.html">Hb M-Hyde Park（別名 M-Akita）</a></li>
+<li>異常ヘモグロビンの総説（吸光スペクトルとパルスオキシメータ）：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3579210">PMC3579210</a></li>
+<li>Göttgens EL, et al. Cyanosis, hemolysis, decreased HbA1c and abnormal co-oximetry in a patient with hemoglobin M Saskatoon. Hematology 2021;26:914-918. <a href="https://doi.org/10.1080/16078454.2021.1999048">DOI</a>（PubMed、抄録で確認）</li>
+</ol>
+</div></section>
+<script>document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});</script>
+<script data-mini-sw>(function(){if(!/\/tools\/[^/]*$/.test(location.pathname))return;var root=location.pathname.replace(/tools\/[^/]*$/,"");if("serviceWorker"in navigator)navigator.serviceWorker.register(root+"sw.js").catch(function(){});if(navigator.standalone===true&&window.top===window){addEventListener("DOMContentLoaded",function(){var a=document.createElement("a");a.href=root;a.textContent="\u2039 ミニ置き場";a.style.cssText="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;background:rgba(20,24,32,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;padding:10px 14px;border-radius:20px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.3)";document.body.appendChild(a)})}})()</script>
+</body>
+</html>
