@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>利尿薬あんちょこ</title>
+<meta name="mini-category" content="water">
+<meta name="mini-desc" content="作用部位の図、種類と製剤（2026年の規格・薬価）、酸塩基・K、使ってはいけない場面、MR拮抗薬4剤の比較、使い方と体重の目安、出典つき小児量。レジデントノート2021を最新に更新">
+<style>
+:root{--bg:#eef2f7;--card:#fff;--border:#dde3ec;--text:#1a202c;--muted:#64748b;--primary:#1e3a5f;--mid:#254d80;--light:#3468a8;
+--red:#b91c1c;--red-bg:#fef2f2;--red-bd:#fca5a5;--amber:#92400e;--amber-bg:#fffbeb;--amber-bd:#fcd34d;--blue:#1d4ed8;--blue-bg:#eff6ff;--blue-bd:#93c5fd;
+--green:#166534;--green-bg:#f0fdf4;--green-bd:#86efac;--purple:#5b21b6;--purple-bg:#f5f3ff;--purple-bd:#c4b5fd;--shadow:0 1px 4px rgba(0,0,0,.07)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP','Meiryo',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;padding-bottom:env(safe-area-inset-bottom)}
+.header{background:linear-gradient(135deg,#1e3a5f 0%,#2d5a9e 60%,#1e4e9e 100%);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;box-shadow:0 3px 12px rgba(0,0,0,.2)}
+.header h1{font-size:18px;font-weight:800}
+.header .sub{font-size:11px;opacity:.75}
+.tab-nav{position:sticky;top:0;z-index:5;background:var(--mid);display:flex;overflow-x:auto;scrollbar-width:none}
+.tab-nav::-webkit-scrollbar{display:none}
+.tab-btn{padding:10px 13px;color:rgba(255,255,255,.65);background:none;border:none;border-bottom:3px solid transparent;white-space:nowrap;font:inherit;font-size:13px;cursor:pointer;flex-shrink:0}
+.tab-btn.active{color:#fff;border-bottom-color:#5ef07a;background:rgba(255,255,255,.12);font-weight:700}
+.tab{display:none;padding:12px 12px 28px;max-width:900px;margin:0 auto}
+.tab.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:11px}
+.hd{padding:7px 11px;font-weight:700;font-size:13px}
+.hd.red{background:var(--red-bg);color:var(--red);border-bottom:1px solid var(--red-bd)}
+.hd.amber{background:var(--amber-bg);color:var(--amber);border-bottom:1px solid var(--amber-bd)}
+.hd.blue{background:var(--blue-bg);color:var(--blue);border-bottom:1px solid var(--blue-bd)}
+.hd.green{background:var(--green-bg);color:var(--green);border-bottom:1px solid var(--green-bd)}
+.hd.purple{background:var(--purple-bg);color:var(--purple);border-bottom:1px solid var(--purple-bd)}
+.hd.dark{background:var(--primary);color:#fff}
+.bd{padding:9px 11px}
+.hl{padding:6px 9px;border-radius:4px;margin:5px 0;border-left:3px solid}
+.hl-red{background:var(--red-bg);border-color:#dc2626;color:#7f1d1d}
+.hl-amber{background:var(--amber-bg);border-color:#b45309;color:#78350f}
+.hl-blue{background:var(--blue-bg);border-color:#2563eb;color:#1e3a8a}
+.hl-green{background:var(--green-bg);border-color:#16a34a;color:#14532d}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.cl{list-style:none}
+.cl li{padding:4px 0 4px 15px;border-bottom:1px solid #f1f5f9;position:relative}
+.cl li:last-child{border-bottom:none}
+.cl li::before{content:'▸';position:absolute;left:0;color:var(--light);font-size:10px;top:7px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{background:var(--primary);color:#fff;padding:6px;font-weight:600;font-size:12px}
+.tbl td{padding:6px;border:1px solid var(--border);text-align:center;vertical-align:middle}
+.tbl tr:nth-child(even) td{background:#f8fafc}
+.tbl td.l{text-align:left;font-weight:600;background:#f1f5f9}
+.big{font-size:20px;font-weight:900;color:var(--red)}
+.small{font-size:12px;color:var(--muted)}
+.vs{display:grid;grid-template-columns:auto 1fr 1fr;gap:0;border:1px solid var(--border);border-radius:6px;overflow:hidden;font-size:13px}
+.vs div{padding:6px 8px;border-bottom:1px solid var(--border)}
+.vs .h{background:var(--primary);color:#fff;font-weight:700;text-align:center}
+.vs .k{background:#f1f5f9;font-weight:700;color:var(--primary)}
+.bar{height:16px;border-radius:3px;background:linear-gradient(90deg,#3468a8,#93c5fd);margin-top:3px}
+.memo{font-size:12px;color:var(--purple);background:var(--purple-bg);border:1px dashed var(--purple-bd);border-radius:4px;padding:3px 7px;margin-top:5px}
+/* 逆引き */
+.search{width:100%;padding:10px 12px;font:inherit;font-size:15px;border:1px solid var(--border);border-radius:8px;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.chip{border:1px solid var(--blue-bd);background:var(--blue-bg);color:var(--blue);border-radius:16px;padding:4px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+.chip.on{background:var(--blue);color:#fff}
+.nu{background:#fff;border:1px solid var(--border);border-left:5px solid var(--c,#3468a8);border-radius:8px;margin-bottom:9px;box-shadow:var(--shadow);padding:8px 11px}
+.nu h3{font-size:16px;color:var(--c,#1e3a5f);margin-bottom:3px}
+.nu .row{display:grid;grid-template-columns:4.2em 1fr;gap:6px;padding:3px 0;border-top:1px dashed #e5e9f0;font-size:13.5px}
+.nu .row b.lab{font-size:11.5px;color:var(--muted);font-weight:700;padding-top:2px}
+.nu em{font-style:normal;font-weight:800;color:var(--red)}
+mark{background:#fde68a;border-radius:2px;padding:0 1px}
+.empty{text-align:center;color:var(--muted);padding:20px}
+/* 暗記カード */
+.fc{background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);min-height:190px;padding:16px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer;user-select:none}
+.fc .q{font-size:13px;color:var(--muted);margin-bottom:6px}
+.fc .t{font-size:20px;font-weight:800;color:var(--primary)}
+.fc .a{font-size:15px;margin-top:10px;display:none;text-align:left;line-height:1.7}
+.fc.open .a{display:block}
+.btns{display:flex;gap:8px;margin-top:10px}
+.btn{flex:1;padding:11px;border-radius:8px;border:1px solid var(--border);background:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.btn.pri{background:var(--primary);color:#fff;border-color:var(--primary)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{padding:6px 11px;border-radius:16px;border:1px solid var(--border);background:#fff;font:inherit;font-size:12.5px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--mid);color:#fff;border-color:var(--mid)}
+.footer{background:var(--primary);color:rgba(255,255,255,.6);text-align:center;padding:10px;font-size:11px;margin-top:10px}
+
+.neph{width:100%;max-width:520px;display:block;margin:0 auto}
+.sv{font-family:inherit}.sv.s{font-size:10.5px;fill:#334155}.sv.b{font-size:11.5px;font-weight:700}
+.new{display:inline-block;font-size:10px;background:#16a34a;color:#fff;border-radius:3px;padding:0 4px;margin-left:3px;vertical-align:middle}
+.tbl.mra{min-width:560px;font-size:12px}.tbl.mra td{text-align:left;vertical-align:top}
+.dr{background:#fff;border:1px solid var(--border);border-left:5px solid var(--c,#3468a8);border-radius:8px;margin-bottom:8px;box-shadow:var(--shadow);padding:8px 11px}
+.dr .cls{font-size:11.5px;color:var(--c);font-weight:700}
+.dr h3{font-size:16px;color:var(--primary);margin:1px 0}
+.dr h3 span{font-size:13px;color:var(--muted);font-weight:600;margin-left:6px}
+.dr .sp{font-size:13.5px}
+.dr .up{font-size:12px;color:var(--green);background:var(--green-bg);border-radius:4px;padding:2px 6px;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>💧 利尿薬あんちょこ</h1>
+  <div class="sub">作用部位・種類と製剤・副作用・MR拮抗薬・使い方・小児量｜原典：レジデントノート 2021年9月号（志水英明）→ 2026年12月時点に更新</div>
+</div>
+<div class="tab-nav" id="nav">
+  <button class="tab-btn active" data-t="0">① 作用部位</button>
+  <button class="tab-btn" data-t="1">② 種類と製剤</button>
+  <button class="tab-btn" data-t="2">③ 副作用・禁止場面</button>
+  <button class="tab-btn" data-t="3">④ MR拮抗薬</button>
+  <button class="tab-btn" data-t="4">⑤ 使い方</button>
+  <button class="tab-btn" data-t="5">⑥ 小児量</button>
+  <button class="tab-btn" data-t="6">⑦ 暗記カード</button>
+  <button class="tab-btn" data-t="7">⑧ 更新点・出典</button>
+</div>
+
+<!-- ① 作用部位 -->
+<div class="tab active" id="t0">
+  <div class="card">
+    <div class="hd dark">尿細管とどこに効くか</div>
+    <div class="bd">
+      <svg viewBox="0 0 360 300" class="neph" role="img" aria-label="ネフロンと利尿薬の作用部位">
+        <defs><marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#64748b"/></marker></defs>
+        <!-- 糸球体 -->
+        <circle cx="38" cy="48" r="20" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+        <text x="38" y="52" text-anchor="middle" class="sv s">糸球体</text>
+        <!-- 近位 -->
+        <path d="M58,48 C80,48 82,30 100,34 C118,38 112,58 128,58" fill="none" stroke="#3468a8" stroke-width="9" stroke-linecap="round"/>
+        <!-- ヘンレ -->
+        <path d="M128,58 L136,250" fill="none" stroke="#7c93b5" stroke-width="6" stroke-linecap="round"/>
+        <path d="M136,250 Q146,268 156,250" fill="none" stroke="#7c93b5" stroke-width="6"/>
+        <path d="M156,250 L164,120" fill="none" stroke="#7c93b5" stroke-width="6" stroke-linecap="round"/>
+        <path d="M164,120 L168,58" fill="none" stroke="#b45309" stroke-width="9" stroke-linecap="round"/>
+        <!-- 遠位 -->
+        <path d="M168,58 C178,30 210,30 222,48 C230,60 238,60 248,52" fill="none" stroke="#166534" stroke-width="9" stroke-linecap="round"/>
+        <!-- 集合管 -->
+        <path d="M248,52 L292,40 L300,280" fill="none" stroke="#5b21b6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- ラベル -->
+        <g class="lbl">
+          <rect x="62" y="70" width="58" height="34" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+          <text x="91" y="84" text-anchor="middle" class="sv b" fill="#1d4ed8">近位 60%</text>
+          <text x="91" y="98" text-anchor="middle" class="sv s">CA阻害薬</text>
+          <rect x="172" y="132" width="78" height="48" rx="5" fill="#fffbeb" stroke="#fcd34d"/>
+          <text x="211" y="146" text-anchor="middle" class="sv b" fill="#92400e">太い上行脚 30%</text>
+          <text x="211" y="160" text-anchor="middle" class="sv s">ループ利尿薬</text>
+          <text x="211" y="173" text-anchor="middle" class="sv s">（NKCC2）</text>
+          <rect x="176" y="2" width="94" height="22" rx="5" fill="#f0fdf4" stroke="#86efac"/>
+          <text x="223" y="17" text-anchor="middle" class="sv s" fill="#166534"><tspan font-weight="700">遠位 7%</tspan> サイアザイド（NCC）</text>
+          <rect x="216" y="196" width="80" height="62" rx="5" fill="#f5f3ff" stroke="#c4b5fd"/>
+          <text x="256" y="210" text-anchor="middle" class="sv b" fill="#5b21b6">集合管 2〜3%</text>
+          <text x="256" y="224" text-anchor="middle" class="sv s">MR拮抗薬</text>
+          <text x="256" y="237" text-anchor="middle" class="sv s">トリアムテレン</text>
+          <text x="256" y="250" text-anchor="middle" class="sv s">トルバプタン(V2)</text>
+          <text x="20" y="150" class="sv s" fill="#64748b">浸透圧利尿薬</text>
+          <text x="20" y="163" class="sv s" fill="#64748b">（マンニトール）</text>
+          <text x="20" y="176" class="sv s" fill="#64748b">近位・ヘンレで水</text>
+          <line x1="90" y1="168" x2="128" y2="168" stroke="#64748b" stroke-dasharray="3 2" marker-end="url(#ar)"/>
+        </g>
+      </svg>
+      <div class="small">%は尿細管に出たNa⁺のうち各部位で再吸収される割合（原典の図・本文より作り直し）。ほとんどの利尿薬はNa⁺の再吸収を止めて効く。</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hd blue">部位ごとの仕組み</div>
+    <div class="bd">
+      <table class="tbl">
+        <tr><th>部位</th><th>薬</th><th>止めるもの</th></tr>
+        <tr><td class="l">近位尿細管</td><td>炭酸脱水酵素阻害薬（アセタゾラミド）</td><td>Na⁺・Cl⁻・HCO₃⁻の吸収</td></tr>
+        <tr><td class="l">ヘンレ太い上行脚</td><td>ループ利尿薬</td><td>管腔側の Na⁺-K⁺-2Cl⁻ 共輸送体（NKCC2）</td></tr>
+        <tr><td class="l">遠位曲尿細管</td><td>サイアザイド系</td><td>管腔側の Na⁺-Cl⁻ 共輸送体（NCC）</td></tr>
+        <tr><td class="l">集合管 主細胞</td><td>K保持性（MR拮抗薬・トリアムテレン）</td><td>Na⁺吸収とK⁺排泄（ENaC／MR）</td></tr>
+        <tr><td class="l">集合管 主細胞</td><td>トルバプタン</td><td>バソプレシンV2受容体 → 水の吸収（自由水だけ出す）</td></tr>
+      </table>
+      <div class="hl hl-blue">「尿が出ない」＝「利尿薬」ではない。そもそもは細胞外液や細胞内液が多すぎるのを戻すための薬（心不全・肝硬変・ネフローゼなど）。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ② 種類と製剤 -->
+<div class="tab" id="t1">
+  <input class="search" id="q" placeholder="薬名・商品名で検索（例：ラシックス、ミネブロ）">
+  <div class="chips" id="chips"></div>
+  <div id="list"></div>
+  <div class="small">原典の表2をもとに、規格・薬価・後発品を2026年の情報で直した（⑧に一覧）。用法用量は必ず最新の添付文書で確認。</div>
+</div>
+
+<!-- ③ 副作用・禁止場面 -->
+<div class="tab" id="t2">
+  <div class="card">
+    <div class="hd red">酸塩基・電解質への影響（原典 表3）</div>
+    <div class="bd" style="overflow-x:auto">
+      <table class="tbl">
+        <tr><th></th><th>酸塩基</th><th>血清K</th><th>その他</th></tr>
+        <tr><td class="l">炭酸脱水酵素阻害薬</td><td>代謝性<b>アシドーシス</b></td><td>↓</td><td>AG正常</td></tr>
+        <tr><td class="l">ループ</td><td>代謝性<b>アルカローシス</b></td><td>↓</td><td>Na↑（水も抜ける）<br>Ca↓ Mg↓</td></tr>
+        <tr><td class="l">サイアザイド</td><td>代謝性<b>アルカローシス</b></td><td>↓</td><td><b>Na↓</b> <b>Ca↑</b> Mg↓</td></tr>
+        <tr><td class="l">MR拮抗薬</td><td>代謝性<b>アシドーシス</b></td><td><b>↑</b></td><td></td></tr>
+        <tr><td class="l">V2拮抗薬</td><td>－</td><td>（↑）※</td><td><b>Na↑</b></td></tr>
+      </table>
+      <div class="small">※有効循環血液量が減ると高Kになることがあり、添付文書でK測定が求められている。</div>
+      <div class="hl hl-amber">Ca：ループは尿Ca↑（Ca↓）、サイアザイドは尿Ca↓（Ca↑）→ 高Ca尿症・腎結石・骨粗鬆症にはサイアザイド。低Naを見たらサイアザイドを飲んでいないか確認。</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hd red">利尿薬を出す前に鑑別（原典 表1）</div>
+    <div class="bd">
+      <div class="grid2">
+        <div><b>無尿・乏尿</b>
+          <ul class="cl"><li>神経因性膀胱</li><li>前立腺肥大</li><li>尿道カテーテル閉塞</li><li>細胞外液量低下（血圧低下）</li></ul></div>
+        <div><b>浮腫</b>
+          <ul class="cl"><li>深部静脈血栓症</li><li>蜂窩織炎（壊死性筋膜炎）</li><li>甲状腺機能低下症</li><li>アナフィラキシーショック</li><li>敗血症性ショック</li><li>Ca拮抗薬の副作用（中止のみで改善）</li></ul></div>
+      </div>
+      <div class="hl hl-red">「尿量低下時ラシックス20 mg」のような指示は危ない。原因を確かめずに出さない。腎前性腎不全や尿閉に使うのは誤り。</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hd blue">経口薬の吸収と作用時間（原典 表4）</div>
+    <div class="bd" style="overflow-x:auto">
+      <table class="tbl">
+        <tr><th></th><th>一般名</th><th>経口BA</th><th>発現（持続）</th></tr>
+        <tr><td class="l" rowspan="3">ループ</td><td>フロセミド</td><td><b>10〜100%</b></td><td>0.1〜1時間（6時間）</td></tr>
+        <tr><td>ブメタニド</td><td>90%</td><td>0.25〜0.5時間（8時間）</td></tr>
+        <tr><td>トラセミド</td><td>90%</td><td>0.5〜1時間（8時間）</td></tr>
+        <tr><td class="l" rowspan="3">サイアザイド系</td><td>ヒドロクロロチアジド</td><td>70%</td><td>2時間（12時間）</td></tr>
+        <tr><td>トリクロルメチアジド</td><td>70%</td><td>2時間（24時間）</td></tr>
+        <tr><td>インダパミド</td><td>90%</td><td>2時間（24時間）</td></tr>
+      </table>
+      <div class="hl hl-blue">フロセミドは腸管吸収が不安定で個人差が大きい（平均50%）。<b>静注→経口はとりあえず2倍</b>にし、尿量・体重を見て調整。</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hd amber">2025年に増えた目の注意</div>
+    <div class="bd">アセタゾラミド・ヒドロクロロチアジド（配合剤含む）・インダパミドの添付文書に、重大な副作用として<b>急性近視・閉塞隅角緑内障・脈絡膜滲出</b>が加わった（2025年3〜6月の改訂指示）。急な視力低下や眼痛があれば眼科へ。</div>
+  </div>
+</div>
+
+<!-- ④ MR拮抗薬 -->
+<div class="tab" id="t3">
+  <div class="card">
+    <div class="hd purple">MR拮抗薬の比較（原典 表5を2026年版に）</div>
+    <div class="bd" style="overflow-x:auto">
+      <table class="tbl mra">
+        <tr><th></th><th>スピロノラクトン</th><th>エプレレノン</th><th>エサキセレノン</th><th>フィネレノン</th></tr>
+        <tr><td class="l">商品名</td><td>アルダクトンA</td><td>セララ（後発あり）</td><td>ミネブロ</td><td>ケレンディア<span class="new">更新</span></td></tr>
+        <tr><td class="l">骨格</td><td>ステロイド</td><td>ステロイド</td><td>非ステロイド</td><td>非ステロイド</td></tr>
+        <tr><td class="l">半減期</td><td>11.2時間</td><td>3〜5時間</td><td>19時間</td><td>2.2〜3時間</td></tr>
+        <tr><td class="l">保険適応</td><td>高血圧、浮腫（心性・腎性・肝性など）、原発性アルドステロン症</td><td>高血圧、慢性心不全（25・50 mg）</td><td>高血圧</td><td><b>2型糖尿病を合併するCKD</b>（末期腎不全・透析を除く）<br><b>慢性心不全</b>（標準治療中。2025年12月追加）</td></tr>
+        <tr><td class="l">主な禁忌</td><td>無尿・急性腎不全、高K、アジソン病、タクロリムス・エプレレノン・エサキセレノン・ミトタン投与中</td><td>高K（開始時K＞5.0）、CCr＜30、重度肝障害、K保持性利尿薬・MRA投与中、強いCYP3A4阻害薬<br><span class="small">高血圧のみ：アルブミン尿/蛋白尿のある糖尿病、CCr＜50、K製剤</span></td><td>高K（開始時K＞5.0）、eGFR＜30、K保持性利尿薬・エプレレノン・K製剤投与中</td><td>開始時K＞5.5、重度肝障害、アジソン病、強いCYP3A4阻害薬<br><span class="small">心不全：eGFR＜25</span></td></tr>
+      </table>
+      <div class="small">原典ではフィネレノンは「未承認」だった。原典の表にあったエプレレノンの「eGFR 50未満」は、高血圧で使うときのCCr＜50のこと（心不全ではCCr＜30が禁忌）。エサキセレノンはK製剤との併用も禁忌。</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hd red">⚠ ピットフォール：高K</div>
+    <div class="bd">
+      <ul class="cl">
+        <li>心機能が落ちた心不全＋CKDの人に使うことが多く、<b>始めてすぐ高K</b>になる例がよくある</li>
+        <li>少量から：スピロノラクトン 12.5 mg/日（エプレレノン 25 mg/日）</li>
+        <li>K製剤・NSAIDsとの併用を避ける</li>
+        <li><b>K・Crを 3日目・1週後・以後3か月まで毎月</b>測る</li>
+        <li>高Kなら中止・減量</li>
+        <li>スピロノラクトンは抗アンドロゲン・プロゲステロン様作用で女性化乳房・生理不順</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hd green">心不全での位置づけ（心不全診療GL 2025年改訂版）</div>
+    <div class="bd">
+      <ul class="cl">
+        <li><b>HFrEF</b>（LVEF≦40%）：ARNI、MRA（スピロノラクトン・エプレレノン）、SGLT2阻害薬（エンパ・ダパ）がクラスI。β遮断薬とあわせた4剤</li>
+        <li><b>HFmrEF・HFpEF</b>：SGLT2阻害薬がクラスI、<b>フィネレノンがクラスIIa</b></li>
+        <li>原典は2017年版GL（MRAがクラスI）を引いていた</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ⑤ 使い方 -->
+<div class="tab" id="t4">
+  <div class="card">
+    <div class="hd amber">ループ利尿薬</div>
+    <div class="bd">
+      <ul class="cl">
+        <li>いちばん使う。まずは<b>フロセミドの使い方</b>を覚える</li>
+        <li>早く効かせたいときは静注。<b>静注→経口は2倍</b>から</li>
+        <li>基本は短時間作用。効かないときは<b>1回量を増やす</b>（用量反応曲線の閾値を超える）か<b>回数を増やす</b></li>
+        <li>細胞外液過剰のほか、CKDの<b>高K血症</b>にも使う</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hd green">サイアザイド系</div>
+    <div class="bd">
+      <ul class="cl">
+        <li>利尿薬抵抗性でループと<b>併用</b>、高血圧、高K血症</li>
+        <li>尿Ca排泄↓ → 骨粗鬆症・腎結石（高Ca尿症）にも</li>
+        <li><b>腎性尿崩症</b>で尿量を減らす逆説的な使い方：結果的に近位尿細管でNa⁺と水の吸収が増えるため</li>
+        <li>低Na血症の原因になる</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hd blue">炭酸脱水酵素阻害薬（アセタゾラミド）</div>
+    <div class="bd">
+      <ul class="cl">
+        <li>近位でHCO₃⁻吸収を止める。Na利尿作用は弱く、利尿以外の目的で使うことが多い</li>
+        <li>緑内障、月経前緊張症、中枢性睡眠時無呼吸、周期性四肢麻痺の予防</li>
+        <li>サリチル酸・フェノバルビタールの排泄促進（重炭酸と一緒に尿をアルカリ化）</li>
+        <li>ループ・サイアザイドによる<b>代謝性アルカローシス</b>の改善（例：成人 250〜500 mg/日＋KCl）</li>
+        <li>副作用：AG正常代謝性アシドーシス、低K</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hd purple">K保持性・トルバプタン・カルペリチド</div>
+    <div class="bd">
+      <ul class="cl">
+        <li><b>トリアムテレン</b>：ENaCを直接止める → Liddle症候群に</li>
+        <li><b>トルバプタン</b>（V2拮抗）：他剤で不十分な心不全・肝硬変の体液貯留、SIADHの低Na、ADPKDの進行抑制。急激なNa上昇と肝障害に注意（入院で始める）</li>
+        <li><b>カルペリチド</b>（ハンプ）：心房性Na利尿ペプチド。KDIGOはAKIの予防・治療には勧めていない。血圧低下に注意</li>
+      </ul>
+      <div class="hl hl-amber">薬剤費に注意。原典ではサムスカ7.5 mgが1日1,084円。<b>2026年はサムスカOD錠7.5 mgが715.5円、後発品（OD錠7.5 mg）は269.6円</b>。高い薬は退院先・施設入所の妨げになることがある。</div>
+      <div class="memo">✎ 手書きメモ：「高い、7.5mg 1084円/日」</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hd dark">体重を測る</div>
+    <div class="bd">
+      <div class="hl hl-green">至適体重を決めておくと、効果判定と量の調節の目安になる。尿量はカテーテル抜去後や自宅では不正確 → <b>体重を毎日</b>。</div>
+      <table class="tbl">
+        <tr><th>場面</th><th>目安（原典の引用どおり）</th></tr>
+        <tr><td class="l">浮腫のない肝硬変の腹水</td><td>0.3〜0.5 kg/日 以上は減らさない</td></tr>
+        <tr><td class="l">心不全</td><td>3日以内に2 kg以上増えたら利尿薬を増量（2017年版GL）</td></tr>
+        <tr><td class="l">ネフローゼ症候群</td><td>1日1 kg程度以下の減少になるよう調節（2011年指針）</td></tr>
+      </table>
+      <div class="small">いずれも成人の目安。小児は体重あたりで考える。</div>
+      <div class="memo">✎ 手書きメモ：「体重測定大切」</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hd green">利尿作用のある「利尿薬でない薬」</div>
+    <div class="bd">
+      <ul class="cl">
+        <li><b>SGLT2阻害薬</b>：近位でグルコースとNa⁺の吸収を止める。ダパグリフロジン（フォシーガ）・エンパグリフロジン（ジャディアンス）は<b>慢性心不全と慢性腎臓病</b>に適応（CKDはダパ 2021年8月、エンパ 2024年2月）</li>
+        <li><b>ARNI</b>（エンレスト）：BNPの分解を止める薬とARBの合剤。<b>2024年3月に小児用（粒状錠、1歳以上の慢性心不全）</b>が承認</li>
+        <li>原典の結び：これからは「尿を出す」より「臓器障害を良くする」ための利尿作用の使い方が主流に</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ⑥ 小児量 -->
+<div class="tab" id="t5">
+  <div class="hl hl-red">日本の添付文書には、ラシックス（錠）・アルダクトンAとも<b>小児用量の記載がない</b>。下は出典を確かめられたものだけ。院内の決まりと最新の資料で必ず確認。</div>
+  <div class="card">
+    <div class="hd amber">フロセミド（生後4週以降の小児）</div>
+    <div class="bd" style="overflow-x:auto">
+      <table class="tbl">
+        <tr><th>経路</th><th>量</th><th>間隔</th><th>上限</th></tr>
+        <tr><td class="l">経口</td><td>0.5〜2 mg/kg/回</td><td>6〜12時間ごと</td><td>6 mg/kg/回</td></tr>
+        <tr><td class="l">静注（間欠）</td><td>0.5〜2 mg/kg/回</td><td>6〜12時間ごと</td><td>6 mg/kg/回</td></tr>
+        <tr><td class="l">持続静注</td><td>0.05〜0.5 mg/kg/時</td><td>少量から調節</td><td>1 mg/kg/時</td></tr>
+      </table>
+      <ul class="cl" style="margin-top:6px">
+        <li>効かなければ増量：経口は6〜8時間後に1〜2 mg/kg/回ずつ、静注は2時間後に1 mg/kg/回ずつ</li>
+        <li>静注は20分以上かけ、0.5 mg/kg/分か4 mg/分の遅い方まで（速いと耳鳴・難聴）</li>
+        <li>黄疸のある乳児・核黄疸のおそれがある乳児には禁忌</li>
+        <li>新生児は別の新生児用プロトコル</li>
+      </ul>
+      <div class="small">出典：Perth Children's Hospital Medication Monograph「Furosemide」（2024年7月見直し）</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hd purple">新生児（オーストラリア クイーンズランド州 新生児モノグラフ）</div>
+    <div class="bd" style="overflow-x:auto">
+      <table class="tbl">
+        <tr><th>薬</th><th>経口量</th><th>見るもの</th></tr>
+        <tr><td class="l">スピロノラクトン</td><td>0.5〜1 mg/kg 1日1回（12時間ごとに分けても可）<br>最大 3 mg/kg/日</td><td>電解質、とくにK</td></tr>
+        <tr><td class="l">ヒドロクロロチアジド</td><td>1〜2 mg/kg 12時間ごと</td><td>電解質、尿素、血糖、尿量、血圧</td></tr>
+      </table>
+      <div class="small">出典：Queensland Clinical Guidelines Neonatal monograph（Spironolactone 2024年3月、Hydrochlorothiazide 2025年7月）</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hd green">エンレスト粒状錠小児用（日本の添付文書）</div>
+    <div class="bd" style="overflow-x:auto">
+      <table class="tbl">
+        <tr><th>体重</th><th>開始（1回）</th><th>目標（1回）</th></tr>
+        <tr><td class="l">40 kg未満</td><td>0.8 mg/kg</td><td>3.1 mg/kg</td></tr>
+        <tr><td class="l">40〜50 kg未満</td><td>0.8 mg/kg</td><td>150 mg</td></tr>
+        <tr><td class="l">50 kg以上</td><td>50 mg</td><td>200 mg</td></tr>
+      </table>
+      <div class="small">1歳以上の慢性心不全。1日2回、2〜4週ごとに増量。12.5 mg・31.25 mgの粒状錠を組み合わせる。出典：ノバルティス ファーマ 2024年3月26日発表</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hd dark">載せていないもの</div>
+    <div class="bd small">アゾセミド・トラセミド・トリクロルメチアジド・アセタゾラミド・トルバプタン・エプレレノンなどの小児量は、今回は確かめられる出典が手に入らなかったので載せていない。日本のものでは「先天性心疾患並びに小児期心疾患の診断検査と薬物療法ガイドライン（2018年改訂版）」の利尿薬の項と小児薬用量の表が当たり先。</div>
+  </div>
+</div>
+
+<!-- ⑦ 暗記カード -->
+<div class="tab" id="t6">
+  <div class="fc" id="fc"><div class="q" id="fq"></div><div class="t" id="ft"></div><div class="a" id="fa"></div></div>
+  <div class="btns"><button class="btn" id="bShow">答え</button><button class="btn pri" id="bNext">次へ</button></div>
+  <div class="small" id="fcount" style="text-align:center;margin-top:6px"></div>
+</div>
+
+<!-- ⑧ 更新点・出典 -->
+<div class="tab" id="t7">
+  <div class="card">
+    <div class="hd green">2021年版から直したところ</div>
+    <div class="bd">
+      <ul class="cl">
+        <li><b>フィネレノン</b>：「未承認」→ 2型糖尿病合併CKD、さらに<b>2025年12月に慢性心不全</b>の適応追加（心不全はeGFR≥60で20→40 mg、25〜60未満で10→20 mg）</li>
+        <li><b>心不全GL 2025年改訂版</b>（2025年3月）：SGLT2阻害薬がHFrEF〜HFpEFでクラスI、フィネレノンがHFmrEF・HFpEFでIIa</li>
+        <li><b>SGLT2阻害薬</b>：ダパ・エンパとも慢性心不全と慢性腎臓病に適応</li>
+        <li><b>ARNI</b>：2024年3月に小児用粒状錠（1歳以上の慢性心不全）</li>
+        <li><b>トルバプタン</b>：剤形はOD錠7.5/15/30 mg・顆粒1%に。後発品が出て、OD錠7.5 mgは先発715.5円／後発269.6円（原典は1日1,084円）</li>
+        <li><b>MR拮抗薬の禁忌</b>：現行の添付文書で確認し直した。スピロノラクトンは原典の表になかったアジソン病・エプレレノン/エサキセレノン/ミトタン併用も禁忌（2025年3月版）。エプレレノンは効能ごとに分かれ、全効能でCCr＜30、高血圧のみCCr＜50・アルブミン尿のある糖尿病・K製剤（2026年10月版）。エサキセレノンはK製剤併用も禁忌</li>
+        <li><b>規格の訂正</b>：ダイアモックス錠は250 mg（原典の「50 mg」は誤植とみられる）。フロセミド細粒は後発品の4%製剤</li>
+        <li><b>目の副作用</b>：アセタゾラミド・HCTZ・インダパミドに急性近視・閉塞隅角緑内障・脈絡膜滲出（2025年）</li>
+        <li><b>小児量</b>：出典を確かめられたものだけ⑥にまとめた</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hd dark">出典</div>
+    <div class="bd small">
+      <ul class="cl">
+        <li>志水英明：利尿薬のオーバービュー．レジデントノート 23(9)：1350-1357, 2021（もとの資料。図表はすべて作り直し）</li>
+        <li>各添付文書（KEGG MEDICUS・PMDA・バイエル薬品の電子添文。2026年12月閲覧）：アルダクトンA（2025年3月）、セララ（2026年10月）、ミネブロ、ケレンディア（2026年3月）、サムスカ、ラシックス</li>
+        <li>KEGG MEDICUS 商品一覧（トルバプタン・エプレレノンの薬価）</li>
+        <li>厚生労働省 令和7年度第1回医薬品等安全対策部会 資料2-2（使用上の注意の改訂）</li>
+        <li>日本循環器学会/日本心不全学会：心不全診療ガイドライン 2025年改訂版（CareNet 2025年の紹介記事で確認）</li>
+        <li>バイエル薬品 2025年12月22日（フィネレノン慢性心不全）、ベーリンガーインゲルハイム 2024年2月9日（ジャディアンスCKD）、アストラゼネカ・小野 2021年8月25日（フォシーガCKD）、ノバルティス 2024年3月26日（エンレスト小児）</li>
+        <li>Perth Children's Hospital Medication Monograph: Furosemide</li>
+        <li>Queensland Clinical Guidelines Neonatal monographs: Spironolactone, Hydrochlorothiazide</li>
+      </ul>
+      <div style="margin-top:6px">薬価は2026年12月時点のKEGG掲載値。改定で変わる。</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const D=[
+{c:'CA阻害薬',col:'#2563eb',g:'アセタゾラミド',b:'ダイアモックス',s:'錠250 mg／末／注射用500 mg',up:'原典の「錠剤50 mg」は誤り（錠は250 mg）。2025年に急性近視・閉塞隅角緑内障の注意が追加'},
+{c:'ループ',col:'#b45309',g:'フロセミド',b:'ラシックス',s:'錠10・20・40 mg／注20・100 mg（細粒は後発品の4%）',up:'2026年の薬価：ラシックス錠20 mg 10.5円、後発品 6.5円'},
+{c:'ループ',col:'#b45309',g:'アゾセミド',b:'ダイアート',s:'錠30・60 mg'},
+{c:'ループ',col:'#b45309',g:'トラセミド',b:'ルプラック',s:'錠4・8 mg'},
+{c:'サイアザイド系',col:'#16a34a',g:'トリクロルメチアジド',b:'フルイトラン',s:'錠1・2 mg'},
+{c:'サイアザイド系',col:'#16a34a',g:'ヒドロクロロチアジド',b:'ヒドロクロロチアジド錠',s:'錠12.5・25 mg／細粒10%（ARBとの合剤あり）',up:'2025年に急性近視・閉塞隅角緑内障・脈絡膜滲出が重大な副作用に（合剤も）'},
+{c:'サイアザイド類似',col:'#16a34a',g:'インダパミド',b:'ナトリックス',s:'錠1・2 mg',up:'2025年に急性近視・閉塞隅角緑内障・脈絡膜滲出が重大な副作用に'},
+{c:'K保持性（MRA）',col:'#7c3aed',g:'スピロノラクトン',b:'アルダクトンA',s:'錠25・50 mg／細粒10%',up:'禁忌：無尿・急性腎不全、高K、アジソン病、タクロリムス・エプレレノン・エサキセレノン・ミトタン併用（2025年3月版）'},
+{c:'K保持性（MRA）',col:'#7c3aed',g:'カンレノ酸カリウム',b:'ソルダクトン',s:'静注用100・200 mg'},
+{c:'K保持性（MRA）',col:'#7c3aed',g:'エプレレノン',b:'セララ',s:'錠25・50・100 mg（心不全は25・50 mgのみ）',up:'後発品あり。薬価：セララ25 mg 17.9円、後発 10.8円'},
+{c:'K保持性（MRA）',col:'#7c3aed',g:'エサキセレノン',b:'ミネブロ',s:'錠・OD錠 1.25・2.5・5 mg',up:'OD錠が加わった。適応は高血圧のみ'},
+{c:'K保持性（MRA）',col:'#7c3aed',g:'フィネレノン',b:'ケレンディア',s:'錠10・20 mg（心不全では40 mg/日まで増量）',up:'原典では未承認。2型糖尿病合併CKD、2025年12月に慢性心不全を追加'},
+{c:'K保持性',col:'#7c3aed',g:'トリアムテレン',b:'トリテレン',s:'カプセル50 mg'},
+{c:'浸透圧利尿薬',col:'#64748b',g:'D-マンニトール',b:'20%マンニットール注射液',s:'注300 mL'},
+{c:'V2受容体拮抗薬',col:'#db2777',g:'トルバプタン',b:'サムスカ',s:'OD錠7.5・15・30 mg／顆粒1%（後発OD錠3.75 mgもあり）',up:'原典の錠・細粒からOD錠・顆粒に。後発品が出て、OD錠7.5 mgは先発715.5円／後発269.6円（原典では1日1,084円）'},
+{c:'心房性Na利尿ペプチド',col:'#0891b2',g:'カルペリチド',b:'ハンプ注射用',s:'1,000 μg'}
+];
+const CH=['ループ','サイアザイド','MRA','更新あり','後発品','高い'];
+const strip2=s=>String(s||'');
+let q2='',ch='';
+function rd(){
+ const k=(q2||ch).trim();
+ const map={'更新あり':x=>!!x.up,'後発品':x=>/後発/.test((x.up||'')+x.s),'高い':x=>/トルバプタン|フィネレノン/.test(x.g),'MRA':x=>/MRA/.test(x.c),'サイアザイド':x=>/サイアザイド/.test(x.c),'ループ':x=>/ループ/.test(x.c)};
+ const f=ch&&!q2?map[ch]:(x=>!k||(x.c+x.g+x.b+x.s+(x.up||'')).includes(k));
+ const h=D.filter(f);
+ document.getElementById('list').innerHTML=h.length?h.map(x=>`<div class="dr" style="--c:${x.col}"><div class="cls">${x.c}</div><h3>${x.g}<span>${x.b}</span></h3><div class="sp">${x.s}</div>${x.up?`<div class="up">更新：${x.up}</div>`:''}</div>`).join(''):'<div class="empty">該当なし</div>';
+}
+document.getElementById('chips').innerHTML=CH.map(c=>`<button class="chip" data-c="${c}">${c}</button>`).join('');
+document.getElementById('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;ch=ch===b.dataset.c?'':b.dataset.c;q2='';document.getElementById('q').value='';document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.c===ch));rd()};
+document.getElementById('q').oninput=e=>{q2=e.target.value;ch='';document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));rd()};
+rd();
+document.getElementById('nav').onclick=e=>{const b=e.target.closest('.tab-btn');if(!b)return;document.querySelectorAll('.tab-btn').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i==b.dataset.t));scrollTo(0,0);b.scrollIntoView({inline:'nearest',block:'nearest'});try{localStorage.setItem('rinyo.tab',b.dataset.t)}catch(_){}};
+try{const t=localStorage.getItem('rinyo.tab');if(t)document.querySelector(`.tab-btn[data-t="${t}"]`)?.click()}catch(_){}
+const C=[
+['ループ利尿薬が止めるのは？','ヘンレ太い上行脚の Na⁺-K⁺-2Cl⁻ 共輸送体（NKCC2）'],
+['サイアザイドが止めるのは？','遠位曲尿細管の Na⁺-Cl⁻ 共輸送体（NCC）'],
+['Na⁺再吸収の割合（近位／太い上行脚／遠位／集合管）','60%／30%／7%／2〜3%'],
+['代謝性アシドーシスを起こす利尿薬','炭酸脱水酵素阻害薬、MR拮抗薬'],
+['尿Caを減らす（高Ca・腎結石に使える）のは？','サイアザイド系（ループは尿Caを増やす）'],
+['低Naを見たら疑う利尿薬','サイアザイド系'],
+['フロセミドの経口BAと静注→経口の換算','10〜100%（平均約50%）→ とりあえず2倍'],
+['腎性尿崩症で尿量を減らすのは？','サイアザイド系（近位でNa⁺と水の吸収が増える）'],
+['Liddle症候群に使う利尿薬','トリアムテレン（ENaCを直接止める）'],
+['MRA開始後のK・Crチェック','3日目・1週後・以後3か月まで毎月'],
+['MRA開始量','スピロノラクトン12.5 mg/日（エプレレノン25 mg/日）'],
+['フィネレノンの適応（2026年）','2型糖尿病合併CKD＋慢性心不全（2025年12月追加）'],
+['トルバプタンの適応','他剤で不十分な心不全・肝硬変の体液貯留、SIADHの低Na、ADPKD'],
+['心不全の体重目安（2017年版GL）','3日以内に2 kg以上増えたら利尿薬を増量'],
+['小児フロセミド（4週以降）経口・静注','0.5〜2 mg/kg/回 6〜12時間ごと、上限6 mg/kg/回（PCH）'],
+['カルペリチドをAKIに使う？','KDIGOは予防・治療とも勧めていない']
+];
+let deck=[],i=0;
+function build(){deck=C.map(([t,a])=>({t,a}));for(let j=deck.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[deck[j],deck[r]]=[deck[r],deck[j]]}i=0;show()}
+function show(){const d=deck[i];const fc=document.getElementById('fc');fc.classList.remove('open');document.getElementById('fq').textContent='Q';document.getElementById('ft').textContent=d.t;document.getElementById('fa').innerHTML=d.a;document.getElementById('fcount').textContent=`${i+1} / ${deck.length}`}
+document.getElementById('fc').onclick=()=>document.getElementById('fc').classList.toggle('open');
+document.getElementById('bShow').onclick=()=>document.getElementById('fc').classList.add('open');
+document.getElementById('bNext').onclick=()=>{i=(i+1)%deck.length;if(i===0)build();else show()};
+build();
+</script>
+<script data-mini-sw>(function(){if(!/\/tools\/[^/]*$/.test(location.pathname))return;var root=location.pathname.replace(/tools\/[^/]*$/,"");if("serviceWorker"in navigator)navigator.serviceWorker.register(root+"sw.js").catch(function(){});if(navigator.standalone===true&&window.top===window){addEventListener("DOMContentLoaded",function(){var a=document.createElement("a");a.href=root;a.textContent="\u2039 ミニ置き場";a.style.cssText="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;background:rgba(20,24,32,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;padding:10px 14px;border-radius:20px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.3)";document.body.appendChild(a)})}})()</script>
+</body>
+</html>
