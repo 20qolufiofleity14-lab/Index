@@ -263,6 +263,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .skr.on{border-color:var(--hp)}.skr.lock{opacity:.75}.skn{font-size:14px}.cost{font-size:11px;color:var(--gold);margin-right:6px}
 .chain div{opacity:0;animation:chainin .3s forwards;color:var(--gold);font-size:13px}@keyframes chainin{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
 .door.dsm{padding:8px 10px}.door.dsm .di{font-size:24px;width:32px}.door.dsm .dt{font-size:14px}
+.it.uq{border-color:#ffd24a;background:linear-gradient(135deg,rgba(255,210,74,.16),rgba(255,79,163,.12));box-shadow:0 0 12px rgba(255,210,74,.35)}.it.uq .rr{background:#c9302c;color:#fff}
+.uqd{font-size:12px;color:var(--gold);margin-top:3px;line-height:1.5}.uqm{font-size:16px;text-shadow:0 0 8px rgba(255,210,74,.7)}
+.trt{display:inline-block;font-size:11px;padding:0 6px;margin-right:4px;border-radius:5px;border:1px solid #ff8080;color:#ff8080}
+.dxu{font-size:12px;margin:4px 0;padding:5px 8px;border-radius:8px;border:1px dashed #4a4170;color:var(--dim);line-height:1.5}.dxu.got{border:1px solid var(--gold);color:var(--gold)}
 
 </style>
 </head>
@@ -527,18 +531,54 @@ const SKILLS=[
 ];
 const SKID={};SKILLS.forEach(k=>SKID[k.id]=k);
 const ACT_MAX=4;
+/* ---------- ボス専用の装備（そのボスだけが落とす。深層で倒すほど本体の数値が高い） ---------- */
+const UNIQ={
+ base:{s:"h",n:"偽ホルモン王の王冠",k:"fake",d:"1戦闘に1回、まちがえても正解と同じ攻撃をする（記録はまちがいのまま）"},
+ growth:{s:"c",n:"魔樹竜の年輪",k:"ring",d:"この潜りで進んだ1階ごとに こうげき +2%（最大 +100%）"},
+ thy:{s:"w",n:"甲状腺嵐の爪",k:"storm",d:"ゾーンが2問ぶん早く上がる"},
+ ca:{s:"s",n:"副甲状腺の骨靴",k:"bone",d:"防御に最大HPの2%を足す。防御で減らせる上限 7割→8割5分"},
+ water:{s:"a",n:"尿崩の水龍のうろこ",k:"water",d:"1問ごとの回復が2倍。受けたダメージの25%をすぐ回復"},
+ pub:{s:"b",n:"朱雀王の羽",k:"wing",d:"シールド2倍。残ったシールドを次の戦闘へ持ち越す"},
+ adr:{s:"w",n:"クライシス魔神の角",k:"crisis",d:"HPが5割以下で こうげき×1.8。ストレスドーズの回復2倍"},
+ dsd:{s:"r",n:"迷宮主の分かれ道",k:"double",d:"正解すると30%で もう1回攻撃"},
+ dm:{s:"w",n:"DKA大魔王の杖",k:"dka",d:"会心率 +15%、会心のダメージ +100%"},
+ tum:{s:"h",n:"深淵の腫瘍王の眼",k:"abyss",d:"ボス・中ボスへのダメージ +80%"},
+ ftest:{s:"c",n:"大賢者の負荷試験管",k:"sage",d:"💡の上限 +3、技に使う💡 −1（最低1）"},
+ ccs:{s:"b",n:"霊王の長期フォロー表",k:"follow",d:"たおれたときの強化 +2"},
+ drug:{s:"g",n:"大魔神の薬箱",k:"drug",d:"戦闘のはじめに💡 +1"},
+ sum:{s:"w",n:"魔王エンドクリンの王笏",k:"king",d:"覚えた問題の知識ボーナスが2倍"},
+};
+function uqOn(st,k){const g=st.gear;return SL.some(x=>g[x]&&g[x].u&&UNIQ[g[x].u]&&UNIQ[g[x].u].k===k)}
+/* ---------- 敵の特徴 ---------- */
+const TRAITS={
+ fast:{n:"素早い",d:"強攻撃が2問ごと"},
+ tough:{n:"硬い",d:"こちらのダメージ −30%"},
+ shell:{n:"殻",d:"最大HPの3割のシールド"},
+ regen:{n:"再生",d:"1問ごとに最大HPの5%回復"},
+ double:{n:"2回攻撃",d:"まちがえると2回攻撃される"},
+ drain:{n:"吸収",d:"与えたダメージの半分を回復"},
+ rage:{n:"激昂",d:"HPが半分以下で攻撃×1.5"},
+ curse:{n:"混乱",d:"攻撃が当たると💡を1つ奪う"},
+ evade:{n:"すばしこい",d:"こちらの攻撃を20%でかわす"},
+ thorn:{n:"とげ",d:"こちらの攻撃の10%を跳ね返す"},
+ hurry:{n:"急かす",d:"制限時間 −10秒（時間制限なしなら強攻撃が2問ごと）"},
+};
+const BOSS_TRAITS={base:["curse","evade"],growth:["regen","tough"],thy:["fast","rage"],ca:["tough","shell"],water:["regen","drain"],pub:["fast","evade"],
+ adr:["rage","tough"],dsd:["evade","double"],dm:["drain","curse"],tum:["shell","regen"],ftest:["hurry","tough"],ccs:["regen","curse"],drug:["thorn","double"],sum:["rage","shell","double"]};
 function itemMain(it){return Math.round(SLOT[it.s].base*gF(it.lv)*RAR[it.r].m*(it.q||1)*(1+PLUS*(it.plus||0)))}
 function fxOf(gear,k){let v=0;SL.forEach(s=>{const it=gear[s];if(it)(it.fx||[]).forEach(x=>{if(x[0]===k)v+=x[1]})});return v}
 function areaFx(gear){const o={};SL.forEach(s=>{const it=gear[s];if(it)(it.fx||[]).forEach(x=>{if(x[0]==="area")o[x[2]]=(o[x[2]]||0)+x[1]})});return o}
 const masteryMul=M=>1+M*0.003;        // 覚えた問題1問で こうげき +0.3%
 function hasPas(st,id){return !!(st.sk&&st.sk.pas&&st.sk.pas.includes(id))}
 function pStats(st,M,buffs){const g=st.gear,b=k=>(buffs||[]).reduce((s,x)=>s+(x[0]===k?x[1]:0),0),f=k=>fxOf(g,k),ps=id=>hasPas(st,id);
-  const Me=ps("scholar")?M*1.5:M;
-  const atk=Math.round((5+itemMain(g.w)+(g.g?itemMain(g.g):0))*(1+(f("atkp")+b("atkp"))/100)*masteryMul(Me));
+  const u=k=>uqOn(st,k);
+  const Me=M*(u("king")?2:1)*(ps("scholar")?1.5:1);
+  const atk=Math.round((5+itemMain(g.w)+(g.g?itemMain(g.g):0))*(1+(f("atkp")+b("atkp"))/100)*masteryMul(Me)*(u("ring")?1+Math.min(100,(st.runF||0)*2)/100:1));
   const hp=Math.round((60+itemMain(g.a)+(g.h?itemMain(g.h):0))*(1+(f("hpp")+b("hpp")+(ps("stamina")?20:0))/100)*(1+Me*0.0015));
-  return{atk,hp,heal:itemMain(g.c),def:g.s?itemMain(g.s):0,shield:Math.round((g.b?itemMain(g.b):0)+hp*f("shieldp")/100),
-    crit:5+f("crit")+b("crit"),critMul:2+f("critdmg")/100,combo:f("combo"),guard:Math.min(60,f("guard")+b("guard")),dodge:Math.min(40,f("dodge")),
-    thorns:f("thorns"),drain:f("drain"),regen:f("regen"),regenFlat:g.r?itemMain(g.r):0,rup:f("rup")+(ps("picker")?15:0),fxup:f("fxup"),lowhp:f("lowhp"),bossk:f("bossk"),rev:f("rev")+(ps("curve")?50:0),cas:f("case")+(ps("reason")?50:0),quick:f("quick"),
+  return{atk,hp,heal:itemMain(g.c),def:Math.round((g.s?itemMain(g.s):0)+(u("bone")?hp*.02:0)),defCap:u("bone")?.85:.7,shield:Math.round(((g.b?itemMain(g.b):0)+hp*f("shieldp")/100)*(u("wing")?2:1)),
+    uFake:u("fake"),uStorm:u("storm"),uWater:u("water"),uWing:u("wing"),uCrisis:u("crisis"),uDouble:u("double"),uSage:u("sage"),uFollow:u("follow"),uDrug:u("drug"),
+    crit:5+f("crit")+b("crit")+(u("dka")?15:0),critMul:2+f("critdmg")/100+(u("dka")?1:0),combo:f("combo"),guard:Math.min(60,f("guard")+b("guard")),dodge:Math.min(40,f("dodge")),
+    thorns:f("thorns"),drain:f("drain"),regen:f("regen")*(u("water")?2:1),regenFlat:(g.r?itemMain(g.r):0)*(u("water")?2:1),rup:f("rup")+(ps("picker")?15:0),fxup:f("fxup"),lowhp:f("lowhp"),bossk:f("bossk")+(u("abyss")?80:0),rev:f("rev")+(ps("curve")?50:0),cas:f("case")+(ps("reason")?50:0),quick:f("quick"),
     time:f("time")+b("time"),fifty:Math.min(60,f("fifty")+b("fifty")),sparkp:f("sparkp"),drop:f("drop")+b("drop")+(ps("picker")?30:0),luck:f("luck"),
     first:f("first"),revive:f("revive")>0,akapen:f("akapen"),tape:f("tape"),homeo:f("homeo"),pump:f("pump")>0||ps("spirit"),
     early:ps("early"),grit:ps("grit"),insight:ps("insight"),picker:ps("picker"),rest:ps("rest"),area:areaFx(g)}}
@@ -550,7 +590,7 @@ function dmgRoll(P,o){const z=zoneOf(o.streak||0);const zm=1+(ZM[z]-1)*(1+P.comb
     *(o.quick?1+P.quick/100:1)*(o.low?1+P.lowhp/100:1)*(1+(o.tape||0)*P.tape/100)*(o.boost?3:1);
   return Math.max(1,Math.round(P.atk*m*rnd(.9,1.1)))}
 // 受けるダメージ（シールドの前）。防御は最大で7割まで減らす
-function hurtRoll(P,atk,strong){let d=atk*(strong?1.3:1)*(strong&&P.grit?.6:1)*(1-P.guard/100)*rnd(.9,1.1);d-=Math.min(P.def,d*.7);return Math.max(1,Math.round(d))}
+function hurtRoll(P,atk,strong){let d=atk*(strong?1.3:1)*(strong&&P.grit?.6:1)*(1-P.guard/100)*rnd(.9,1.1);d-=Math.min(P.def,d*(P.defCap||.7));return Math.max(1,Math.round(d))}
 function rollRarity(boost){const w=[55,28,12,4.5,.5].map((x,i)=>i===0?Math.max(5,x-boost*20):x*(1+boost*i*.6));let t=w.reduce((a,b)=>a+b),r=Math.random()*t;for(let i=0;i<w.length;i++){if(r<w[i])return i;r-=w[i]}return 0}
 /*MATH-END*/
 
@@ -582,11 +622,11 @@ function mkItem(s,lv,r,dg,maxRegion,extra){const it={id:(UID++).toString(36),s,l
 // 宝石の祝福：装備に効果を1つ足す（同じ種類が既にあれば数値を上乗せ）。★は足さない
 function gemFx(it,dg,maxRegion){const k=pick(fxKeys(Math.max(it.r,2)).filter(k=>!FX[k].sp));const ex=it.fx.find(x=>x[0]===k&&k!=="area");
   if(ex){ex[1]+=fxVal(k,it.r);return fxText(ex,dg)}pushFx(it,k,dg,maxRegion);return fxText(it.fx[it.fx.length-1],dg)}
-function itemName(it){const sp=it.fx.find(x=>SPNAME[x[0]]);return (sp?SPNAME[sp[0]]:RAR[it.r].pre?RAR[it.r].pre+" ":"")+it.b+(it.plus?" +"+it.plus:"")}
+function itemName(it){if(it.u&&UNIQ[it.u])return UNIQ[it.u].n+(it.plus?" +"+it.plus:"");const sp=it.fx.find(x=>SPNAME[x[0]]);return (sp?SPNAME[sp[0]]:RAR[it.r].pre?RAR[it.r].pre+" ":"")+it.b+(it.plus?" +"+it.plus:"")}
 function fxText(x,dg){const d=FX[x[0]];if(!d)return"";if(x[0]==="area"){const r=dg.regions.find(r=>r.id===x[2]);return (r?r.name:"?")+"の敵に こうげき+"+x[1]+"%"}
   if(d.lo===d.hi&&d.u==="")return d.n;if(d.pre)return d.n+x[1]+d.u;return d.n+(d.neg?" −":" +")+x[1]+d.u}
 // 完全下位：本体の数値もレア度も効果も、いまの装備を何ひとつ上回らない
-function worse(n,c){if(!c)return false;if(itemMain(n)>itemMain(c)||n.r>c.r)return false;
+function worse(n,c){if(!c||n.u)return false;if(itemMain(n)>itemMain(c)||n.r>c.r)return false;
   return n.fx.every(x=>c.fx.some(y=>y[0]===x[0]&&(x[0]!=="area"||y[2]===x[2])&&y[1]>=x[1]))}
 
 /* ---------- 保存（ENDO QUEST の記録はそのまま。迷宮は mz に入れる） ---------- */
@@ -621,7 +661,8 @@ const spEarned=()=>{const s=ST();mastery();return 1+Object.keys(s.first).length+
 const spSpent=()=>{const s=ST();return Object.keys(s.sk.learned).reduce((t,id)=>t+(SKID[id]?SKID[id].sp:0),0)};
 const spLeft=()=>spEarned()-spSpent();
 const pasMax=()=>Math.min(5,2+Math.floor(Object.keys(ST().first).length/4));
-const sparkMax=()=>P().insight?7:5;
+const sparkMax=()=>{const p=P();return 5+(p.insight?2:0)+(p.uSage?3:0)};
+const skCost=k=>Math.max(1,k.c-(P().uSage?1:0));
 const P=()=>pStats(ST(),mastery(),ST().buffs);
 
 /* ---------- 階と地域 ---------- */
@@ -652,7 +693,9 @@ function toast(t){const d=document.createElement("div");d.className="toast";d.in
 
 /* ---------- 装備の表示 ---------- */
 function itemHTML(it,opt){opt=opt||{};if(!it)return`<div class="it empty">なし</div>`;const S=SLOT[it.s];
-  return`<div class="it r${it.r}"><div class="ih"><span class="rr">${RAR[it.r].n}</span><b>${esc(itemName(it))}</b><span class="ilv">B${it.lv}F</span></div>
+  const U=it.u&&UNIQ[it.u];
+  return`<div class="it r${it.r}${U?" uq":""}"><div class="ih"><span class="rr">${U?"専用":RAR[it.r].n}</span><b>${esc(itemName(it))}</b><span class="ilv">B${it.lv}F</span></div>
+   ${U?`<div class="uqd">◆ ${esc(U.d)}</div>`:""}
    <div class="im">${S.stat} <b>${fmt(itemMain(it))}</b>${opt.diff!=null?` <span class="${opt.diff>=0?"up":"down"}">${opt.diff>=0?"▲":"▼"}${fmt(Math.abs(opt.diff))}</span>`:""}</div>
    ${it.fx.length?`<ul class="ifx">${it.fx.map(x=>`<li>${esc(fxText(x,DG))}</li>`).join("")}</ul>`:""}</div>`}
 
@@ -683,6 +726,7 @@ function mapScreen(){const s=ST(),p=P(),M=mastery(),f=s.inRun?s.f:s.cp,e=eStats(
    <li>たおれても装備は残る。かわりに装備を1つ強化（進んだ15階ごとに +1 増える。+1 で本体 +12%）。ボスを初めて倒すと強化ストック +1。</li>
    <li>装備は8部位。レア度アップ・効果アップの装備を集めると、次に拾う装備が良くなる。★は SSR 以上だけの特別な効果。</li>
    <li>スキル：正解でたまる💡で技を使う。常時効果はつけておくだけ。ポイントはボス撃破と覚えた問題で増える。</li>
+   <li>ボスはそれぞれ専用の★装備を落とす（図鑑で集まり具合が見られる）。敵には「素早い」「殻」「再生」などの特徴がつくことがある。</li>
    <li>ときどき出来事：回復の泉、宝箱、祭壇、鍛冶神の祝福（連鎖で強化）、宝石の祝福（装備に効果が宿る）、当直の呼び出し（強敵）、近道、差し入れ。</li>
    <li>問題をまちがえずに答えられた数＝「覚えた問題」。多いほど こうげき・HP が上がる。</li>
    <li>ボスを倒すとアカデミーのコイン +2（1日2回まで）。答えは修行巻物の記録にも入る。</li></ul></details>`;
@@ -726,10 +770,14 @@ function skillScreen(){const s=ST(),sk=s.sk,left=spLeft();
 
 /* ================= 図鑑 ================= */
 function dexScreen(){
-  let h=`<div class="h1">図鑑</div><div class="lead">地域ごとの問題と、出会った敵。棒は「覚えた問題」の割合。</div>`;
+  const nu=Object.keys(ST().uq||{}).filter(k=>DG.regions.some(r=>r.id===k)).length,tu=DG.regions.filter(r=>UNIQ[r.id]).length;
+  let h=`<div class="h1">図鑑</div><div class="lead">地域ごとの問題、出会った敵、ボスの専用装備。棒は「覚えた問題」の割合。</div><div class="daily">専用装備 ${nu} / ${tu} 集めた。2回目からは20%で落ちる。本体の数値は、いちばん深く倒したボスの階の8割か、倒した階の深いほうに合わせて出る。</div>`;
   h+=DG.regions.map((r,i)=>{const n=r.pool.length,m=masteredIn(r.pool),sn=r.pool.filter(q=>D.qs[q[0]]).length;
     const mons=[...r.en,r.mid,r.boss].map((e,k)=>{const seen=D.seen[r.id+":"+k];return`<div class="dm"><div style="${seen?"":"filter:brightness(0) opacity(.4)"}">${monSVG(e[1],"",{boss:k===4})}</div><span>${seen?esc(e[0]):"？？？"}</span></div>`}).join("");
+    const U=UNIQ[r.id],got=ST().uq&&ST().uq[r.id],bt=BOSS_TRAITS[r.id]||[];
     return`<div class="dexr"><div class="dh"><b>B${i*10+1}〜${i*10+10}F ${esc(r.name)}</b><span class="sm dim">${esc(r.sub)}</span></div>
+     ${U?`<div class="dxu ${got?"got":""}">${got?`◆ ${esc(U.n)}（${SLOT[U.s].n}・最高 B${got}F産）<br><span class="dim">${esc(U.d)}</span>`:`◆ 専用装備：？？？（${SLOT[U.s].n}）`}</div>`:""}
+     ${bt.length&&D.seen[r.id+":4"]?`<div class="sm dim">ボスの特徴：${bt.map(t=>TRAITS[t].n).join("・")}</div>`:""}
      <div class="sm dim">見た ${sn}/${n} ・ 覚えた ${m}/${n}</div><div class="bar"><i style="width:${n?m/n*100:0}%"></i></div><div class="dmons">${mons}</div></div>`}).join("");
   const oc=Object.keys(D.cards||{}).length;if(oc)h+=`<p class="sm dim">前のENDO QUESTで集めたカード ${oc}枚（強化ストックに引き継ぎ済み）</p>`;
   h+=`<p class="sm dim">B${NREG()*10+1}F から先は「深層」。全分野から出題され、敵はさらに強くなる。終わりはない。</p>`;
@@ -775,7 +823,7 @@ function recScreen(){const set=D.mz.set,s=ST();
 
 /* ================= 潜る ================= */
 let B=null,busy=false;
-function startRun(){const s=ST();s.f=s.cp;s.inRun=true;s.hp=P().hp;s.buffs=[];s.used=[];s.spark=0;s.revUsed=false;s.runs++;
+function startRun(){const s=ST();s.f=s.cp;s.inRun=true;s.runF=0;s.shCarry=0;s.hp=P().hp;s.buffs=[];s.used=[];s.spark=0;s.revUsed=false;s.runs++;
   s.log={from:s.cp,q:0,c:0,kills:0,skips:0,drops:0,rv:0};D.plays[dkey()]=(D.plays[dkey()]||0)+1;save();enterFloor(true)}
 function resumeRun(){const s=ST();if(s.hp==null)s.hp=P().hp;if(!s.log)s.log={from:s.f,q:0,c:0,kills:0,skips:0,drops:0,rv:0};enterFloor(true)}
 
@@ -794,7 +842,7 @@ function drawStat(){const s=ST(),p=P(),st=$("#st");if(!st)return;const hr=clamp(
   $("#esc").onclick=()=>{if(busy)return;if(confirm("迷宮を出ますか？（いまの階から「つづき」で再開できます）"))leaveBattle()};
   const z=B?zoneOf(B.streak):0,bt=$("#bt");if(bt){bt.classList.remove("z1","z2","z3");if(z)bt.classList.add("z"+z)}
   const zt=$("#zt");if(zt)zt.innerHTML=z?`<div class="zt">${ZN[z]} ×${ZM[z]} ・ ${B.streak}連続</div>`:"";
-  if(B){const e=$("#ehp");if(e)e.style.width=Math.max(0,B.en.hp/B.en.max*100)+"%";const t=$("#etn");if(t)t.innerHTML=B.en.role===3?`<span class="gold">あと${Math.max(0,2-B.t)}問で逃げる</span>`:`強攻撃まで ${3-B.t%3}`}}
+  if(B){const e=$("#ehp");if(e)e.style.width=Math.max(0,B.en.hp/B.en.max*100)+"%";const t=$("#etn");if(t)t.innerHTML=B.en.role===3?`<span class="gold">あと${Math.max(0,2-B.t)}問で逃げる</span>`:`強攻撃まで ${strongEvery()-B.t%strongEvery()}`}}
 function leaveBattle(){clearTimeout(QT);clearTimeout(sayT);bgmStop();const el=$("#bt");if(el)el.remove();B=null;save();render()}
 let sayT=null;
 function say(html,then,opt){opt=opt||{};const m=$("#msg");if(!m)return;clearTimeout(sayT);const c=$("#cmd");c.innerHTML="";c.style.display="none";m.style.display="";
@@ -810,7 +858,16 @@ function mkEnemy(f,elite){const reg=regionOf(f),p=P();let role=roleOf(f),src,ix;
   if(role===0){ix=Math.floor(Math.random()*3);src=reg.en[ix];if(!elite&&Math.random()<.04*(1+p.luck/100)){role=3;src=[reg.gold,src[1]];ix=5}}
   else if(role===1){ix=3;src=reg.mid}else{ix=4;src=reg.boss}
   const e=eStats(f,role);const k=elite?2.2:1,ka=elite?1.5:1;
-  return{name:(elite?"当直の ":"")+src[0],sh:src[1],role,boss:role===2,gold:role===3,elite:!!elite,cid:reg.id+":"+ix,hp:Math.round(e.hp*k),max:Math.round(e.hp*k),atk:Math.round(e.atk*ka),reg}}
+  // 特徴：ボスは地域ごとに決まった特徴、中ボス・当直は1つ、雑魚はときどき1つ
+  const all=Object.keys(TRAITS);let tr=[];
+  if(role===2)tr=(BOSS_TRAITS[reg.id]||shuffle(all).slice(0,2)).slice();
+  else if(role===1||elite)tr=[pick(BOSS_TRAITS[reg.id]||all)];
+  else if(role===0&&Math.random()<(deepOf(f)?.5:.2))tr=[pick(all)];
+  const hp=Math.round(e.hp*k);
+  return{name:(elite?"当直の ":"")+src[0],sh:src[1],role,boss:role===2,gold:role===3,elite:!!elite,cid:reg.id+":"+ix,hp,max:hp,atk:Math.round(e.atk*ka),reg,tr,shell:tr.includes("shell")?Math.round(hp*.3):0}}
+const hasT=t=>!!(B&&B.en.tr&&B.en.tr.includes(t));
+const strongEvery=()=>hasT("fast")||(hasT("hurry")&&!D.timer)?2:3;
+const trHTML=en=>en.tr&&en.tr.length?`<p class="sm">${en.tr.map(t=>`<span class="trt">${TRAITS[t].n}</span>`).join("")}<span class="dim"> ${en.tr.map(t=>TRAITS[t].d).join("／")}</span></p>`:"";
 
 function enterFloor(first){const s=ST();busy=false;
   const reg=regionOf(s.f),role=roleOf(s.f);
@@ -850,15 +907,18 @@ function eventFloor(intro){const s=ST(),p=P();let t=EVENTS.reduce((a,e)=>a+e[1],
     const c=$("#cmd");c.style.display="";c.className="cmd win";c.innerHTML=opts.map((o,i)=>`<button class="full" data-b="${i}" style="text-align:left;font-size:15px">✦ ${o[2]}</button>`).join("");
     c.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.b];s.buffs.push([o[0],o[1]]);if(o[0]==="hpp")s.hp=Math.round(s.hp*1.15);SFX.spell();save();drawStat();c.className="cmd win";say(`<p>${o[2]} の加護を得た。</p>`,()=>floorDone(false),{auto:1000})})}}
 
-function spawn(elite){const s=ST(),p=P(),en=mkEnemy(s.f,elite);B={en,t:0,streak:s.streak||0,firstHit:true,shield:p.shield,guard:false,pumped:false,hitThisFloor:B?B.hitThisFloor:false};D.seen[en.cid]=1;save();
+function spawn(elite){const s=ST(),p=P(),en=mkEnemy(s.f,elite);
+  const sh=p.uWing?Math.min(p.shield*2,p.shield+(s.shCarry||0)):p.shield;
+  B={en,t:0,streak:s.streak||0,firstHit:true,shield:sh,guard:false,pumped:false,faked:false,hitThisFloor:B?B.hitThisFloor:false};D.seen[en.cid]=1;
+  if(p.uDrug)s.spark=Math.min(sparkMax(),s.spark+1);save();
   $("#mon").innerHTML=monSVG(en.sh,"",{boss:en.boss,gold:en.gold,mean:en.role===1});$("#enm").textContent=en.name;
-  $("#erv").innerHTML=en.boss?'<span class="rv">BOSS</span>':en.role===1?'<span class="rv">中ボス</span>':en.elite?'<span class="rv">当直</span>':"";
+  $("#erv").innerHTML=(en.boss?'<span class="rv">BOSS</span>':en.role===1?'<span class="rv">中ボス</span>':en.elite?'<span class="rv">当直</span>':"")+en.tr.map(t=>`<span class="rv">${TRAITS[t].n}</span>`).join("");
   drawStat();
   // 瞬殺（雑魚・中ボスで、こちらが十分強いとき）
   if(D.mz.set.autoSkip&&!en.elite&&(en.role===0||en.role===1)&&p.atk*.9>=en.hp){s.log.skips++;s.skips++;
     SFX.hit();monAnim("die");fxs("slash",{s:3,r:-20});say(`<p>${esc(en.name)}を 瞬殺した！</p>`,()=>killEnemy(true),{auto:650});return}
   bgm(en.boss||en.role===1?"boss":"battle");
-  say((en.boss?`<p>ボスの間だ…！</p>`:"")+`<p>${esc(en.name)}が あらわれた！</p>`+(en.gold?`<p class="gold">✨ 逃げ足が速い。2問以内に倒せ！</p>`:"")+(B.shield>0?`<p class="sm" style="color:var(--mp)">名札のシールド ${fmt(B.shield)}</p>`:""),askQ,{auto:en.boss?1400:700})}
+  say((en.boss?`<p>ボスの間だ…！</p>`:"")+`<p>${esc(en.name)}が あらわれた！</p>`+(en.gold?`<p class="gold">✨ 逃げ足が速い。2問以内に倒せ！</p>`:"")+trHTML(en)+(B.shield>0?`<p class="sm" style="color:var(--mp)">名札のシールド ${fmt(B.shield)}</p>`:""),askQ,{auto:en.boss?1400:700})}
 
 /* ---------- 出題 ---------- */
 function chooseQ(){const s=ST(),pool=floorPool(s.f);let P2=pool.filter(q=>!s.used.includes(q[0]));if(!P2.length){s.used=s.used.filter(id=>!pool.some(q=>q[0]===id));P2=pool}
@@ -866,13 +926,13 @@ function chooseQ(){const s=ST(),pool=floorPool(s.f);let P2=pool.filter(q=>!s.use
   if(rv.length&&r<.3){q=pick(rv);isRv=true}else if(un.length&&r<.85)q=pick(un);else q=pick(P2);
   s.used.push(q[0]);if(s.used.length>800)s.used.splice(0,200);return{q,isRv}}
 let QT=null;const QTIME=30;
-function skillBar(){const s=ST();return`<div class="skb">${s.sk.act.map(id=>{const k=SKID[id];return`<button data-sk="${id}" ${s.spark<k.c?"disabled":""}><b>💡${k.c}</b>${esc(k.n)}</button>`}).join("")}</div>`}
+function skillBar(){const s=ST();return`<div class="skb">${s.sk.act.map(id=>{const k=SKID[id];return`<button data-sk="${id}" ${s.spark<skCost(k)?"disabled":""}><b>💡${skCost(k)}</b>${esc(k.n)}</button>`}).join("")}</div>`}
 function askQ(){if(!B)return;const p=P(),{q,isRv}=chooseQ();const fixed=q[2].some(o=>/上記|以上の|①|1と2|ア・イ/.test(o));
-  const order=fixed?[0,1,2,3]:shuffle([0,1,2,3]);const tm=QTIME+(q[5]?Math.min(20,Math.ceil(q[5].length/5)):0)+p.time;
+  const order=fixed?[0,1,2,3]:shuffle([0,1,2,3]);const tm=Math.max(10,QTIME+(q[5]?Math.min(20,Math.ceil(q[5].length/5)):0)+p.time-(hasT("hurry")?10:0));
   B.q={q,isRv,order,t0:Date.now(),done:false,gone:0,tm,boost:false};
-  $("#bt").classList.add("qmode");$("#erv").innerHTML=(B.en.boss?'<span class="rv">BOSS</span>':B.en.role===1?'<span class="rv">中ボス</span>':"")+(isRv?'<span class="rv">リベンジ</span>':"");
+  $("#bt").classList.add("qmode");$("#erv").innerHTML=(B.en.boss?'<span class="rv">BOSS</span>':B.en.role===1?'<span class="rv">中ボス</span>':B.en.elite?'<span class="rv">当直</span>':"")+B.en.tr.map(t=>`<span class="rv">${TRAITS[t].n}</span>`).join("")+(isRv?'<span class="rv">リベンジ</span>':"");
   const m=$("#msg");m.style.display="none";const c=$("#cmd");c.style.display="";c.className="qw win";
-  c.innerHTML=`<div class="qh">${B.t%3===2&&B.en.role!==3?'<span class="tag" style="color:#ff8080">⚠ 力をためている</span>':""}${isRv?'<span class="tag gold">リベンジ</span>':""}${B.guard?'<span class="tag" style="color:var(--mp)">防御中</span>':""}
+  c.innerHTML=`<div class="qh">${(B.t+1)%strongEvery()===0&&B.en.role!==3?'<span class="tag" style="color:#ff8080">⚠ 力をためている</span>':""}${isRv?'<span class="tag gold">リベンジ</span>':""}${B.guard?'<span class="tag" style="color:var(--mp)">防御中</span>':""}
      ${D.timer?'<div class="tm"><i id="tmb"></i></div>':'<div style="flex:1"></div>'}</div>
    <div class="qt">${q[5]?`<div class="qv">${esc(q[5])}</div>`:""}${esc(q[1])}</div><div class="opts">${order.map((oi,k)=>`<button data-o="${oi}"><b>${"ABCD"[k]}</b><span>${esc(q[2][oi])}</span></button>`).join("")}</div>${skillBar()}`;
   c.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>answer(+b.dataset.o,b));
@@ -883,13 +943,13 @@ function askQ(){if(!B)return;const p=P(),{q,isRv}=chooseQ();const fixed=q[2].som
     setTimeout(()=>{if(t.isConnected)t.style.background="#ff9b3b"},tm*600);setTimeout(()=>{if(t.isConnected)t.style.background="var(--red)"},tm*850)}}
 function cutOpts(n){const c=$("#cmd"),q=B.q.q;const left=[0,1,2,3].filter(i=>i!==q[3]&&!c.querySelector(`[data-o="${i}"]`).classList.contains("gone"));
   shuffle(left).slice(0,Math.min(n,left.length-0)).forEach(i=>{c.querySelector(`[data-o="${i}"]`).classList.add("gone");B.q.gone++})}
-function refreshSkb(){const s=ST();document.querySelectorAll("[data-sk]").forEach(b=>{const k=SKID[b.dataset.sk];b.disabled=s.spark<k.c||(k.id==="fifty"||k.id==="cut")&&B.q.gone>=3})}
-function useSkill(id){if(!B||!B.q||B.q.done)return;const s=ST(),p=P(),k=SKID[id];if(!k||s.spark<k.c)return;
+function refreshSkb(){const s=ST();document.querySelectorAll("[data-sk]").forEach(b=>{const k=SKID[b.dataset.sk];b.disabled=s.spark<skCost(k)||(k.id==="fifty"||k.id==="cut")&&B.q.gone>=3})}
+function useSkill(id){if(!B||!B.q||B.q.done)return;const s=ST(),p=P(),k=SKID[id];if(!k||s.spark<skCost(k))return;
   if((id==="fifty"||id==="cut")&&B.q.gone>=3)return;
-  s.spark-=k.c;SFX.spell();flash("rgba(120,200,255,.3)");
+  s.spark-=skCost(k);SFX.spell();flash("rgba(120,200,255,.3)");
   if(id==="fifty")cutOpts(2);
   else if(id==="cut")cutOpts(1);
-  else if(id==="heal"){const v=Math.min(p.hp-s.hp,Math.round(p.hp*.4));s.hp+=v;fxs("heal",{s:3,y:55});fx("dmg heal","+"+fmt(v));toast("ストレスドーズ：HP+"+fmt(v))}
+  else if(id==="heal"){const v=Math.min(p.hp-s.hp,Math.round(p.hp*(p.uCrisis?.8:.4)));s.hp+=v;fxs("heal",{s:3,y:55});fx("dmg heal","+"+fmt(v));toast("ストレスドーズ：HP+"+fmt(v))}
   else if(id==="guard"){B.guard=true;toast("ソマトスタチン：次の攻撃を止める")}
   else if(id==="surge"){B.streak=Math.max(B.streak,6);s.streak=B.streak;SFX.zone();toast("LHサージ：覚醒 ×2.5")}
   else if(id==="boost"){B.q.boost=true;toast("負荷試験：この問題に正解するとダメージ×3")}
@@ -913,42 +973,61 @@ function answer(oi,btn){if(!B||!B.q||B.q.done)return;B.q.done=true;clearTimeout(
 function restoreCmd(){const c=$("#cmd");if(!c)return;c.className="cmd win";c.innerHTML="";c.style.display="none";const m=$("#msg");m.style.display="";m.innerHTML="";m.onclick=null;$("#bt").classList.remove("qmode")}
 const exHTML=q=>`<div class="ex">正解：<b class="gold">${esc(q[2][q[3]])}</b>${q[4]?"<br>"+esc(q[4]):""}</div>`;
 
+// こちらの攻撃を敵に当てる：殻（シールド）→ HP の順。戻り値は文の追加分
+function strike(dmg){let note="";if(hasT("tough"))dmg=Math.max(1,Math.round(dmg*.7));
+  if(B.en.shell>0){const b=Math.min(B.en.shell,dmg);B.en.shell-=b;dmg-=b;note+=`<span class="sm dim"> 殻が ${fmt(b)} 防いだ${B.en.shell>0?"":"（殻が割れた）"}</span>`}
+  B.en.hp-=dmg;return{dmg,note}}
 function hitEnemy(sec,q){const s=ST(),p=P();B.streak++;s.streak=B.streak;
   const crit=(B.firstHit&&p.early)||(D.timer&&sec<(B.q.tm||QTIME)*.25)||Math.random()*100<p.crit;
   let sp=1+(p.sparkp&&Math.random()*100<p.sparkp?1:0)+(crit&&p.insight?1:0);s.spark=Math.min(sparkMax(),s.spark+sp);
-  const dmg=dmgRoll(p,{streak:B.streak,area:p.area[B.en.reg.id]||0,crit,first:B.firstHit,boss:B.en.role===1||B.en.role===2,rv:B.q.isRv,cas:!!q[5],quick:sec<10,low:s.hp<=p.hp*.3,tape:Math.min(10,s.tape||0),boost:B.q.boost});
-  B.firstHit=false;B.en.hp-=dmg;
   const heal=Math.min(p.hp-s.hp,Math.round(p.heal+p.hp*p.drain/100));if(heal>0)s.hp+=heal;
+  const next=()=>{if(B.en.hp<=0)return killEnemy(false);enemyTurn(false,askQ)};
+  const exBtn=txt=>{if(D.mz.set.showEx)say(txt+exHTML(q),next);
+    else{say(txt+`<div class="exb" id="exb">▼ 解説を見る</div>`,next,{auto:B.en.hp<=0?700:1000});const eb=$("#exb");if(eb)eb.onclick=e=>{e.stopPropagation();clearTimeout(sayT);say(txt+exHTML(q),next)}}};
+  const healTxt=heal>0?` <span class="sm" style="color:var(--hp)">HP+${fmt(heal)}</span>`:"";
+  // すばしこい：かわされる
+  if(hasT("evade")&&Math.random()<.2){SFX.blip();monAnim("flee",300);setTimeout(()=>monAnim("hit",10),300);drawStat();save();
+    return exBtn(`<p>${esc(B.en.name)}に かわされた！${healTxt}</p>`)}
+  const o={streak:B.streak+(p.uStorm?2:0),area:p.area[B.en.reg.id]||0,crit,first:B.firstHit,boss:B.en.role===1||B.en.role===2,rv:B.q.isRv,cas:!!q[5],quick:sec<10,low:s.hp<=p.hp*.3,tape:Math.min(10,s.tape||0),boost:B.q.boost};
+  let raw=dmgRoll(p,o);if(p.uCrisis&&s.hp<=p.hp*.5)raw=Math.round(raw*1.8);
+  B.firstHit=false;const r1=strike(raw);let extra=r1.note,total=r1.dmg;
+  if(p.uDouble&&B.en.hp>0&&Math.random()<.3){const r2=strike(dmgRoll(p,Object.assign({},o,{first:false,boost:false})));total+=r2.dmg;extra+=`<br><span class="gold">分かれ道：もう1回攻撃！ ${fmt(r2.dmg)}</span>${r2.note}`}
+  if(hasT("thorn")){const t=Math.max(1,Math.round(total*.1));s.hp=Math.max(1,s.hp-t);extra+=`<br><span class="sm" style="color:#ff8080">とげで ${fmt(t)} 跳ね返された</span>`}
   if(crit){SFX.crit();flash("rgba(255,255,255,.7)")}else SFX.hit();
   fxs("slash",{s:3.4,r:-20});if(crit||B.q.boost){fxs("bolt",{s:3.4,y:40});setTimeout(()=>fxs("spark",{s:4}),120)}else if(zoneOf(B.streak)>=2)setTimeout(()=>fxs("spark",{s:3}),100);
-  monAnim("hit",320);shake();fx("dmg"+(crit?" crit":""),fmt(dmg));drawStat();save();
-  const dead=B.en.hp<=0;
-  const txt=`<p>${crit?'<span class="gold">会心の一撃！</span> ':""}${B.q.boost?'<span class="gold">負荷試験！</span> ':""}${esc(B.en.name)}に ${fmt(dmg)} のダメージ！${heal>0?` <span class="sm" style="color:var(--hp)">HP+${fmt(heal)}</span>`:""}</p>`;
-  const next=()=>{if(dead)return killEnemy(false);enemyTurn(false,askQ)};
-  if(D.mz.set.showEx)say(txt+exHTML(q),next);
-  else{say(txt+`<div class="exb" id="exb">▼ 解説を見る</div>`,next,{auto:dead?700:900});const eb=$("#exb");if(eb)eb.onclick=e=>{e.stopPropagation();clearTimeout(sayT);say(txt+exHTML(q),next)}}}
-function missed(timeout,q){const s=ST(),p=P();let keep=false;
-  if(p.pump&&!B.pumped&&B.streak>0){B.pumped=true;keep=true}else{B.streak=0;s.streak=0}
-  let extra="";
-  if(p.akapen){const dmg=Math.max(1,Math.round(p.atk*p.akapen/100*rnd(.9,1.1)));B.en.hp-=dmg;fx("dmg",fmt(dmg));monAnim("hit",320);drawStat();extra+=`<p class="sm">赤ペンで ${fmt(dmg)} のダメージ</p>`}
-  if(keep)extra+=`<p class="sm gold">連続は切れなかった（${B.streak}連続）</p>`;
+  monAnim("hit",320);shake();fx("dmg"+(crit?" crit":""),fmt(total));drawStat();save();
+  exBtn(`<p>${crit?'<span class="gold">会心の一撃！</span> ':""}${B.q.boost?'<span class="gold">負荷試験！</span> ':""}${esc(B.en.name)}に ${fmt(r1.dmg)} のダメージ！${healTxt}${extra}</p>`)}
+function missed(timeout,q){const s=ST(),p=P();let keep=false,extra="";
+  // 偽ホルモン王の王冠：1戦闘に1回、まちがいでも正解と同じ攻撃
+  if(p.uFake&&!B.faked){B.faked=true;keep=true;const r=strike(dmgRoll(p,{streak:B.streak+(p.uStorm?2:0),area:p.area[B.en.reg.id]||0,boss:B.en.role===1||B.en.role===2}));
+    fx("dmg",fmt(r.dmg));monAnim("hit",320);drawStat();extra+=`<p class="sm gold">王冠の力：まちがいでも ${fmt(r.dmg)} のダメージ${r.note}</p>`}
+  else if(p.pump&&!B.pumped&&B.streak>0){B.pumped=true;keep=true}
+  if(!keep){B.streak=0;s.streak=0}
+  if(p.akapen&&!B.faked){const r=strike(Math.max(1,Math.round(p.atk*p.akapen/100*rnd(.9,1.1))));fx("dmg",fmt(r.dmg));monAnim("hit",320);drawStat();extra+=`<p class="sm">赤ペンで ${fmt(r.dmg)} のダメージ</p>`}
+  if(keep&&B.streak>0)extra+=`<p class="sm gold">連続は切れなかった（${B.streak}連続）</p>`;
   save();
   say(`<p>${timeout?"時間切れ…！":"まちがい…！"}</p>`+extra+exHTML(q),()=>{if(B.en.hp<=0)return killEnemy(false);enemyTurn(true,askQ)})}
-// 敵の番：まちがい → 攻撃。3問ごと → 強攻撃。金色は2問で逃げる
+// 敵の番：まちがい → 攻撃。3問ごと（素早い敵は2問ごと）→ 強攻撃。金色は2問で逃げる
 function enemyTurn(wrong,then){const s=ST(),p=P();
   if(B.en.role===3&&B.t>=2){monAnim("flee");SFX.blip();return say(`<p>${esc(B.en.name)}は 逃げていった…</p>`,()=>floorDone(true),{auto:1000})}
-  const strong=B.t%3===0;if(!wrong&&!strong)return then();
-  if(B.en.role===3)return then();
-  const head=`<p>${strong?`<span style="color:#ff8080">${esc(B.en.name)}の 強攻撃！</span>`:`${esc(B.en.name)}の こうげき！`}</p>`;
+  let pre="";
+  if(hasT("regen")&&B.en.hp<B.en.max){const v=Math.min(B.en.max-B.en.hp,Math.round(B.en.max*.05));B.en.hp+=v;drawStat();pre=`<p class="sm" style="color:#ff8080">${esc(B.en.name)}は 再生した（+${fmt(v)}）</p>`}
+  const strong=B.t%strongEvery()===0;if((!wrong&&!strong)||B.en.role===3){if(pre)return say(pre,then,{auto:700});return then()}
+  const head=pre+`<p>${strong?`<span style="color:#ff8080">${esc(B.en.name)}の 強攻撃！</span>`:`${esc(B.en.name)}の こうげき！`}</p>`;
   if(B.guard){B.guard=false;SFX.blip();return say(head+`<p style="color:var(--mp)">ソマトスタチンが 攻撃を止めた！</p>`,then,{auto:1000})}
   if(p.dodge&&Math.random()*100<p.dodge){monAnim("atk",350);SFX.blip();return say(head+`<p style="color:var(--mp)">ひらりと よけた！</p>`,then,{auto:900})}
-  let dmg=hurtRoll(p,B.en.atk,strong),blocked=0;
-  if(B.shield>0){blocked=Math.min(B.shield,dmg);B.shield-=blocked;dmg-=blocked}
+  const rage=hasT("rage")&&B.en.hp<=B.en.max/2;const hits=wrong&&hasT("double")?2:1;
+  let dmg=0,blocked=0;for(let i=0;i<hits;i++){let d=hurtRoll(p,B.en.atk*(rage?1.5:1),strong&&i===0);if(B.shield>0){const b=Math.min(B.shield,d);B.shield-=b;blocked+=b;d-=b}dmg+=d}
   monAnim("atk",350);setTimeout(()=>{SFX.hurt();shake();flash("rgba(255,40,40,.35)");fx("dmg me","-"+fmt(dmg))},T(160));
   s.hp-=dmg;if(dmg>0){B.hitThisFloor=true;s.tape=0}
   let notes="";
+  if(hits>1)notes+=`<p class="sm" style="color:#ff8080">2回攻撃！</p>`;
+  if(rage)notes+=`<p class="sm" style="color:#ff8080">激昂している！</p>`;
   if(blocked)notes+=`<p class="sm" style="color:var(--mp)">シールドが ${fmt(blocked)} 防いだ${B.shield>0?`（のこり ${fmt(B.shield)}）`:""}</p>`;
+  if(dmg>0&&hasT("drain")){const v=Math.min(B.en.max-B.en.hp,Math.round(dmg*.5));if(v>0){B.en.hp+=v;notes+=`<p class="sm" style="color:#ff8080">${esc(B.en.name)}は HPを ${fmt(v)} 吸い取った</p>`}}
+  if(dmg>0&&hasT("curse")&&s.spark>0){s.spark--;notes+=`<p class="sm" style="color:#ff8080">混乱して 💡を1つ失った</p>`}
   if(p.thorns&&dmg+blocked>0){const r=Math.max(1,Math.round((dmg+blocked)*p.thorns/100));B.en.hp-=r;notes+=`<p class="sm">${fmt(r)} のダメージを 返した</p>`}
+  if(p.uWater&&dmg>0&&s.hp>0){const v=Math.round(dmg*.25);s.hp=Math.min(p.hp,s.hp+v);notes+=`<p class="sm" style="color:var(--hp)">うろこの力で ${fmt(v)} 回復</p>`}
   if(s.hp>0&&p.homeo&&!B.homeoUsed&&s.hp<=p.hp*.2){B.homeoUsed=true;s.hp=Math.round(p.hp*p.homeo/100);notes+='<p class="gold">ホメオスタシス：HPが もどった！</p>'}
   let rv=false;if(s.hp<=0&&p.revive&&!s.revUsed){s.hp=1;s.revUsed=true;rv=true}
   drawStat();save();
@@ -959,15 +1038,21 @@ function killEnemy(skipped){const s=ST(),p=P(),en=B.en;bgmStop();
   if(!skipped){monAnim("die");SFX.kill()}
   s.kills++;s.log.kills++;
   // ドロップ
-  const dm=1+p.drop/100;let n=0,boost=0;
+  const dm=(1+p.drop/100)*(1+.5*(en.tr?en.tr.length:0));let n=0,boost=0;
+  s.shCarry=p.uWing?B.shield:0;
   if(en.role===2){n=3;boost=1.4}else if(en.role===3){n=2;boost=2}else if(en.elite){n=1;boost=1.8}else if(en.role===1){n=Math.random()<.8*dm?1:0;boost=.7}else n=Math.random()<.35*dm?1:0;
   boost+=p.rup/100+(p.picker?.3:0);
   for(let i=0;i<n;i++){let r=rollRarity(boost);if(en.role===3||en.elite)r=Math.max(2,r);s.pend.push(mkItem(pick(SL),s.f+(Math.random()<.3?1:0),r,DG,regionOf(s.f).ri,p.fxup))}
+  // ボス専用の装備：まだ持っていなければ必ず、2回目からは20%
+  let uqMsg="";const U=en.role===2&&UNIQ[en.reg.id];
+  if(U&&(!(s.uq&&s.uq[en.reg.id])||Math.random()<.2*(1+p.rup/100))){const it=mkUniq(en.reg.id,Math.max(s.f,Math.floor((s.bc||0)*.8)));s.pend.unshift(it);s.uq=s.uq||{};s.uq[en.reg.id]=Math.max(s.uq[en.reg.id]||0,it.lv);n++;
+    uqMsg=`<p class="gold uqm">◆ 専用装備「${esc(U.n)}」を 落とした！</p>`}
   s.log.drops+=n;save();
   const after=()=>{if(en.role===2)return bossClear();floorDone(true)};
-  const msg=`${skipped?"":`<p>${esc(en.name)}を たおした！</p>`}${n?`<p class="gold">装備を ${n}個 落とした！</p>`:""}`;
+  const msg=`${skipped?"":`<p>${esc(en.name)}を たおした！</p>`}${uqMsg}${n?`<p class="gold">装備を ${n}個 落とした！</p>`:""}`;
   if(!msg)return dropFlow(after);
-  say(msg,()=>dropFlow(after),{auto:n?900:600})}
+  say(msg,()=>dropFlow(after),{auto:uqMsg?2200:n?900:600})}
+function mkUniq(rid,lv){const U=UNIQ[rid];const it=mkItem(U.s,lv,4,DG,regionOf(lv).ri,0);it.fx=it.fx.filter(x=>!FX[x[0]].sp).slice(0,2);it.u=rid;it.b=U.n;return it}
 
 function bossClear(){const s=ST(),p=P(),reg=regionOf(s.f);const firstTime=!s.first[s.f];s.first[s.f]=1;if(firstTime)s.stock++;
   if(s.f>s.bc)s.bc=s.f;s.hp=p.hp;D.st.boss=(D.st.boss||0)+1;
@@ -982,7 +1067,7 @@ function bossClear(){const s=ST(),p=P(),reg=regionOf(s.f);const firstTime=!s.fir
   app.appendChild(o);o.querySelector("#nx").onclick=()=>{SFX.sel();o.remove();floorDone(true)};
   o.querySelector("#out").onclick=()=>{SFX.blip();o.remove();s.f++;s.best=Math.max(s.best,s.f);s.cp=Math.floor((s.f-1)/10)*10+1;endRun("retreat")}}
 
-function floorDone(healed){const s=ST(),p=P();s.best=Math.max(s.best,s.f);s.f++;s.best=Math.max(s.best,s.f);
+function floorDone(healed){const s=ST(),p=P();s.best=Math.max(s.best,s.f);s.f++;s.runF=(s.runF||0)+1;s.best=Math.max(s.best,s.f);
   if(healed)s.hp=Math.min(p.hp,s.hp+Math.round(p.hp*(p.rest?.2:.08)));
   if(p.tape&&B&&!B.hitThisFloor)s.tape=Math.min(10,(s.tape||0)+1);save();
   setTimeout(()=>enterFloor(false),T(200))}
@@ -1008,8 +1093,8 @@ function dropFlow(done){const s=ST();
 function lose(){const s=ST();bgmStop();SFX.lose();s.deaths++;
   const L=s.log||{};const reached=s.f;s.best=Math.max(s.best,s.f);
   // 深く潜ったぶんだけ強化が大きい：進んだ15階ごとに +1
-  const gain=1+Math.floor(Math.max(0,reached-(L.from||reached))/15);
-  s.inRun=false;s.f=s.cp;s.hp=null;s.buffs=[];s.streak=0;s.tape=0;save();  // 途中で閉じても「たおれた」まで記録される
+  const gain=1+Math.floor(Math.max(0,reached-(L.from||reached))/15)+(P().uFollow?2:0);
+  s.inRun=false;s.f=s.cp;s.hp=null;s.buffs=[];s.streak=0;s.tape=0;s.runF=0;s.shCarry=0;save();  // 途中で閉じても「たおれた」まで記録される
   const up=D.mz.set.deathUp;
   const o=document.createElement("div");o.className="overlay drop2";o.style.background="radial-gradient(circle at 50% 30%,#3a0a14,#0b0a14 70%)";
   const sum=`B${L.from}F → B${reached}F ・ 正解 ${L.c}/${L.q} ・ 倒した ${L.kills}（瞬殺 ${L.skips}）・ 拾った ${L.drops}`;
@@ -1026,7 +1111,7 @@ function lose(){const s=ST();bgmStop();SFX.lose();s.deaths++;
   else o.querySelector("#ok").onclick=()=>{if(up==="auto"){const k=SL.slice().sort((x,y)=>s.gear[x].plus-s.gear[y].plus)[0];SFX.lvup();fin(k)}else fin(null)}}
 function endRun(kind){const s=ST(),L=s.log||{};clearTimeout(QT);clearTimeout(sayT);bgmStop();
   if(kind==="retreat"){s.last=`引き返した：B${L.from||s.cp}F → B${s.f}F ・ 正解 ${L.c||0}/${L.q||0} ・ 倒した ${L.kills||0}`;}
-  s.inRun=false;s.f=s.cp;s.hp=null;s.buffs=[];s.streak=0;save();const el=$("#bt");if(el)el.remove();B=null;render()}
+  s.inRun=false;s.f=s.cp;s.hp=null;s.buffs=[];s.streak=0;s.runF=0;s.shCarry=0;save();const el=$("#bt");if(el)el.remove();B=null;render()}
 
 /* ================= タイトル ================= */
 function title(){const t=document.createElement("div");t.className="title";
