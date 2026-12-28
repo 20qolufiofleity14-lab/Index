@@ -119,6 +119,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 @keyframes blink{50%{opacity:0}}
 .msg .ex{font-size:13px;color:#e9e2d0;line-height:1.7;max-height:30vh;overflow-y:auto;margin-top:6px;padding-top:6px;border-top:1px dashed #555}
 .fig{margin-top:8px}.fig summary{cursor:pointer;color:var(--mp);font-size:13px;padding:6px 0;line-height:1.5}.figs{background:#fff;border-radius:8px;padding:8px}.figs svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto;font-family:"Noto Sans JP",system-ui,sans-serif}
+.dgt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 10px}.dgt button{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 2px;min-height:50px;border-radius:10px;border:2px solid #2c2645;background:#15112a}.dgt b{font-size:12.5px;line-height:1.35}.dgt span{font-size:11px;color:var(--dim)}.dgt .on{border-color:var(--gold);background:#2a2348}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}.fh>b{font-size:18px}.fh .mini,.flw .mini{min-height:36px;margin:0}
+.flw{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 8px;min-height:40px}.flw .cp{flex:none;gap:4px}.flw .cp button{width:38px;height:38px;padding:0}.flw .cp b{min-width:54px;text-align:center}
+.pkm{display:flex;gap:6px;margin-bottom:8px}.pkm button{flex:1;display:flex;flex-direction:column;align-items:center;padding:9px 4px;border-radius:12px;border:2px solid #4a4170;background:#1d1830}.pkm b{font-size:15px}.pkm span{font-size:11px;color:var(--dim)}.pkm .on,.node.sel{border-color:var(--gold)}
+.flist .node{margin-bottom:8px}.flist .ico{width:54px;height:54px}.flist .ico .sw{width:46px;height:46px}.flist .nm{font-size:15px;line-height:1.4}.ck{flex:0 0 24px;height:24px;border:2px solid #6a5f99;border-radius:6px;font-style:normal;font-size:16px;line-height:20px;text-align:center;color:var(--gold)}
+.mulbar{position:sticky;bottom:-12px;padding:10px 0 14px;background:linear-gradient(transparent,#0b0914 30%)}.mulbar .btn:disabled{filter:grayscale(1);opacity:.7}
+@media(min-width:700px){.flist{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}}
+.mst{margin-top:8px}.mst summary{cursor:pointer;color:var(--mp);font-size:13px;padding:8px 0}
 .figt{overflow-x:auto}.figt table{border-collapse:collapse;width:100%;font-size:12.5px;line-height:1.5}.figt th,.figt td{border:1px solid #4a4170;padding:5px 7px;text-align:left;vertical-align:top;min-width:5.5em}.figt th{background:#2a2348;color:#ffe08a;white-space:nowrap}.figt td:first-child{font-weight:700}.fign{font-size:12px;opacity:.85;margin-top:4px}
 .msg .ex:has(.fig[open]){max-height:56vh}
 .figl{margin:12px 0}.figl>summary{cursor:pointer;font-weight:700;padding:10px 0}
@@ -262,7 +270,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .overlay .btn+.btn{margin-top:0}
 #tabs{grid-template-columns:repeat(5,1fr)!important}#tabs button{font-size:12px!important}
 .skb{display:flex;gap:5px;flex-wrap:wrap;flex:none}.skb button{flex:1 1 22%;min-width:70px;font-size:11px;padding:6px 4px;border:1px solid var(--mp);color:var(--mp);border-radius:8px;line-height:1.3}
-.skb button b{display:block;font-weight:400;color:var(--gold)}.skb button[disabled]{opacity:.3}
+.skb button b{display:block;font-weight:400;color:var(--gold)}.skb button[disabled]{opacity:.55;border-color:#4a4170}
 .skr{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:#15112a;border:2px solid #2c2645;margin-bottom:6px}
 .skr.on{border-color:var(--hp)}.skr.lock{opacity:.75}.skn{font-size:14px}.cost{font-size:11px;color:var(--gold);margin-right:6px}
 .chain div{opacity:0;animation:chainin .3s forwards;color:var(--gold);font-size:13px}@keyframes chainin{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
@@ -284,7 +292,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
   </div>
   <div id="scr"></div>
   <nav id="tabs">
-    <button data-t="map" class="on"><b>⚔</b>迷宮</button>
+    <button data-t="map" class="on"><b>⚔</b>戦う</button>
     <button data-t="gear"><b>🛡</b>装備</button>
     <button data-t="skill"><b>✨</b>スキル</button>
     <button data-t="dex"><b>📖</b>図鑑</button>
@@ -780,6 +788,11 @@ function fixState(st){SL.forEach(k=>{if(!st.gear[k])st.gear[k]=mkStart(k,Math.ma
   st.sk.act=(st.sk.act||[]).filter(id=>SKID[id]&&st.sk.learned[id]);st.sk.pas=(st.sk.pas||[]).filter(id=>SKID[id]&&st.sk.learned[id]);return st}
 const ST=()=>D.mz.S[DG.id]?D.mz.S[DG.id]:(D.mz.S[DG.id]=dgFresh());
 Object.values(D.mz.S).forEach(fixState);
+// 前の設定「全分野まぜる」「分野を固定」を、編ごとの「戦う分野」に引き継ぐ
+if(!D.mz.pick){const st=D.mz.set;D.mz.pick={};
+  DUNGEONS.forEach(d=>{if(d.soon)return;if(st.qmode==="mix")D.mz.pick[d.id]=["*"];
+    else if(st.qmode==="fixed"){const r=d.regions.find(r=>r.id===st.fixed);if(r)D.mz.pick[d.id]=[r.bk&&r.bk.includes("*")?"*":r.id]}});
+  st.qmode="floor"}
 // 前の ENDO QUEST からの引き継ぎ：レベルと集めたカードを 強化ストック に
 let MIGMSG="";
 if(!D.mz.mig){D.mz.mig=1;const oldLv=D.lv||1,cards=Object.keys(D.cards||{}),rare=cards.filter(c=>+c.split(":")[1]>=3).length;
@@ -802,12 +815,18 @@ const P=()=>pStats(ST(),mastery(),ST().buffs);
 /* ---------- 階と地域 ---------- */
 const NREG=()=>DG.regions.length;
 const deepOf=f=>f>NREG()*10;
-function regionOf(f){const i=Math.floor((f-1)/10);return DG.regions[deepOf(f)?i%NREG():i]}
+// 戦う分野：D.mz.pick[編のid]＝[] おまかせ（階の順）／["*"] 全分野まぜる／[地域のid,…] 選んだ分野だけ
+const isAll=r=>!!(r.bk&&r.bk.includes("*")); // 総まとめの地域（全問）は「全分野まぜる」で代わりにする
+const pickIds=()=>(D.mz.pick&&D.mz.pick[DG.id])||[];
+const pickRegs=()=>{const ids=pickIds();return DG.regions.filter(r=>ids.includes(r.id)&&!isAll(r))};
+const pickMix=()=>pickIds().includes("*");
+function pickLabel(){if(pickMix())return"全分野まぜる";const p=pickRegs();return p.length?p.map(r=>r.sub).join("／"):"おまかせ（階の順）"}
+// 分野を選んでいるときは、敵・背景・ボスの専用装備もその分野のもの（10階ごとに順に回る）
+function regionOf(f){const i=Math.floor((f-1)/10),p=pickMix()?[]:pickRegs();if(p.length)return p[i%p.length];return DG.regions[deepOf(f)?i%NREG():i]}
 const roleOf=f=>f%10===0?2:f%10===5?1:0;
 const bgOf=r=>BGI[r.bgKey||r.id]||BGI.base;
-function floorPool(f){const set=D.mz.set;
-  if(set.qmode==="mix")return DG.qs;
-  if(set.qmode==="fixed"){const r=DG.regions.find(r=>r.id===set.fixed);if(r)return r.pool}
+function floorPool(f){if(pickMix())return DG.qs;
+  const p=pickRegs();if(p.length)return p.length===1?p[0].pool:p.flatMap(r=>r.pool);
   return deepOf(f)?DG.qs:regionOf(f).pool}
 const spd=()=>[1,1,1.8,3][D.mz.set.spd]||1;
 const T=ms=>Math.round(ms/spd());
@@ -834,41 +853,46 @@ function itemHTML(it,opt){opt=opt||{};if(!it)return`<div class="it empty">なし
    ${it.fx.length?`<ul class="ifx">${it.fx.map(x=>`<li>${esc(fxText(x,DG))}</li>`).join("")}</ul>`:""}</div>`}
 
 /* ================= 迷宮（ホーム） ================= */
+/* 戦う分野：一覧を押すとその分野ですぐ戦う。multi のときは印をつけてからまとめて戦う（編ごとに別々に覚える） */
+let multi=null;
+function fight(ids){D.mz.pick=D.mz.pick||{};D.mz.pick[DG.id]=ids;multi=null;save();SFX.door();ST().inRun?resumeRun():startRun()}
 function mapScreen(){const s=ST(),p=P(),M=mastery(),f=s.inRun?s.f:s.cp,e=eStats(f,roleOf(f)),reg=regionOf(f);
-  const hits=Math.max(1,Math.ceil(e.hp/p.atk));
-  let h=`<div class="h1">無限の迷宮</div><div class="lead">1階に1体。正解で攻撃、まちがいは被ダメージ。10階ごとにボス。<br>落ちた装備は拾うか捨てるか、その場で決める。たおれるたびに装備が1つ強くなる。</div>`;
+  const hits=Math.max(1,Math.ceil(e.hp/p.atk)),cur=pickMix()?[]:pickRegs().map(r=>r.id);let h="";
   if(MIGMSG)h+=`<div class="daily">${MIGMSG}</div>`;
-  h+=`<div class="dgs">`+DUNGEONS.map(d=>`<button class="dg ${d.id===DG.id?"on":""} ${d.soon?"soon":""}" data-dg="${d.id}" ${d.soon?"disabled":""}><b>${esc(d.name)}</b><span>${esc(d.sub)}${d.soon?"":`・${d.qs.length}問`}</span></button>`).join("")+`</div>`;
-  h+=`<div class="win stat2"><div class="kv"><span>最深</span><span>B${s.best}F</span></div><div class="kv"><span>倒したボス</span><span>${s.bc/10|0}体</span></div>
-    <div class="kv"><span>覚えた問題（知識）</span><span>${M} / ${DG.qs.length} → こうげき×${masteryMul(M).toFixed(2)}</span></div>
-    <div class="kv"><span>こうげき / 最大HP / 正解回復</span><span>${fmt(p.atk)} / ${fmt(p.hp)} / ${fmt(p.heal)}</span></div>
-    <div class="kv"><span>防御 / シールド / スキルポイント</span><span>${fmt(p.def)} / ${fmt(p.shield)} / <b class="gold">${spLeft()}</b></span></div>
-    <div class="kv" style="border:0"><span>強化ストック / たおれた回数</span><span class="gold">${s.stock} / ${s.deaths}</span></div></div>`;
-  if(s.inRun){h+=`<button class="node cont" id="cont"><div class="ico" style="background:url(${bgOf(reg)})">${monSVG(reg.boss[1],"",{boss:1})}</div><div style="flex:1"><div class="nm">▶ つづきから B${s.f}F</div><div class="meta">${esc(reg.name)}${deepOf(s.f)?"（深層）":""} ・ HP ${fmt(s.hp)}/${fmt(p.hp)}</div></div></button>
-     <button class="btn" id="retreat" style="font-size:14px;padding:9px">引き返す（B${s.cp}Fからやり直し・ペナルティなし）</button>`}
-  else{const cps=[];for(let c=1;c<=s.bc+1;c+=10)cps.push(c);
-    h+=`<div class="win" style="margin:10px 0"><div class="sm dim" style="margin-bottom:6px">再開地点（ボスを倒した階の次から選べる）</div>
-     <div class="cp"><button data-cp="-100" ${s.cp<=1?"disabled":""}>«</button><button data-cp="-10" ${s.cp<=1?"disabled":""}>‹</button><div class="cpv">B${s.cp}F<span>${esc(regionOf(s.cp).name)}${deepOf(s.cp)?"・深層":""}</span></div><button data-cp="10" ${s.cp>=s.bc+1?"disabled":""}>›</button><button data-cp="100" ${s.cp>=s.bc+1?"disabled":""}>»</button></div>
-     <div class="sm dim" style="margin-top:8px">B${s.cp}Fの敵：HP ${fmt(e.hp)}　→ いまのこうげきで 約${hits}問</div></div>
-     <button class="btn pri" id="go">迷宮に潜る（B${s.cp}F）</button>`}
+  h+=`<div class="dgt">`+DUNGEONS.filter(d=>!d.soon).map(d=>`<button class="${d.id===DG.id?"on":""}" data-dg="${d.id}"><b>${esc(d.name)}</b><span>${d.qs.length}問</span></button>`).join("")+`</div>`;
+  if(s.inRun)h+=`<button class="node cont" id="cont"><div class="ico" style="background:url(${bgOf(reg)})">${monSVG(reg.boss[1],"",{boss:1})}</div><div style="flex:1;min-width:0"><div class="nm">▶ つづきから B${s.f}F</div><div class="meta">${esc(pickLabel())} ・ HP ${fmt(s.hp)}/${fmt(p.hp)}</div></div></button>`;
+  h+=`<div class="fh"><b>${multi?"戦う分野に印をつける":"分野を選んで戦う"}</b><button class="mini" id="mul">${multi?"やめる":"いくつか選ぶ"}</button></div>`;
+  h+=s.inRun?`<div class="flw"><span class="sm dim">押すと、いまの B${s.f}F からその分野で続く</span><button class="mini" id="retreat">B${s.cp}Fからやり直す</button></div>`
+    :`<div class="flw"><span class="sm dim">始める階</span><div class="cp"><button data-cp="-100" aria-label="100階もどる" ${s.cp<=1?"disabled":""}>«</button><button data-cp="-10" aria-label="10階もどる" ${s.cp<=1?"disabled":""}>‹</button><b>B${s.cp}F</b><button data-cp="10" aria-label="10階すすむ" ${s.cp>=s.bc+1?"disabled":""}>›</button><button data-cp="100" aria-label="100階すすむ" ${s.cp>=s.bc+1?"disabled":""}>»</button></div><span class="sm dim">敵1体 約${hits}問</span></div>`;
+  if(!multi)h+=`<div class="pkm"><button data-all="" class="${!cur.length&&!pickMix()?"on":""}"><b>おまかせ</b><span>階ごとに分野が変わる</span></button><button data-all="*" class="${pickMix()?"on":""}"><b>全分野まぜる</b><span>${DG.qs.length}問から</span></button></div>`;
+  h+=`<div class="flist">`+DG.regions.filter(r=>!isAll(r)).map(r=>{const n=r.pool.length,m=masteredIn(r.pool),rv=r.pool.filter(q=>D.qs[q[0]]&&!D.qs[q[0]][2]).length,on=multi?multi.includes(r.id):cur.includes(r.id);
+    return`<button class="node ${on?"sel":""}" data-fi="${r.id}" ${multi?`aria-pressed="${on}"`:""}>${multi?`<i class="ck">${on?"✓":""}</i>`:""}<div class="ico" style="background:url(${bgOf(r)})">${monSVG(r.boss[1],"",{boss:1})}</div>
+     <div style="flex:1;min-width:0"><div class="nm">${esc(r.sub)}</div><div class="meta">覚えた ${m}/${n}問${rv?` ・ <span class="gold">まちがい ${rv}</span>`:""}</div><div class="bar"><i style="width:${n?m/n*100:0}%"></i></div></div></button>`}).join("")+`</div>`;
+  if(multi){const c=DG.regions.filter(r=>multi.includes(r.id)),n=c.reduce((t,r)=>t+r.pool.length,0);h+=`<div class="mulbar"><button class="btn pri" id="mgo" ${c.length?"":"disabled"}>${c.length?`${c.length}分野・${n}問で戦う`:"分野を押して印をつける"}</button></div>`}
   if(s.pend.length)h+=`<div class="daily">拾った装備が ${s.pend.length}個 決まっていません <button class="mini" id="pend">決める</button></div>`;
   if(s.last)h+=`<div class="win sm" style="margin-top:12px;line-height:1.8"><div class="dim">前回の潜り</div>${s.last}</div>`;
   h+=`<details class="how"><summary>遊び方</summary><ul>
    <li>答えると攻撃。連続正解でゾーン（×1.3→×1.7→×2.5）。速く答えると会心。</li>
+   <li>分野を押すと、その分野の問題と敵だけで戦える。戦いの途中で分野を変えても、階・HP・装備はそのまま。</li>
    <li>まちがえると敵の攻撃。敵は3問ごとにも強攻撃してくる。まちがえた問題は解説を読んでから進む。</li>
    <li>敵より十分強いと、雑魚は問題なしで瞬殺（設定で切れる）。ボスは必ず問題で戦う。</li>
    <li>たおれても装備は残る。かわりに装備を1つ強化（進んだ15階ごとに +1 増える。+1 で本体 +12%）。ボスを初めて倒すと強化ストック +1。</li>
+   <li>1階に敵が1体、10階ごとにボス。落ちた装備は拾うか捨てるか、その場で決める。</li>
    <li>装備は8部位。レア度アップ・効果アップの装備を集めると、次に拾う装備が良くなる。★は SSR 以上だけの特別な効果。</li>
    <li>スキル：正解でたまる💡で技を使う。常時効果はつけておくだけ。ポイントはボス撃破と覚えた問題で増える。</li>
-   <li>ボスはそれぞれ専用の★装備を落とす（図鑑で集まり具合が見られる）。敵には「素早い」「殻」「再生」などの特徴がつくことがある。</li>
+   <li>ボスはそれぞれ専用の★装備を落とす（図鑑で集まり具合が見られる。2回目からは20%で落ちる）。敵には「素早い」「殻」「再生」などの特徴がつくことがある。</li>
    <li>ときどき出来事：回復の泉、宝箱、祭壇、鍛冶神の祝福（連鎖で強化）、宝石の祝福（装備に効果が宿る）、当直の呼び出し（強敵）、近道、差し入れ。</li>
    <li>問題をまちがえずに答えられた数＝「覚えた問題」。多いほど こうげき・HP が上がる。</li>
    <li>ボスを倒すとアカデミーのコイン +2（1日2回まで）。内分泌編の答えは修行巻物の記録にも入る。</li>
     <li>解説に「図で見る」がある問題は、押すと表や図が開く。図鑑の「図表集」でもまとめて見られる。</li></ul></details>`;
   scr.innerHTML=h;
-  scr.querySelectorAll("[data-dg]").forEach(b=>b.onclick=()=>{const d=DUNGEONS.find(x=>x.id===b.dataset.dg);if(!d||d.soon)return;DG=d;D.mz.dg=d.id;MC=null;save();render()});
+  scr.querySelectorAll("[data-dg]").forEach(b=>b.onclick=()=>{const d=DUNGEONS.find(x=>x.id===b.dataset.dg);if(!d||d.soon)return;DG=d;D.mz.dg=d.id;MC=null;multi=null;save();SFX.blip();render()});
   scr.querySelectorAll("[data-cp]").forEach(b=>b.onclick=()=>{SFX.blip();s.cp=clamp(s.cp+ +b.dataset.cp,1,s.bc+1);s.cp=Math.floor((s.cp-1)/10)*10+1;save();render()});
-  const go=$("#go");if(go)go.onclick=()=>{SFX.door();startRun()};
+  scr.querySelectorAll("[data-all]").forEach(b=>b.onclick=()=>fight(b.dataset.all?["*"]:[]));
+  scr.querySelectorAll("[data-fi]").forEach(b=>b.onclick=()=>{const id=b.dataset.fi;if(!multi)return fight([id]);
+    SFX.blip();const y=scr.scrollTop;multi=multi.includes(id)?multi.filter(x=>x!==id):multi.concat(id);render();scr.scrollTop=y});
+  $("#mul").onclick=()=>{SFX.blip();const y=scr.scrollTop;multi=multi?null:cur.slice();render();scr.scrollTop=y};
+  const mg=$("#mgo");if(mg)mg.onclick=()=>fight(multi);
   const c=$("#cont");if(c)c.onclick=()=>{SFX.sel();resumeRun()};
   const rt=$("#retreat");if(rt)rt.onclick=()=>{SFX.blip();endRun("retreat")};
   const pd=$("#pend");if(pd)pd.onclick=()=>dropFlow(()=>render());
@@ -877,11 +901,10 @@ function mapScreen(){const s=ST(),p=P(),M=mastery(),f=s.inRun?s.f:s.cp,e=eStats(
 
 /* ================= 装備 ================= */
 function gearScreen(){const s=ST(),p=P();
-  let h=`<div class="h1">装備</div><div class="lead">8つの部位。本体の数値は拾った階が深いほど高い。強化 +1 で本体 +12%（捨てると強化も消える）。★は SSR 以上だけにつく特別な効果。</div>
+  let h=`<div class="h1">装備</div><div class="lead">深い階で拾うほど強い。ストック1つで本体 +12%。</div>
    <div class="win stat2"><div class="kv"><span>こうげき</span><span>${fmt(p.atk)}</span></div><div class="kv"><span>最大HP</span><span>${fmt(p.hp)}</span></div>
-   <div class="kv"><span>防御 / シールド / 1問ごとの回復</span><span>${fmt(p.def)} / ${fmt(p.shield)} / ${fmt(p.regenFlat)}</span></div>
-   <div class="kv"><span>会心率 / 会心ダメージ / 被ダメージ軽減</span><span>${p.crit}% / ×${p.critMul.toFixed(1)} / ${p.guard}%</span></div>
-   <div class="kv"><span>レア度アップ / 効果アップ / ドロップ</span><span>+${p.rup}% / +${p.fxup}% / +${p.drop}%</span></div><div class="kv" style="border:0"><span>強化ストック</span><span class="gold">${s.stock}</span></div></div>`;
+   <div class="kv" style="border:0"><span>強化ストック</span><span class="gold">${s.stock}</span></div>
+   <details class="mst"><summary>くわしい数字</summary>${[["防御",fmt(p.def)],["シールド",fmt(p.shield)],["1問ごとの回復",fmt(p.regenFlat)],["正解したときの回復",fmt(p.heal)],["会心率",p.crit+"%"],["会心ダメージ","×"+p.critMul.toFixed(1)],["被ダメージ軽減",p.guard+"%"],["知識ボーナス（覚えた問題 "+mastery()+"問）","こうげき×"+masteryMul(mastery()).toFixed(2)],["レア度アップ","+"+p.rup+"%"],["効果アップ","+"+p.fxup+"%"],["ドロップ","+"+p.drop+"%"]].map(([a,b])=>`<div class="kv"><span>${a}</span><span>${b}</span></div>`).join("")}<p class="sm dim">捨てると強化も消える。★は SSR 以上だけにつく特別な効果。</p></details></div>`;
   SL.forEach(k=>{h+=`<div class="sm dim" style="margin:12px 0 4px">${SLOT[k].n}</div>${itemHTML(s.gear[k])}${s.stock>0?`<button class="mini up" data-up="${k}">ストックで +1 強化</button>`:""}`});
   scr.innerHTML=h;
   scr.querySelectorAll("[data-up]").forEach(b=>b.onclick=()=>{if(s.stock<=0)return;s.stock--;s.gear[b.dataset.up].plus++;SFX.lvup();save();render()});
@@ -892,7 +915,7 @@ function skillScreen(){const s=ST(),sk=s.sk,left=spLeft();
   const row=k=>{const L=!!sk.learned[k.id],on=(k.k==="act"?sk.act:sk.pas).includes(k.id);
     return`<div class="skr ${on?"on":""} ${L?"":"lock"}"><div style="flex:1"><div class="skn">${k.k==="act"?`<span class="cost">💡${k.c}</span>`:""}${esc(k.n)}${L?"":` <span class="sm dim">（${k.sp}pt）</span>`}</div><div class="sm dim">${esc(k.d)}</div></div>
      ${L?`<button class="mini ${on?"up":""}" data-eq="${k.id}">${on?"つけている":"つける"}</button>`:`<button class="mini" data-learn="${k.id}" ${left<k.sp?"disabled":""}>覚える</button>`}</div>`};
-  let h=`<div class="h1">スキル</div><div class="lead">スキルポイント：はじめて倒したボス1体で1、覚えた問題40問で1。<br>技は💡（正解でたまる）を使う。常時効果は つけておくだけで効く。</div>
+  let h=`<div class="h1">スキル</div><div class="lead">ポイントで覚えて、「つける」で使える。ポイントは、初めて倒したボス1体と、覚えた問題40問ごとに1つ増える。</div>
    <div class="win stat2"><div class="kv"><span>のこりポイント</span><span class="gold">${left} / ${spEarned()}</span></div><div class="kv"><span>次のポイントまで</span><span>覚えた問題 あと${40-sk.mMax%40}問</span></div>
    <div class="kv" style="border:0"><span>つけられる数</span><span>技 ${sk.act.length}/${ACT_MAX} ・ 常時 ${sk.pas.length}/${pasMax()}（ボス4体ごとに +1）</span></div></div>
    <div class="sm dim" style="margin:12px 0 4px">技（戦闘中に💡を使う）</div>${SKILLS.filter(k=>k.k==="act").map(row).join("")}
@@ -906,12 +929,12 @@ function skillScreen(){const s=ST(),sk=s.sk,left=spLeft();
 /* ================= 図鑑 ================= */
 function dexScreen(){
   const nu=Object.keys(ST().uq||{}).filter(k=>DG.regions.some(r=>r.id===k)).length,tu=DG.regions.filter(r=>UNIQ[r.id]).length;
-  let h=`<div class="h1">図鑑</div><div class="lead">地域ごとの問題、出会った敵、ボスの専用装備。棒は「覚えた問題」の割合。</div><div class="daily">専用装備 ${nu} / ${tu} 集めた。2回目からは20%で落ちる。本体の数値は、いちばん深く倒したボスの階の8割か、倒した階の深いほうに合わせて出る。</div>`;
+  let h=`<div class="h1">図鑑</div><div class="lead">分野ごとの進み具合と、出会った敵。ボスの専用装備は ${nu} / ${tu} 集めた。</div>`;
   const fl=figsIn(DG);if(fl.length)h+=`<details class="win figl"><summary>図表集（${fl.length}枚）</summary>${fl.map(f=>`<details class="fig"><summary>${esc(f.t)}</summary>${figHTML(f)}</details>`).join("")}</details>`;
   h+=DG.regions.map((r,i)=>{const n=r.pool.length,m=masteredIn(r.pool),sn=r.pool.filter(q=>D.qs[q[0]]).length;
     const mons=[...r.en,r.mid,r.boss].map((e,k)=>{const seen=D.seen[r.id+":"+k];return`<div class="dm"><div style="${seen?"":"filter:brightness(0) opacity(.4)"}">${monSVG(e[1],"",{boss:k===4})}</div><span>${seen?esc(e[0]):"？？？"}</span></div>`}).join("");
     const U=UNIQ[r.id],got=ST().uq&&ST().uq[r.id],bt=BOSS_TRAITS[r.id]||[];
-    return`<div class="dexr"><div class="dh"><b>B${i*10+1}〜${i*10+10}F ${esc(r.name)}</b><span class="sm dim">${esc(r.sub)}</span></div>
+    return`<div class="dexr"><div class="dh"><b>${esc(r.sub)}</b><span class="sm dim">${esc(r.name)}（おまかせでは B${i*10+1}〜${i*10+10}F）</span></div>
      ${U?`<div class="dxu ${got?"got":""}">${got?`◆ ${esc(U.n)}（${SLOT[U.s].n}・最高 B${got}F産）<br><span class="dim">${esc(U.d)}</span>`:`◆ 専用装備：？？？（${SLOT[U.s].n}）`}</div>`:""}
      ${bt.length&&D.seen[r.id+":4"]?`<div class="sm dim">ボスの特徴：${bt.map(t=>TRAITS[t].n).join("・")}</div>`:""}
      <div class="sm dim">見た ${sn}/${n} ・ 覚えた ${m}/${n}</div><div class="bar"><i style="width:${n?m/n*100:0}%"></i></div><div class="dmons">${mons}</div></div>`}).join("");
@@ -930,8 +953,6 @@ function recScreen(){const set=D.mz.set,s=ST();
    ${tg("snd","音",D.snd)}
    <div class="toggle"><span>たおれたときの強化</span><span class="seg">${[["pick","選ぶ"],["auto","おまかせ"],["off","しない"]].map(([v,l])=>`<button data-du="${v}" class="${set.deathUp===v?"on":""}">${l}</button>`).join("")}</span></div>
    <div class="toggle"><span>演出の速さ</span><span class="seg">${[[1,"ふつう"],[2,"速い"],[3,"最速"]].map(([v,l])=>`<button data-sp="${v}" class="${set.spd==v?"on":""}">${l}</button>`).join("")}</span></div>
-   <div class="toggle" style="display:block"><span>出題</span><div class="seg" style="margin-top:6px;flex-wrap:wrap">${[["floor","階の地域から"],["mix","全分野まぜる"],["fixed","分野を固定"]].map(([v,l])=>`<button data-qm="${v}" class="${set.qmode===v?"on":""}">${l}</button>`).join("")}</div>
-    ${set.qmode==="fixed"?`<select id="fix" style="margin-top:8px;width:100%;font:inherit;background:#17132b;color:var(--ink);border:2px solid #4a4170;border-radius:8px;padding:8px">${DG.regions.map(r=>`<option value="${r.id}" ${set.fixed===r.id?"selected":""}>${esc(r.name)}（${esc(r.sub)}・${r.pool.length}問）</option>`).join("")}</select>`:""}</div>
    <div class="sm dim" style="margin:16px 0 6px">セーブ</div>
    <div class="row2"><button class="mini" id="ex">セーブコードを書き出す</button><button class="mini" id="im">読み込む</button></div>
    <div class="row2"><button class="mini" id="rw" ${D.mz.bak?"":"disabled"}>読み込み・リセットの前に戻す</button><button class="mini" id="rs">この編の迷宮をやり直す</button></div>
@@ -945,8 +966,6 @@ function recScreen(){const set=D.mz.set,s=ST();
   scr.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=b.dataset.tg;if(k==="timer")D.timer=D.timer?0:1;else if(k==="snd"){D.snd=D.snd?0:1;if(!D.snd)bgmStop()}else set[k]=set[k]?0:1;save();SFX.blip();render()});
   scr.querySelectorAll("[data-du]").forEach(b=>b.onclick=()=>{set.deathUp=b.dataset.du;save();SFX.blip();render()});
   scr.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>{set.spd=+b.dataset.sp;save();SFX.blip();render()});
-  scr.querySelectorAll("[data-qm]").forEach(b=>b.onclick=()=>{set.qmode=b.dataset.qm;if(set.qmode==="fixed"&&!set.fixed)set.fixed=DG.regions[0].id;save();SFX.blip();render()});
-  const fx=$("#fix");if(fx)fx.onchange=()=>{set.fixed=fx.value;save()};
   $("#ex").onclick=()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify({k:SK,d:D}))));
     sheet(`<div class="h1">セーブコード</div><p class="lead">全部コピーして、メモなどに保存。別の端末の「読み込む」に貼れば続きから遊べます。</p><textarea id="code" readonly style="width:100%;height:160px;font-size:11px;background:#000;color:#ddd;border:1px solid #555;border-radius:8px">${code}</textarea><div style="height:8px"></div><button class="btn pri" id="cp">コピー</button><div style="height:8px"></div><button class="btn" id="x">とじる</button>`,
       el=>{el.querySelector("#cp").onclick=()=>{const t=el.querySelector("#code");t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast("コピーしました"),()=>document.execCommand("copy"))}catch(e){document.execCommand("copy")}};el.querySelector("#x").onclick=closeSheet})};
